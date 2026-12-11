@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scouting report : le BBD face à Saint-Quentin et Cholet</title>
+<meta name="claude:search" content="Audit marketing et commercial d'un club de basket professionnel comparé à deux clubs de la même division : réseaux sociaux, billetterie, partenaires et site web. Direction artistique pixel art et tampon : logo pixelisé, graphiques en grilles de carrés, silhouettes de basketteurs, frises ornementales et grain de papier scanné. Pièce de portfolio en français avec cinq recommandations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Familjen+Grotesk:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un fanzine de scouting, brut et précis : on décortique le club comme on décortique un adversaire.
+   IDEA: un catalogue de club des années 2000 scanné, où tout chiffre devient une grille de pixels comptables (1 carré = 1 unité).
+   PICTURE: le logo du BBD redessiné en 3 840 pixels sur un champ teal quadrillé, puis des silhouettes-tampons de basketteurs et des frises façon tapis.
+   COLOUR and TYPE: couleurs du club en aplats : teal #00989C, magenta #C0187E, noir, papier #EDEFEA, parquet #D9A56B ; Big Shoulders Display 900, Pixelify Sans pour les chiffres, Silkscreen pour les étiquettes, Familjen Grotesk pour le texte.
+   LAYOUT: champ teal pleine largeur avec titre et logo pixel, bande noire de chiffres, puis une section par axe séparée par une frise, graphiques en grilles de carrés. */
+:root{color-scheme:light;--teal:#00989C;--tdeep:#006F72;--mag:#C0187E;--ink:#0b0b0b;--paper:#EDEFEA;--card:#F8F9F6;--parquet:#D9A56B;--mute:#4a4f4c;--line:rgba(0,0,0,.16);--sq:#1f3b73;--cb:#c8102e;
+--d:"Big Shoulders Display",Impact,sans-serif;--t:"Familjen Grotesk",system-ui,sans-serif;--px:"Pixelify Sans","Courier New",monospace;--lab:"Silkscreen","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+h1,h2,h3{font-family:var(--d);font-weight:900;line-height:.95;text-wrap:balance;margin:0;text-transform:uppercase}
+h1{font-size:clamp(48px,7.6vw,104px);letter-spacing:-.005em}
+h2{font-size:clamp(36px,4.8vw,62px);margin-bottom:.35em}
+h3{font-size:28px;margin-bottom:.3em}
+p{margin:.2em 0 .9em;max-width:68ch}
+a{color:var(--tdeep)}
+.lab{font-family:var(--lab);font-size:13px;letter-spacing:.02em;text-transform:none}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--teal);color:var(--ink);position:relative;overflow:hidden;
+ background-image:linear-gradient(rgba(0,0,0,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.09) 1px,transparent 1px);background-size:16px 16px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.stampline{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:var(--paper);padding:6px 12px;margin-bottom:22px}
+.stampline i{width:10px;height:10px;background:var(--mag);display:block}
+.hero h1 span{display:block;color:var(--paper);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.lede{font-size:19px;max-width:50ch;font-weight:500}
+.by{font-size:15px;max-width:60ch;margin-top:1.2em;border-top:2px solid var(--ink);padding-top:12px}
+.pxlogo{width:100%;max-width:520px;justify-self:end;filter:drop-shadow(10px 10px 0 rgba(0,0,0,.85))}
+.pxlogo svg{width:100%;height:auto;display:block}
+.pxlogo rect{transition:opacity .3s}
+.nums{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums div{padding:22px max(2vw,14px) 20px;border-right:1px dashed rgba(237,239,234,.25)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-family:var(--px);font-weight:700;font-size:clamp(36px,4.4vw,58px);line-height:1;color:var(--parquet);white-space:nowrap;margin-bottom:8px}
+.nums div:nth-child(2) b{color:var(--teal)}.nums div:nth-child(3) b{color:#ff4fae}.nums div:nth-child(4) b{color:#fff}
+.nums span{font-size:14px;color:#c6ccc8}
+.nums sup a{color:#9ad}
+
+/* frise tapis */
+.frieze{height:28px;background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' shape-rendering='crispEdges'%3E%3Crect width='28' height='28' fill='%230b0b0b'/%3E%3Cpath d='M12 2h4v4h4v4h4v8h-4v4h-4v4h-4v-4H8v-4H4v-8h4V6h4z' fill='%2300989C'/%3E%3Cpath d='M12 10h4v8h-4z' fill='%23C0187E'/%3E%3Cpath d='M0 12h2v4H0zM26 12h2v4h-2z' fill='%23D9A56B'/%3E%3C/svg%3E");background-size:28px 28px;border-block:4px solid var(--parquet)}
+.frieze.alt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' shape-rendering='crispEdges'%3E%3Crect width='28' height='28' fill='%230b0b0b'/%3E%3Cpath d='M0 0h4v4H0zM8 8h4v4H8zM16 16h4v4h-4zM24 24h4v4h-4zM24 0h4v4h-4zM16 8h4v4h-4zM8 16h4v4H8zM0 24h4v4H0z' fill='%23C0187E'/%3E%3Cpath d='M12 12h4v4h-4z' fill='%23EDEFEA'/%3E%3C/svg%3E")}
+
+/* nav */
+.toc{display:flex;gap:4px;flex-wrap:nowrap;scrollbar-width:none;padding:10px max(5vw,16px);background:var(--paper);border-bottom:2px solid var(--ink);overflow-x:auto}
+.toc a{flex:none;padding:8px 12px;text-decoration:none;color:var(--ink);font-family:var(--lab);font-size:13px;min-height:40px;display:inline-flex;align-items:center;border:2px solid transparent}
+.toc a:hover,.toc a:focus-visible{border-color:var(--ink);background:var(--teal)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:20}}
+
+/* blocs */
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:22px}
+.head .lab{display:inline-block;background:var(--ink);color:var(--paper);padding:4px 10px;margin-bottom:12px}
+.stamp{width:clamp(90px,12vw,150px);height:auto}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);margin-top:20px;background:var(--card)}
+.why .card{padding:22px;border-right:2px solid var(--ink)}
+.why .card:last-child{border-right:0}
+.card h3{font-size:30px}
+.tag{display:inline-block;font-family:var(--lab);font-size:12px;padding:3px 8px;margin-bottom:12px;color:#fff}
+.t-bbd{background:var(--teal);color:var(--ink)}.t-sq{background:var(--sq)}.t-cb{background:var(--cb)}
+.mini{width:44px;height:auto;display:block;margin-bottom:10px;image-rendering:auto}
+.alt{background:var(--card)}
+.ink{background:var(--ink);color:var(--paper)}
+.ink a{color:#7fe0e3}
+
+/* graphiques pixels */
+.px-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:6px 0 14px}
+.px-legend span{display:inline-flex;align-items:center;gap:6px}
+.px-legend i{width:12px;height:12px;display:inline-block;background:var(--c);outline:1px solid var(--ink)}
+.waffles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,32px);align-items:end}
+.waf{display:grid;grid-template-columns:repeat(var(--cols,10),minmax(0,1fr));gap:3px;align-content:end}
+.waf b{aspect-ratio:1;background:var(--c);display:block}
+.waf b.o{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+.wl{margin-top:10px;border-top:2px solid var(--ink);padding-top:8px}
+.wl strong{font-family:var(--px);font-size:30px;font-weight:700;display:block;line-height:1}
+.wl span{font-size:14px;color:var(--mute)}
+.ink .wl{border-color:var(--paper)}.ink .wl span{color:#b9c0bc}
+.pxbars{display:grid;gap:12px}
+.pxbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.pxbar .row{display:flex;gap:3px;flex-wrap:wrap}
+.pxbar .row b{width:clamp(10px,1.4vw,16px);aspect-ratio:1;background:var(--c);display:block}
+.pxbar em{font-family:var(--px);font-style:normal;font-weight:700;font-size:20px;text-align:right;white-space:nowrap}
+.legend{font-size:14px;color:var(--mute);margin-top:10px}
+.ink .legend{color:#b9c0bc}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:12px 0 8px;background:var(--card);border:2px solid var(--ink)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--lab);font-weight:400;font-size:12px;background:var(--ink);color:var(--paper)}
+td.n{text-align:right;white-space:nowrap;font-family:var(--px);font-size:17px}
+tr.bbd td{background:rgba(0,152,156,.16)}
+.axis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.5vw,48px);align-items:start}
+.verdict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:26px;border:2px solid var(--ink)}
+.verdict div{padding:18px 20px;background:var(--card)}
+.verdict div+div{border-left:2px solid var(--ink)}
+.verdict h4{margin:0 0 8px;font-family:var(--lab);font-weight:400;font-size:13px;display:inline-block;padding:3px 8px}
+.plus h4{background:var(--teal)}.gap h4{background:var(--mag);color:#fff}
+.verdict ul{margin:0;padding-left:1.1em}.verdict li{margin:.3em 0}
+.small{font-size:14px;color:var(--mute)}
+.ink .small{color:#b9c0bc}
+.sim{display:inline-block;font-family:var(--lab);font-size:11px;padding:1px 7px;background:var(--parquet);color:var(--ink);white-space:nowrap;vertical-align:1px;border:1px solid var(--ink)}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px;border:2px solid var(--ink)}
+.quick div{background:var(--card);padding:18px;font-size:15px}
+.quick div+div{border-left:2px solid var(--ink)}
+.quick b{display:block;font-family:var(--px);font-size:22px;color:var(--mag);margin-bottom:6px}
+
+/* recos */
+.reco{display:grid;gap:0;margin-top:20px;border:2px solid var(--paper)}
+.r{display:grid;grid-template-columns:96px minmax(0,1fr) 16em;gap:22px;padding:24px;border-bottom:2px dashed rgba(237,239,234,.3)}
+.r:last-child{border-bottom:0}
+.r .k{font-family:var(--px);font-weight:700;font-size:84px;line-height:.8;color:var(--teal)}
+.r:nth-child(even) .k{color:#ff4fae}
+.r h3{font-size:32px;color:var(--paper)}
+.r p{color:#d6dbd8}
+.meta{font-size:15px;border-left:2px solid rgba(237,239,234,.3);padding-left:18px}
+.meta dt{font-family:var(--lab);font-size:12px;color:var(--parquet);margin-top:8px}.meta dd{margin:0;color:#e6e9e7}
+.meta .sim{color:var(--ink)}
+ol.src{font-size:14px;color:var(--mute);padding-left:1.3em}ol.src li{margin:.35em 0;overflow-wrap:anywhere}
+footer{background:var(--teal);color:var(--ink);font-size:15px;border-top:4px solid var(--ink)}
+footer b{font-family:var(--d);font-size:22px;font-weight:900;text-transform:uppercase}
+sup a{text-decoration:none;font-size:12px;font-family:var(--lab)}
+
+@media(max-width:900px){.hero .wrap,.axis{grid-template-columns:minmax(0,1fr)}.pxlogo{justify-self:center;max-width:340px}.why{grid-template-columns:minmax(0,1fr)}.why .card{border-right:0;border-bottom:2px solid var(--ink)}.why .card:last-child{border-bottom:0}.r{grid-template-columns:64px minmax(0,1fr)}.r .meta{grid-column:1/-1;border-left:0;border-top:2px solid rgba(237,239,234,.3);padding:12px 0 0}.r .k{font-size:60px}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick div+div{border-left:0}.quick div{border-top:2px solid var(--ink)}.quick div:nth-child(-n+2){border-top:0}.quick div:nth-child(2n){border-left:2px solid var(--ink)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px dashed rgba(237,239,234,.25)}}
+@media(max-width:600px){.verdict{grid-template-columns:minmax(0,1fr)}.verdict div+div{border-left:0;border-top:2px solid var(--ink)}.waffles{gap:10px}.waf{gap:2px}.wl strong{font-size:22px}.pxbar{grid-template-columns:5.5em minmax(0,1fr) 3.4em;font-size:14px}.quick{grid-template-columns:minmax(0,1fr)}.quick div:nth-child(2n){border-left:0}.quick div:nth-child(2){border-top:2px solid var(--ink)}.head{grid-template-columns:minmax(0,1fr)}.head .stamp{display:none}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:calc(8em + 10px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-family:var(--lab);font-size:11px;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.pxlogo rect{animation:pop .5s steps(2) both;animation-delay:calc(var(--d) * 1ms)}@keyframes pop{from{opacity:0}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+  <filter id="spray"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="2" result="n"/><feComponentTransfer in="n" result="m"><feFuncA type="discrete" tableValues="0 1 1 1"/></feComponentTransfer><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+  <symbol id="dribbler" viewBox="0 0 220 260">
+   <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M116 76 L100 118 L88 150" stroke-width="34"/>
+    <path d="M112 86 L146 110 L168 128" stroke-width="13"/>
+    <path d="M106 88 L74 104 L58 128" stroke-width="13"/>
+    <path d="M90 150 L130 182 L126 236 L154 242" stroke-width="18"/>
+    <path d="M86 152 L60 196 L28 214 L16 204" stroke-width="18"/>
+   </g>
+   <circle cx="122" cy="52" r="18" fill="currentColor"/>
+   <circle cx="178" cy="160" r="20" fill="currentColor"/>
+   <path d="M160 156 Q178 164 196 158 M178 140 Q170 160 178 180" stroke="#EDEFEA" stroke-width="3" fill="none"/>
+  </symbol>
+  <symbol id="shooter" viewBox="0 0 220 260">
+   <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 86 L106 128 L104 160" stroke-width="34"/>
+    <path d="M112 92 L130 66 L128 34" stroke-width="13"/>
+    <path d="M100 94 L86 70 L110 40" stroke-width="13"/>
+    <path d="M110 160 L124 200 L118 244 L140 248" stroke-width="18"/>
+    <path d="M98 160 L84 200 L92 244 L72 248" stroke-width="18"/>
+   </g>
+   <circle cx="104" cy="66" r="17" fill="currentColor"/>
+   <circle cx="124" cy="20" r="19" fill="currentColor"/>
+   <path d="M106 18 Q124 26 142 20 M124 2 Q116 20 124 38" stroke="#EDEFEA" stroke-width="3" fill="none"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="stampline lab"><i></i>Le scouting · audit marketing et commercial · décembre 2026</div>
+   <h1>Le BBD face à <span>Saint-Quentin</span> et Cholet</h1>
+   <p class="lede">Le BBD a le plus petit budget de Betclic Élite. Il fait pourtant jeu égal sur les réseaux, remplit le Palio à 97 % et revendique 400 partenaires. La suite se joue côté commercial : faire rapporter plus à chaque place et vendre ce réseau d'entreprises comme un vrai produit, comme le fait Cholet.</p>
+   <p class="by">Par Maxime Chades, profil « Two-Way » : expérience en droit, data et CRM, culture terrain (handball aux Girondins, basket, streetwear). MSc Marketing du sport à l'INSEEC Bordeaux, disponible en alternance dès janvier 2027. Supporter du BBD depuis l'enfance. Données relevées le 10 décembre 2026. Document indépendant, non officiel.</p>
+  </div>
+  <div class="pxlogo" role="img" aria-label="Logo du Boulazac Basket Dordogne redessiné en pixels"><svg id="pxl" shape-rendering="crispEdges"></svg></div>
+ </div>
+</header>
+<div class="nums">
+ <div><b>3,85 M€</b><span>budget 2025-26, le plus petit de la division<sup><a href="#s1">1</a></sup></span></div>
+ <div><b>97 %</b><span>de remplissage au Palio en 2025-26, 6e affluence de la ligue<sup><a href="#s15">15</a></sup></span></div>
+ <div><b>400</b><span>partenaires revendiqués, soit 50 % du budget selon le club<sup><a href="#s4">4</a></sup></span></div>
+ <div><b>776</b><span>likes par vidéo TikTok, devant Saint-Quentin (450)<sup><a href="#s7">7</a></sup></span></div>
+</div>
+
+<nav class="toc" aria-label="Sections">
+ <a href="#choix">Les adversaires</a><a href="#reseaux">Réseaux sociaux</a><a href="#billetterie">Billetterie</a><a href="#partenaires">Partenaires</a><a href="#site">Site web</a><a href="#recos">5 recommandations</a><a href="#hypotheses">Hypothèses et sources</a>
+</nav>
+
+<section class="band" id="choix"><div class="wrap">
+ <div class="head"><div><span class="lab">Le match-up</span><h2>Pourquoi Saint-Quentin et Cholet</h2>
+ <p>Les deux clubs jouent en Betclic Élite en 2026-27 et partagent le profil du BBD : une ville moyenne, une salle d'environ 4 000 à 5 000 places et un budget modeste à l'échelle de la ligue. L'un sert de miroir, l'autre de modèle.</p></div>
+ <svg class="stamp" viewBox="0 0 220 260" style="color:var(--ink)" aria-hidden="true"><use href="#shooter" filter="url(#rough)"/></svg></div>
+ <h3>Budget 2025-26 · 1 carré = 100 000 €</h3>
+ <div class="waffles" id="wBud"></div>
+ <div class="why">
+  <div class="card"><img class="mini" src="logo-bbd.webp" alt="" width="40" height="43"><span class="tag t-bbd">Boulazac Basket Dordogne</span><h3>Le promu qui s'installe</h3><p>Champion de Pro B en 2025, 12e pour sa première saison en Élite (12-18) et maintien acquis avec un mois d'avance.<sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup> Palio de 5 200 places, budget de 3,85 M€.</p></div>
+  <div class="card"><span class="tag t-sq">Saint-Quentin Basket-Ball</span><h3>Le miroir</h3><p>Budget le plus proche (4,14 M€), petite salle de 3 800 places pleine en continu : 34 matchs d'affilée à guichets fermés à la mi-saison 2025-26.<sup><a href="#s1">1</a></sup><sup><a href="#s5">5</a></sup> Relégué sportivement puis réintégré après l'exclusion de Monaco.<sup><a href="#s6">6</a></sup></p></div>
+  <div class="card"><span class="tag t-cb">Cholet Basket</span><h3>Le modèle de petite ville</h3><p>En élite depuis 1987, budget de 6,46 M€, 35 matchs d'affilée à guichets fermés.<sup><a href="#s1">1</a></sup><sup><a href="#s5">5</a></sup> Référence pour l'animation d'un réseau d'entreprises et l'ancrage territorial (société à mission depuis septembre 2026).<sup><a href="#s10">10</a></sup></p></div>
+ </div>
+
+</div></section>
+
+<div class="frieze"></div>
+
+<section class="band alt" id="reseaux"><div class="wrap">
+ <div class="head"><div><span class="lab">Axe 1</span><h2>Réseaux sociaux : au niveau, avec un TikTok sous-exploité</h2></div></div>
+ <div class="axis">
+  <div>
+   <h3>Abonnés · 1 carré = 1 000</h3>
+   <div class="px-legend"><span style="--c:var(--teal)"><i></i>Instagram</span><span style="--c:var(--ink)"><i></i>Facebook</span><span style="--c:var(--mag)"><i></i>TikTok</span></div>
+   <div class="waffles" id="wSoc"></div>
+  </div>
+  <div>
+   <table class="stack">
+    <thead><tr><th>Club</th><th>Instagram</th><th>Facebook</th><th>TikTok</th><th>Total</th></tr></thead>
+    <tbody>
+     <tr class="bbd"><td>BBD</td><td class="n">21 000</td><td class="n">22 841</td><td class="n">6 569</td><td class="n">≈ 50 400</td></tr>
+     <tr><td>Saint-Quentin</td><td class="n">17 000</td><td class="n">26 267</td><td class="n">6 414</td><td class="n">≈ 49 700</td></tr>
+     <tr><td>Cholet</td><td class="n">45 000</td><td class="n">48 449</td><td class="n">18 800</td><td class="n">≈ 112 200</td></tr>
+    </tbody>
+   </table>
+   <p class="small">Abonnés relevés à la main sur les pages publiques le 10/12/2026. Instagram arrondit au millier.<sup><a href="#s7">7</a></sup></p>
+   <h3 style="margin-top:22px">TikTok · likes par vidéo · 1 carré = 50</h3>
+   <div class="pxbars" id="tt"></div>
+   <p class="legend">Le BBD engage mieux que Saint-Quentin, mais publie 3,4 fois moins que Cholet (268 vidéos contre 915).</p>
+  </div>
+ </div>
+ <div class="verdict">
+  <div class="plus"><h4>Ce que le BBD fait bien</h4><ul><li>Une audience équivalente à Saint-Quentin avec un budget plus faible.</li><li>Des formats récurrents qui fidélisent : « Le scouting », infos pratiques avant match, conférences d'après-match sur YouTube.</li><li>Un très bon taux d'engagement sur TikTok.</li></ul></div>
+  <div class="gap"><h4>Où se fait l'écart</h4><ul><li>Le compte TikTok n'est lié nulle part sur le site, contrairement à Saint-Quentin.</li><li>Un rythme de publication TikTok bien inférieur à celui de Cholet.</li><li>Pas de lien visible entre les réseaux et la billetterie : pas de lien direct, de code promo ni d'offre réservée aux abonnés du compte.</li></ul></div>
+ </div>
+</div></section>
+
+<div class="frieze alt"></div>
+
+<section class="band" id="billetterie"><div class="wrap">
+ <div class="head"><div><span class="lab">Axe 2</span><h2>Billetterie : un Palio quasi plein, la marge est dans la valeur par place</h2></div>
+ <svg class="stamp" viewBox="0 0 220 260" style="color:var(--mag)" aria-hidden="true"><use href="#dribbler" filter="url(#rough)"/></svg></div>
+ <div class="axis">
+  <div>
+   <h3>Les salles · 1 carré = 100 places</h3>
+   <div class="px-legend"><span style="--c:var(--ink)"><i></i>place occupée</span><span style="--c:transparent"><i></i>place libre</span></div>
+   <div class="waffles" id="wCap"></div>
+   <p class="legend">En 2025-26, le BBD a accueilli 4 922 spectateurs en moyenne (97 %, +12 % sur un an), plus de 4 850 à chaque match depuis novembre 2025.<sup><a href="#s15">15</a></sup> Saint-Quentin et Cholet jouent à guichets fermés en série.<sup><a href="#s5">5</a></sup> Moyenne de la ligue : 4 237 spectateurs, 93 % de remplissage.<sup><a href="#s8">8</a></sup></p>
+  </div>
+  <div><table class="stack">
+    <thead><tr><th>Levier</th><th>BBD</th><th>SQBB</th><th>Cholet</th></tr></thead>
+    <tbody>
+     <tr><td>Plateforme</td><td>Billetterie-club</td><td>Billetterie-club + appli</td><td>See Tickets</td></tr>
+     <tr><td>Abonnement nouveau</td><td>150 € à 460 €</td><td>non relevé</td><td>non affiché</td></tr>
+     <tr><td>Tarif réduit</td><td>85 € à 230 € (5-17 ans, étudiants 18-25 ans)</td><td>non relevé</td><td>enfants, 16-17 ans, étudiants</td></tr>
+     <tr><td>Paiement fractionné</td><td>oui, sans frais</td><td>non relevé</td><td>2 chèques</td></tr>
+     <tr><td>Abonnement mi-saison</td><td>non</td><td>non relevé</td><td>oui, 7 matchs</td></tr>
+     <tr><td>Appli et cashless</td><td>non</td><td>oui (Android)</td><td>non</td></tr>
+    </tbody>
+   </table></div>
+ </div>
+ <div class="verdict">
+  <div class="plus"><h4>Ce que le BBD fait bien</h4><ul><li>Une affluence record, au-dessus de la moyenne de la ligue et supérieure en volume à celle de Cholet et de Saint-Quentin (salle plus grande).</li><li>Une grille lisible en cinq catégories « Périgord » qui parle au territoire.</li><li>Un tarif réduit d'environ 50 % étendu aux étudiants jusqu'à 25 ans, un pack famille, une carte d'abonné dématérialisée et un paiement en plusieurs fois sans frais.<sup><a href="#s9">9</a></sup></li></ul></div>
+  <div class="gap"><h4>Où se fait l'écart</h4><ul><li>La page « Abonnements 26-27 » affiche des visuels marqués « saison 25-26 », et les tarifs n'existent qu'en image (invisibles pour Google et les lecteurs d'écran).</li><li>Quand la salle est pleine, la demande en surplus se perd : ni liste d'attente, ni formule mi-saison comme à Cholet,<sup><a href="#s11">11</a></sup> ni prix différencié selon l'affiche.</li><li>Le pack famille n'a pas de prix affiché, il faut appeler le club.</li></ul></div>
+ </div>
+</div></section>
+
+<div class="frieze"></div>
+
+<section class="band ink" id="partenaires"><div class="wrap">
+ <div class="head"><div><span class="lab" style="background:var(--teal);color:var(--ink)">Axe 3</span><h2>Partenaires : le réseau le plus large, le moins mis en scène</h2></div></div>
+ <h3>1 carré = 1 entreprise</h3>
+ <div class="px-legend" style="color:var(--paper)"><span style="--c:var(--paper)"><i></i>sans niveau affiché</span><span style="--c:#ff4fae"><i></i>premium</span><span style="--c:var(--parquet)"><i></i>public</span><span style="--c:var(--teal)"><i></i>membre du club d'affaires</span></div>
+ <div class="waffles" id="wPar"></div>
+ <p class="legend">BBD : 400 partenaires revendiqués, présentés en une liste alphabétique. Saint-Quentin : 99 partenaires classés en trois niveaux. Cholet : 175 entreprises membres de son club d'affaires.</p>
+ <div style="color:var(--ink)"><table class="stack">
+  <thead><tr><th>Indicateur</th><th>BBD</th><th>Saint-Quentin</th><th>Cholet</th></tr></thead>
+  <tbody>
+   <tr><td>Partenaires affichés</td><td>400 revendiqués, liste alphabétique sans niveaux</td><td>99 en trois niveaux : 6 premium, 2 publics, 91 classiques</td><td>16 logos majeurs en trois niveaux</td></tr>
+   <tr><td>Poids dans le budget</td><td>50 % selon le club, soit environ 1,9 M€ <span class="sim">Simulation</span></td><td>non publié</td><td>non publié</td></tr>
+   <tr><td>Club d'affaires</td><td>événements partenaires évoqués, sans programme visible</td><td>non visible</td><td>association de 175 membres : matinales, afterworks, voyages, soirées caritatives</td></tr>
+   <tr><td>Prise de contact</td><td>4 commerciaux nommés (mail et téléphone)</td><td>formulaire en ligne, chaque demande est suivie dans un fichier clients (CRM)</td><td>brochure sur demande, page séminaires</td></tr>
+   <tr><td>Mécénat et RSE</td><td>pages « BBD Citoyen », « club engagé RSE », mobilité douce</td><td>non visible</td><td>fonds de dotation CB Citoyen, statut de société à mission</td></tr>
+  </tbody>
+ </table></div>
+ <p class="small">Sources : pages partenaires des trois clubs<sup><a href="#s4">4</a></sup><sup><a href="#s12">12</a></sup><sup><a href="#s13">13</a></sup> ; le montant de 1,9 M€ est une simulation : 50 % annoncés par le club × budget officiel de 3,85 M€.</p>
+ <div style="color:var(--ink)"><div class="verdict">
+  <div class="plus"><h4>Ce que le BBD fait bien</h4><ul><li>Un tissu de PME impressionnant pour la taille du bassin : boulangeries, artisans, assureurs, BDE étudiants.</li><li>Une équipe commerciale accessible en direct et des engagements RSE déjà formalisés.</li></ul></div>
+  <div class="gap"><h4>Où se fait l'écart</h4><ul><li>Une liste de 400 noms sans niveaux ne valorise ni le grand partenaire ni le petit.</li><li>Pas de club d'affaires structuré : Cholet en a fait un produit à part entière, avec ses membres et son agenda.</li><li>Pas de véhicule de mécénat pour les entreprises qui veulent soutenir le territoire sans acheter de visibilité.</li></ul></div>
+ </div></div>
+</div></section>
+
+<div class="frieze alt"></div>
+
+<section class="band" id="site"><div class="wrap">
+ <div class="head"><div><span class="lab">Axe 4</span><h2>Site web : du bon contenu derrière une porte d'entrée</h2></div></div>
+ <p>Le contenu éditorial du BBD est régulier et vivant : scouting avant chaque journée, infos pratiques, tombola « BBDecember ». Quelques détails techniques freinent pourtant le parcours, alors que Saint-Quentin a intégré boutique, appli et réseaux sur une seule page d'accueil.</p>
+ <div class="quick">
+  <div><b>Page d'entrée</b>L'accueil est une page intermédiaire « Entrer sur le site » qui ajoute un clic avant les actus et la billetterie.</div>
+  <div><b>Coquille</b>Le menu affiche « Betlic Elite » à quatre reprises.</div>
+  <div><b>Lien obsolète</b>Un bouton « Billetterie » renvoie encore vers une ancienne page Digitick.</div>
+  <div><b>Réseaux</b>TikTok absent des liens, alors que c'est le réseau le plus engageant du club.</div>
+ </div>
+ 
+ <p class="small" style="margin-top:14px">Une demi-journée de travail suffit pour ces quatre corrections. Une refonte complète du site fait l'objet d'une autre pièce de mon portfolio.</p>
+</div></section>
+
+<div class="frieze"></div>
+
+<section class="band ink" id="recos"><div class="wrap">
+ <div class="head"><div><span class="lab" style="background:var(--mag);color:#fff">Le plan de jeu</span><h2>5 recommandations, de la plus rapide à la plus structurante</h2></div>
+ <svg class="stamp" viewBox="0 0 220 260" style="color:var(--teal)" aria-hidden="true"><use href="#shooter" filter="url(#rough)"/></svg></div>
+ <div class="reco" id="rl"></div>
+</div></section>
+
+<div class="frieze alt"></div>
+
+<section class="band" id="hypotheses"><div class="wrap">
+ <div class="head"><div><span class="lab">Les coulisses</span><h2>Hypothèses et limites de cette version</h2></div></div>
+ <ul>
+  <li>Les 400 partenaires et la part de 50 % du budget sont des chiffres affichés par le BBD sur sa page partenaires, sans date précise. Cette page annonce aussi 4 650 spectateurs par match, un chiffre dépassé par la moyenne officielle 2025-26 (4 922).</li>
+  <li>Les moyennes d'affluence de Saint-Quentin et de Cholet pour 2025-26 n'étaient pas accessibles en libre accès : seules leurs séries de guichets fermés sont documentées.</li>
+  <li>Les abonnés aux réseaux sont relevés à la main le 10/12/2026. LinkedIn, X et YouTube ne sont pas comparés.</li>
+  <li>Les tarifs de Saint-Quentin et de Cholet n'étaient pas publiés en clair : la comparaison porte sur les formules, pas sur les prix.</li>
+  <li>Les chiffres marqués « Simulation » sont des calculs ou des objectifs de ma part, pas des données publiées.</li>
+  <li>L'audit s'appuie uniquement sur des sources publiques. Il ne tient pas compte de ce que les clubs font sans le montrer en ligne.</li>
+ </ul>
+ <h3 style="margin-top:28px">Sources</h3>
+ <ol class="src">
+  <li id="s1">LNB, budgets et masses salariales Betclic Élite et Élite 2 2025-26 : <a href="https://cdn.lnb.fr/uploads/content-library/e0645ba3c01ab4ec93d0376812e175afc201fafa7958aa2b7264766ee102e1d0.pdf">cdn.lnb.fr</a></li>
+  <li id="s2">Saison 2025-26 de LNB Élite, classement final et salles : <a href="https://en.wikipedia.org/wiki/2025%E2%80%9326_LNB_%C3%89lite_season">Wikipedia</a></li>
+  <li id="s3">BeBasket, 13/04/2026, « Boulazac a secrètement basculé vers les play-in » : <a href="https://www.bebasket.fr/boulazac-a-secretement-bascule-vers-les-play-in-les-coulisses-dun-objectif-assume-depuis-janvier">bebasket.fr</a></li>
+  <li id="s4">BBD, page partenaires (chiffres clés et liste) : <a href="https://www.boulazac-basket-dordogne.com/partenaires/">boulazac-basket-dordogne.com/partenaires</a></li>
+  <li id="s5">LNB, communiqué affluence de mi-saison, 28/01/2026 : <a href="https://cdn.lnb.fr/uploads/content-library/687ea1e199dab29092ca8ac72dc0937673aa5b25b224170756a37d8b45bf1623.pdf">cdn.lnb.fr</a></li>
+  <li id="s6">Info.fr, Monaco recalé et repêchage de Saint-Quentin : <a href="https://info.fr/betclic-elite-monaco-recale-dnccg-saint-quentin-espere-repechage/">info.fr</a> ; La Gazette, réintégration du SQBB : <a href="https://www.lagazettefrance.fr/article/saint-quentin-basket-ball-une-nouvelle-page-s-ouvre-en-betclic-elite">lagazettefrance.fr</a></li>
+  <li id="s7">Pages publiques Instagram, Facebook et TikTok des trois clubs (@boulazacbasketofficiel, @sqbbofficiel, @saintquentinbasketball, @cholet_basket, @cholet_basket_officiel), relevé du 10/12/2026.</li>
+  <li id="s8">BeBasket, bilan des affluences 2025-26 : <a href="https://www.bebasket.fr/record-daffluence-en-betclic-elite-mais-orleans-reste-le-roi-des-tribunes-francaises">bebasket.fr</a></li>
+  <li id="s9">BBD, page « Abonnements 26-27 » et visuels de tarifs : <a href="https://www.boulazac-basket-dordogne.com/abonnements-26-27/">boulazac-basket-dordogne.com</a></li>
+  <li id="s10">Eurohoops, 14/09/2026, Cholet devient société à mission : <a href="https://www.eurohoops.net/en/fiba-champions-league/2007856/cholet-become-mission-driven-company-france-basketball-champions-league/">eurohoops.net</a></li>
+  <li id="s11">Cholet Basket, CGV des abonnements 2026-27 : <a href="https://www.cholet-basket.com/sites/default/files/documents/2026-05/Conditions%20G%C3%A9n%C3%A9rales%20de%20Vente%20des%20Abonnements%202026-27.pdf">cholet-basket.com</a></li>
+  <li id="s12">Saint-Quentin, pages partenaires, devenir partenaire et appli : <a href="https://sqbb.fr/partenaires">sqbb.fr/partenaires</a>, <a href="https://sqbb.fr/appli">sqbb.fr/appli</a></li>
+  <li id="s13">Cholet Basket, pages Club Affaires, Rejoignez-nous et CB Citoyen : <a href="https://www.cholet-basket.com/club-affaires">cholet-basket.com/club-affaires</a></li>
+  <li id="s14">Bercy Infos Entreprises, mécénat et dons d'entreprise (fonds de dotation éligibles) : <a href="https://www.economie.gouv.fr/entreprises/mecenat-dons-entreprise">economie.gouv.fr</a></li>
+ <li id="s15">ICI Périgord, 23/05/2026, « Le Boulazac Basket Dordogne bat encore son record d'affluence » (chiffres LNB) : <a href="https://www.ici.fr/nouvelle-aquitaine/dordogne-24/le-boulazac-basket-dordogne-bat-encore-son-record-d-affluence-7109433">ici.fr</a></li>
+ </ol>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p><b>Maxime Chades</b> · MSc Marketing du sport et expérience client, INSEEC Bordeaux. Audit réalisé à titre personnel, à partir de sources publiques, pour ma candidature en alternance au Boulazac Basket Dordogne (dès janvier 2027). </p>
+</div></footer>
+
+<script>
+{
+const L=".......................kkkkkkkkkkk..........................|........................kkkkkkkkkkkk........................|......................kkkwwwwwwwwwkk........................|..................kkkkkkkkwwwwwwwwwkkkkkk...................|...............kkkkkwwwkkkwwwkkwwwwkwwkkkkkk................|............kkkkkwwwwwwwkkwwwkkwwwwkkwwwwwwkkk..............|............kkwwwwwwwwwwkkwwwkkwwwwkkwwwwwwwwkk.............|............kkwwwwkkwwwwkkwwwkkwwwwkkwwwwwwwwwkk............|.............kkwwwkkwwwwkkwwwkkwwwwkkwwwwkkwwwkk............|.............kkwwwkkwwwwkkwwwkkwwwwkkwwwwkkwwwkk............|.............kkwwwkkwwwwkkwwwkkwwwwkkwwwwkkwwwkk............|............kkkwwwkkwwwwkkwwwwwwwwkkkwwwwkkwwwkk............|...........kkkkwwwkkwwwwkkwwwwwwwwkkkwwwwkkwwwkkk...........|..........kkkkkwwwkkwwwkkkwwwwwwwwwkkwwwwkkwwwkkkk..........|........kkkkktwwwwwwwwwkkkwwwkkkwwwkkwwwwkkwwwkkkkkk........|........kkkkttkwwwwwwwwwkkwwwkkkwwwkkwwwwkkwwwwtkkkk........|.......kkkkttkkwwwwwwwwwkkwwwkkkwwwkkwwwwkkwwwkttkkkk.......|......kkkkttkkkwwwkkkwwwkkwwwkkkwwwkkwwwwkkwwwkkttkkkk......|.....kkkkttkkkkwwwkkkwwwkkwwwkkkwwwkkwwwwkkwwwkkkttkkkk.....|....kkkkttkkkkkwwwkkkwwwkkwwwkkkwwwkkwwwwkkwwwkkkkttkkkk....|....kkkttkkkkkkwwwkkkwwwkkwwwkkwwwwkkwwwwkkwwwkkkkkttkkk....|...kkkktkkkkkkkwwwkkkwwwkkwwwwwwwwwkkwwwwkkwwwkkkkkktkkkk...|...kkkttkkkkkkkwwwkkkwwwkkwwwwwwwwkkkwwwwwwwwwkkkkkkttkkk...|..kkkktkkkkkkkkwwwkkwwwwkkkkkkkkkkkkkwwwwwwwwkkkkkkkktkkkk..|..kkkttkkkkkkkkwwwwwwwwkkkkttttkkmkkkwwwwwwkkkkkkkkkkttkkk..|..kkktkkkkkkkkkwwwwwwwkkttttttttkmmmkkwwwkkkkkkkkkkkkktkkk..|.kkkttkkkkkkkkkwwwwwkkktttttttttkmmmmkkkkkkkkkkkkkkkkkttkkk.|.kkkttkkkkkkkkkwwkkkkktkttttttttkmmmmmkkkkkkkkkkkkkkkkttkkk.|.kkktkkkkkkkkkkkkkkkkttkkwttttttkmmmmmmkkkkkkkkkkkkkkkktkkk.|kkkktkkkkkkkkkkkkkkkkttttkkwwtttkmmmmmkkkkkkkkkkkkkkkkktkkkk|kkkttkkkkkkkkkkkkkkktttttttkkwttkmmmmkkmkkkkkkkkkkkkkkkttkkk|kkkttkkkkkkkkkkkkkkkwtttttttkwttkmmmmkmmmkkkkkkkkkkkkkkttkkk|kkkttkkkkkkkkkkkkkkkkwtttttkkwttkmmmkkmmmkkkkkkkkkkkkkkttkkk|kkkttkkkwwwwwwkkkkkkkkkkkkkkkkkkkkkmkmmmmkkkkkwwwwwwkkkttkkk|kkkttkkkwkwwkwkkkkkkkkkkkkwkwwwwkwkkkkmmmkkkkkwkkkkwkkkttkkk|kkkttkkkkwwwwwkkkkkkkkkkwwwwwwwkkwwwkkkkmkkkkkwwwwwwkkkttkkk|kkkttkkkkkwwwwkkkkkkkkkwwkwwwwwkkwwwkwwkkkkkkkwwkkkkkkkttkkk|kkkttkkkkwkkkwkkkkkkkwwwwwwwwwwkkwwwkkwwwkkkkkwkwwwkkkkttkkk|kkkttkkkkwwwwwkkkkkkkwwwwwwwwwwkwwwwkkwwwkkkkkwwwwkkkkkttkkk|kkkttkkkkkkkwwkkkkkkkwwwwwwwwwwkwwwwkkwwkkkkkkkkkwwkkkkttkkk|.kkktkkkkkwwkkkkkkkkkkkkkkkkkwkkwwwwkkwwkkkkkwwwwkkkkkktkkk.|.kkktkkkkwkkwwwkkkkkkkkkkkkkkkkkwwwwkkwkkkkkkwkkkwkkkkktkkk.|.kkkttkkkkwwkkwkkkkkkkkkkkkkkkkwwwwwkwkkkkkkwwwwwwkkkkttkkk.|.kkkttkkkkkkwwkkkkkkkkkkkkkkkkkwwwwwkkkkkkkkwkkkkwkkkkttkkk.|..kkkttkkkkwkkkkkkkkkkkkkkkkkkwwwwwkkkkkkkkkwkkwwkkkkttkkk..|..kkkttkkkkwkkkwwwkkkkkkkkkkkkwwwwkkkkkkkkwwkwwkwkkkkttkkk..|..kkkkttkkkkkwwwwkkkkkkkkkkkkkkkkkkkkkkkkwwkwkkwkkkkttkkkk..|...kkkttkkkkwwwwkkkwkkkkkkkkkkkkkkkkkkkkwwwwkwkkkkkkttkkk...|...kkkkttkkkkkwkkkwwkkkkkkkkkkkkkkkkkkkwkwkwkkwkkkkttkkkk...|....kkkktkkkkkkkwwwkkwkkkkkkkkkkkkkkkkwkkkwwwkkkkkktkkkk....|.....kkkttkkkkkwwkkkwwkwwkkkkwwwkkkwwwwkkkkwkkkkkkttkkk.....|.....kkkkttkkkkkwkkwwwkwkwkwwwwwwkkwkwkwkkkkkkkkkttkkkk.....|......kkkkttkkkkkkwkwkwkkkkkwwkwkkkwwwkwwwkkkkkkttkkkk......|.......kkkkttkkkkkkkwkwkkkkkwwwwkkkkwkkkwkkkkkkttkkkk.......|........kkkkttkkkkkkkkwwwkkkwwwwkkkkwkkkkkkkkkttkkkk........|.........kkkktttkkkkkkkwkkkkkwwkkkkkkkkkkkkktttkkkk.........|..........kkkkktttkkkkkkkkkkkwkkkkkkkkkkkktttkkkkk..........|...........kkkkkttttkkkkkkkkkkkkkkkkkkkkttttkkkkk...........|............kkkkkkttttkkkkkkkkkkkkkkkkttttkkkkkk............|..............kkkkkkktttttttkkkktttttttkkkkkkk..............|................kkkkkkkkttttttttttttkkkkkkkk................|..................kkkkkkkkkkkkkkkkkkkkkkkk..................|....................kkkkkkkkkkkkkkkkkkkk....................|........................kkkkkkkkkkkk........................".split('|');
+const pc={k:'#0b0b0b',t:'#00989C',m:'#C0187E',w:'#EDEFEA'};
+const svg=document.getElementById('pxl');const H=L.length,W=L[0].length;
+svg.setAttribute('viewBox',`0 0 ${W*10} ${H*10}`);
+let o='';L.forEach((row,y)=>{[...row].forEach((c,x)=>{if(c!=='.')o+=`<rect x="${x*10+.6}" y="${y*10+.6}" width="8.8" height="8.8" fill="${pc[c]}" style="--d:${(y*13+x*7)%900}"/>`})});
+svg.innerHTML=o;
+const C={bbd:'#00989C',sq:'#1f3b73',cb:'#c8102e',ink:'#0b0b0b',mag:'#C0187E',pk:'#ff4fae',paper:'#EDEFEA',parq:'#D9A56B'};
+const fr=n=>n.toLocaleString('fr-FR');
+const waf=(id,items,cols)=>{document.getElementById(id).innerHTML=items.map(it=>`<div><div class="waf" style="--cols:${cols}">${it.cells.map(c=>c?`<b style="--c:${c}"></b>`:'<b class="o"></b>').join('')}</div><div class="wl"><strong>${it.v}</strong><span>${it.n}</span></div></div>`).join('')};
+const rep=(n,c)=>Array(n).fill(c);
+waf('wBud',[{n:'BBD',v:'3,85 M€',cells:rep(39,C.bbd)},{n:'Saint-Quentin',v:'4,14 M€',cells:rep(41,C.sq)},{n:'Cholet',v:'6,46 M€',cells:rep(65,C.cb)}],10);
+waf('wSoc',[{n:'BBD',v:'≈ 50 400',cells:[...rep(21,C.bbd),...rep(23,C.ink),...rep(7,C.mag)]},{n:'Saint-Quentin',v:'≈ 49 700',cells:[...rep(17,C.bbd),...rep(26,C.ink),...rep(6,C.mag)]},{n:'Cholet',v:'≈ 112 200',cells:[...rep(45,C.bbd),...rep(48,C.ink),...rep(19,C.mag)]}],10);
+waf('wCap',[{n:'Palio · BBD · 97 %',v:'5 200',cells:[...rep(50,C.bbd),...rep(2,0)]},{n:'Pierre-Ratte · SQBB · complet',v:'3 800',cells:rep(38,C.sq)},{n:'Meilleraie · Cholet · complet',v:'5 191',cells:rep(52,C.cb)}],8);
+waf('wPar',[{n:'BBD · liste sans niveaux',v:'400',cells:rep(400,C.paper)},{n:'Saint-Quentin · 3 niveaux',v:'99',cells:[...rep(6,C.pk),...rep(2,C.parq),...rep(91,C.paper)]},{n:'Cholet · club d\'affaires',v:'175',cells:rep(175,C.bbd)}],20);
+const pxb=(id,rows,u)=>{document.getElementById(id).innerHTML=rows.map(r=>`<div class="pxbar"><span>${r[0]}</span><div class="row">${('<b style="--c:'+r[2]+'"></b>').repeat(Math.round(r[1]/u))}</div><em>${fr(r[1])}</em></div>`).join('')};
+pxb('tt',[['BBD',776,C.bbd],['Saint-Quentin',450,C.sq],['Cholet',998,C.cb]],50);
+const R=[
+ ['Corriger les irritants du site en une demi-journée','Retirer la page d\'entrée, corriger « Betlic », supprimer le lien Digitick, ajouter TikTok aux liens et publier les tarifs 2026-27 en texte, avec le prix du pack famille.','Faible','Fort','Clics vers la billetterie depuis l\'accueil, trafic organique de la page abonnements'],
+ ['Vendre mieux les matchs complets','Le Palio est à 97 % : ouvrir une liste d\'attente sur les grosses affiches, une formule mi-saison de 7 à 8 matchs dès janvier (modèle Cholet) et des prix différenciés selon l\'affiche, détaillés dans ma pièce « Billetterie dynamique ».','Faible à moyen','Fort','Recette billetterie par place, inscrits en liste d\'attente, abonnés mi-saison'],
+ ['Publier trois TikTok par semaine','Le BBD engage déjà mieux que Saint-Quentin. Il faut maintenant du volume : trois formats récurrents (coulisses, joueur face caméra, défi avec les fans), tournés au téléphone le jour du match.','Moyen','Moyen','Abonnés TikTok (objectif +50 % sur la saison <span class="sim">Simulation</span>), vues moyennes, clics vers la billetterie'],
+ ['Transformer les 400 partenaires en club d\'affaires','Créer le « Club Palio » sur le modèle de Cholet (175 membres) : cotisation annuelle, cinq rendez-vous par saison (matinale, afterwork, déplacement, soirée caritative, soirée de fin de saison). Présenter les partenaires par niveaux sur le site et ajouter un formulaire « Devenir partenaire » dont chaque demande arrive dans un fichier clients (CRM), comme à Saint-Quentin.','Moyen','Fort','Membres cotisants, taux de renouvellement, demandes entrantes par mois'],
+ ['Créer un fonds de dotation « BBD Citoyen »','Donner un cadre juridique aux actions citoyennes existantes, comme CB Citoyen à Cholet. Une PME qui donne bénéficie d\'une réduction d\'impôt de 60 % du don, dans la limite de 0,5 % de son chiffre d\'affaires<sup><a href="#s14">14</a></sup>. C\'est une nouvelle porte d\'entrée pour les entreprises qui ne cherchent pas de visibilité.','Élevé','Moyen à fort','Montant collecté, nombre de donateurs, actions financées']
+];
+document.getElementById('rl').innerHTML=R.map((r,i)=>`<article class="r"><div class="k">${i+1}</div><div><h3>${r[0]}</h3><p>${r[1]}</p></div><dl class="meta"><dt>Effort</dt><dd>${r[2]}</dd><dt>Impact</dt><dd>${r[3]}</dd><dt>À suivre</dt><dd>${r[4]}</dd></dl></article>`).join('');
+}
+</script>
+</body>
+</html>
