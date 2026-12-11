@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billetterie dynamique BBD</title>
+<meta name="claude:search" content="Étude de billetterie dynamique pour un club de basket professionnel jouant dans une salle de 5 200 places : affluences, grille de prix actuelle, quatre catégories de matchs, calculateur de catégorie, packs famille et étudiant, simulation de recettes et plan de test. Direction artistique en pixels sur grille, grain de catalogue imprimé, silhouettes noires façon tampon et frises ornementales, en teal, magenta et noir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, mais avec l'énergie d'un fanzine de club : une étude sérieuse habillée comme un objet imprimé
+   IDEA un catalogue de saison scanné : aplats saturés, trame de pixels, silhouettes tamponnées, frises de tapis
+   PICTURE un dunkeur pixelisé sur grille teal ; le Palio dessiné en 520 pixels de 10 places ; graphiques en carrés
+   COLOUR couleurs du club : teal #00989C en aplat dominant, magenta #C0187E en accent, noir, papier #F3F1EA, parquet
+   TYPE Syne 800 pour les titres, Silkscreen pour chiffres et étiquettes, DM Sans pour le texte
+   LAYOUT bandes pleine largeur qui alternent teal, papier, noir, magenta, séparées par des frises ; téléphone : tout empilé */
+:root{color-scheme:light;--paper:#F3F1EA;--ink:#0b0b0b;--teal:#00989C;--tealD:#006F72;--tealL:#8fd3d4;--mag:#C0187E;--parq:#D9A56B;--mute:#4a4a46;--line:rgba(0,0,0,.18);--h:"Syne",Impact,sans-serif;--px:"Silkscreen",ui-monospace,monospace;--t:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,60px);max-width:18ch}
+h2{font-size:clamp(25px,2.8vw,38px);margin-bottom:.5em}
+h3{font-size:20px}
+p{margin:.5em 0;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.grid-bg{background-color:var(--teal);background-image:linear-gradient(rgba(0,0,0,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.16) 1px,transparent 1px);background-size:12px 12px}
+.frieze{height:30px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Crect width='60' height='30' fill='%23F3F1EA'/%3E%3Crect y='0' width='60' height='3' fill='%230b0b0b'/%3E%3Crect y='27' width='60' height='3' fill='%230b0b0b'/%3E%3Cpath d='M15 6 L24 15 L15 24 L6 15Z' fill='%2300989C'/%3E%3Cpath d='M15 10 L20 15 L15 20 L10 15Z' fill='%23F3F1EA'/%3E%3Crect x='13.5' y='13.5' width='3' height='3' fill='%23C0187E'/%3E%3Cpath d='M45 8 L52 15 L45 22 L38 15Z' fill='%23C0187E'/%3E%3Crect x='43' y='13' width='4' height='4' fill='%230b0b0b'/%3E%3Crect x='29' y='7' width='2' height='2' fill='%230b0b0b'/%3E%3Crect x='29' y='21' width='2' height='2' fill='%230b0b0b'/%3E%3Crect x='29' y='14' width='2' height='2' fill='%2300989C'/%3E%3C/svg%3E") repeat-x center/auto 30px}
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.hd img{width:clamp(62px,7vw,88px);height:auto;flex:none;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.35))}
+.by{margin:0;font-size:15px;max-width:60ch}
+.lead{font-size:clamp(17px,1.5vw,19px);max-width:56ch;margin-top:16px}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(18px,3vw,40px);margin-top:28px;align-items:stretch}
+.art{position:relative;min-height:clamp(300px,38vw,460px);background:rgba(0,0,0,.12);border:3px solid var(--ink)}
+.art canvas{position:absolute;inset:0;width:100%;height:100%}
+.art .tag{position:absolute;left:12px;bottom:10px;background:var(--ink);color:var(--paper);font:13px var(--px);padding:4px 8px}
+.kp{display:grid;border:3px solid var(--ink);background:var(--paper)}
+.kp div{padding:14px 16px;border-bottom:3px solid var(--ink)}
+.kp div:last-child{border-bottom:0}
+.kp b{display:block;font:clamp(30px,3.4vw,44px)/1 var(--px);color:var(--ink)}
+.kp div:nth-child(2) b{color:var(--mag)}
+.kp span{font-size:14.5px}
+.nav{position:sticky;top:0;z-index:20;background:var(--ink);display:flex;gap:2px;overflow-x:auto;padding:6px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;color:var(--paper);font:13px var(--px);padding:10px;min-height:40px}
+.nav a:hover{background:var(--mag)}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .src{color:rgba(243,241,234,.72)}
+.mag{background:var(--mag);color:#fff}
+.tealf{background:var(--teal)}
+.palio{display:grid;grid-template-rows:repeat(10,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;aspect-ratio:52/10;margin-top:18px}
+.palio i{display:block}
+.lg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14.5px}
+.lg i{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
+.card{background:#fff;color:var(--ink);border:3px solid var(--ink);padding:20px;box-shadow:6px 6px 0 var(--ink)}
+.dark .card{box-shadow:6px 6px 0 var(--teal)}
+.src{font-size:13.5px;color:var(--mute)}
+.card .src{color:var(--mute)}
+.est{display:inline-block;font:12px var(--px);color:var(--mag);background:#fff;border:2px solid var(--mag);padding:1px 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:2px solid var(--line);text-align:right;white-space:nowrap}
+th{font:12.5px var(--px)}
+th:first-child,td:first-child{text-align:left}
+.sw{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid var(--ink)}
+.pb{display:grid;grid-template-columns:10em minmax(0,1fr) 4.6em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.cells{display:flex;gap:2px}
+.cells i{flex:1 1 0;aspect-ratio:1;max-width:16px;background:var(--tealD)}
+.cells i.o{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.pb.me .cells i:not(.o){background:var(--mag)}
+.pb b{font:14px var(--px);text-align:right;white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.tier{border:3px solid var(--paper);padding:18px;position:relative;overflow:hidden;color:var(--ink)}
+.tier::after{content:"";position:absolute;right:0;top:0;width:48px;height:48px;background:conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/12px 12px;opacity:.3}
+.tier h3{font-size:24px}
+.tier p{font-size:15px;margin:.35em 0 0}
+.tier .ix{font:16px var(--px)}
+.t-e{background:var(--tealL)}.t-c{background:var(--teal)}.t-a{background:var(--parq)}.t-x{background:var(--mag);color:#fff}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;margin-top:30px}
+.calc label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+select{width:100%;font:16px var(--t);padding:10px 12px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);min-height:44px}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+button{font:12.5px var(--px);min-height:44px;padding:8px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button:hover{background:var(--tealL)}
+button:active{transform:translate(3px,3px);box-shadow:none}
+.res{border:3px solid var(--paper);padding:22px;color:#fff;display:flex;flex-direction:column;gap:10px;transition:background .3s}
+.res .cat{font:clamp(40px,5vw,62px)/1 var(--px)}
+.res .sc{font-size:15px}
+.res table td,.res table th{border-color:rgba(255,255,255,.3);color:inherit}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.rules .card h3{margin-bottom:6px}
+.curve{position:relative;min-height:250px;margin-top:18px}
+.curve svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px var(--px);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tk{background:#fff;border:3px solid var(--ink);display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink)}
+.tk .top{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:6px;align-items:end;padding:14px 16px 0;border-bottom:3px dashed var(--ink);min-height:132px}
+.tk .top svg{width:74px;height:86px;display:block}
+.tk h3{font-size:20px}
+.tk .pr{font:22px/1.1 var(--px);white-space:nowrap;display:block;margin:6px 0 12px}
+.tk .body{padding:14px 16px 18px;font-size:15px}
+.tk ul{margin:6px 0 0;padding-left:18px}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
+.big{font:800 clamp(40px,5vw,64px)/1.05 var(--h);letter-spacing:-.02em;color:var(--mag);margin-top:6px}
+.sbar{margin-top:16px}
+.sbar .pb{grid-template-columns:6.5em minmax(0,1fr) 4.6em}
+.sbar .cells i.n{background:var(--ink)}
+.sbar .cells i.g{background:var(--mag)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:3px solid var(--ink)}
+.steps b{font:15px var(--px);white-space:nowrap}
+.foot a{color:#fff}
+.foot ol{padding-left:20px;font-size:14px}
+.foot li{margin:5px 0}
+.sig{display:flex;align-items:center;gap:14px;margin-top:22px}
+.sig img{width:58px;height:auto;flex:none}
+.stamp{filter:url(#rough)}
+@media(max-width:1100px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.calc,.sim,.two,.hero-row{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp div:nth-child(odd){border-right:3px solid var(--ink)}.kp div:nth-child(3){border-bottom:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.tiers,.packs{grid-template-columns:minmax(0,1fr)}.pb,.sbar .pb{grid-template-columns:6.8em minmax(0,1fr) 3.8em;font-size:13.5px}.pb b{font-size:12px}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}.palio{gap:1px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+
+<header class="band grid-bg">
+<div class="w">
+<div class="hd"><img src="logo-bbd.webp" alt="Logo du Boulazac Basket Dordogne" width="226" height="240"><p class="by">Étude de billetterie pour le Boulazac Basket Dordogne, par Maxime Chades, candidat à l'alternance marketing et commercial dès janvier 2027. Décembre 2026.</p></div>
+<h1>Le Palio est plein à 97 %. Maintenant, tout se joue sur le prix.</h1>
+<p class="lead">Avec 4 922 spectateurs de moyenne en 2025-2026, le BBD a la 6e affluence de Betclic Élite. Je propose quatre catégories de matchs au lieu de deux, des prix qui montent quand un match se vend vite, des packs pour les familles et les étudiants, et un test sur la phase retour 2026-2027.</p>
+<div class="hero-row">
+<div class="art"><canvas id="dunk" role="img" aria-label="Illustration : un joueur pixelisé smashe un ballon dans un panier"></canvas><span class="tag">Palio · 5 200 places</span></div>
+<div class="kp">
+<div><b>4 922</b><span>spectateurs de moyenne en 2025-2026</span></div>
+<div><b>97 %</b><span>de remplissage (ligue : 92 %)</span></div>
+<div><b>+12 %</b><span>sur 2024-2025 (4 376 en Pro B)</span></div>
+<div><b>1 000+</b><span>abonnés 2026-2027, 90 % de réabonnement</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Sections"><a href="#palio">Le Palio</a><a href="#constat">Constat</a><a href="#modele">4 catégories</a><a href="#grille">Grille</a><a href="#regles">Règles</a><a href="#packs">Packs</a><a href="#simulation">Simulation</a><a href="#test">Plan de test</a><a href="#sources">Sources</a></nav>
+
+<section class="band dark" id="palio">
+<div class="w">
+<h2>Un soir moyen au Palio, en 520 pixels de 10 places</h2>
+<div class="palio" id="palioGrid" role="img" aria-label="Répartition moyenne des 5 200 places : environ 1 000 abonnés, 800 partenaires et invités, 3 120 billets au match, 280 places vides"></div>
+<div class="lg"><span><i style="background:var(--teal)"></i>Abonnés, ≈ 1 000</span><span><i style="background:var(--tealL)"></i>Partenaires et invités, ≈ 800 <span class="est">simulation</span></span><span><i style="background:var(--mag)"></i>Billets vendus au match, ≈ 3 120 <span class="est">simulation</span></span><span><i style="background:var(--parq)"></i>Places vides, ≈ 280 (chiffre réel)</span></div>
+</div>
+</section>
+<div class="frieze" aria-hidden="true"></div>
+
+<section class="band" id="constat">
+<div class="w two">
+<div>
+<h2>Le BBD vend déjà presque tout. L'argent se gagne sur les grosses affiches.</h2>
+<p>Depuis la venue de Gravelines le 11 novembre 2025, il y a toujours eu plus de 4 850 spectateurs au Palio. La demande dépasse l'offre sur les grosses affiches, pendant que quelques soirs de semaine laissent encore des sièges vides.</p>
+<p>Le club a déjà deux niveaux de prix, « Matchs Classiques » et « Matchs Elite + ». Mais l'écart est faible : en plein tarif, Elite + ne coûte que 3 à 10 € de plus selon la tribune, soit environ +16 %. Pour un derby contre Limoges joué à guichets fermés, le club vend sous le prix que les gens sont prêts à payer, et la différence part dans la revente entre particuliers.</p>
+<p>Ce qui ne doit pas changer : le Palio reste une salle populaire. Les abonnés ne sont pas concernés, et les tarifs enfants et étudiants restent bas dans les tribunes populaires.</p>
+</div>
+<div class="card">
+<h3>Affluence moyenne, Betclic Élite</h3>
+<p class="src" style="margin-top:2px">1 carré = 200 spectateurs. Les carrés vides montent jusqu'à 6 000.</p>
+<div id="cmp"></div>
+<p class="src">Moyenne ligue et Paris : bilan LNB à mi-saison 2025-2026. BBD : chiffres LNB de fin de saison relayés par ICI Périgord.</p>
+</div>
+</div>
+<div class="w card" style="margin-top:30px">
+<h3>Tarifs actuels au match, affichés par le club</h3>
+<div class="scroll"><table id="cur"></table></div>
+<p class="src">Source : page « Informations et tarifs » du site officiel, consultée le 10 décembre 2026. Les tribunes y sont identifiées par leur couleur ; les noms Périgord vert, pourpre, blanc, noir et Carré or figurent sur la page, le lien exact entre chaque couleur et chaque nom est ma lecture, à confirmer. Réduit : 17 ans et moins, étudiants.</p>
+</div>
+</section>
+<div class="frieze" aria-hidden="true"></div>
+
+<section class="band dark" id="modele">
+<div class="w">
+<h2>Quatre catégories de matchs, classées par une grille de points</h2>
+<p>Chaque match à domicile reçoit une note sur cinq critères à la publication du calendrier. La note donne la catégorie, et la catégorie donne le prix de départ. Les deux niveaux actuels deviennent les deux du milieu : le changement est facile à expliquer aux supporters.</p>
+<div class="tiers">
+<div class="tier t-e"><span class="ix">x 0,88</span><h3>Essentiel</h3><p>Mardi ou jeudi soir, adversaire du bas de tableau. Le prix d'appel pour faire venir de nouveaux publics.</p></div>
+<div class="tier t-c"><span class="ix">x 1,00</span><h3>Classique</h3><p>Le cœur de la saison. Les prix actuels « Matchs Classiques » restent inchangés.</p></div>
+<div class="tier t-a"><span class="ix">≈ x 1,16</span><h3>Affiche</h3><p>Top 4, samedi soir, vacances ou fêtes. Les prix actuels « Elite + ».</p></div>
+<div class="tier t-x"><span class="ix">x 1,35</span><h3>Choc</h3><p>Derbys de Nouvelle-Aquitaine (Limoges, Pau), ASVEL, Paris, Monaco, soirée événement. Trois matchs par saison au maximum.</p></div>
+</div>
+<div class="calc">
+<div class="card">
+<h3>Classer un match</h3>
+<div class="pre"><button type="button" data-p="3,2,1,1,1">Derby Limoges, samedi</button><button type="button" data-p="0,0,0,0,0">Mardi contre un promu</button><button type="button" data-p="2,2,0,0,0">Samedi contre l'ASVEL</button></div>
+<label for="c0">Adversaire</label>
+<select id="c0"><option value="0">Bas de tableau ou promu</option><option value="1" selected>Milieu de tableau</option><option value="2">Top 4 ou grand nom (ASVEL, Paris, Monaco)</option><option value="3">Derby régional (Limoges, Pau)</option></select>
+<label for="c1">Créneau</label>
+<select id="c1"><option value="0">Mardi, mercredi ou jeudi</option><option value="1">Vendredi soir ou dimanche</option><option value="2" selected>Samedi soir</option></select>
+<label for="c2">Période</label>
+<select id="c2"><option value="0" selected>Période scolaire</option><option value="1">Vacances scolaires (zone A) ou fêtes</option></select>
+<label for="c3">Enjeu sportif</label>
+<select id="c3"><option value="0" selected>Normal</option><option value="1">Course aux play-offs ou au maintien</option></select>
+<label for="c4">Soirée spéciale</label>
+<select id="c4"><option value="0" selected>Non</option><option value="1">Oui (Noël, maillot spécial, star adverse)</option></select>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+</div>
+<p class="src">Seuils : 0 à 2 points, Essentiel ; 3 à 4, Classique ; 5 à 6, Affiche ; 7 et plus, Choc. Le classement est proposé par la billetterie et validé par la direction à J-30.</p>
+</div>
+</section>
+<div class="frieze" aria-hidden="true"></div>
+
+<section class="band" id="grille">
+<div class="w">
+<h2>La grille proposée : plus haut sur les chocs, plus bas en semaine</h2>
+<p>Classique et Affiche reprennent les prix actuels du club. Essentiel est environ 12 % moins cher, Choc environ 35 % plus cher. Le tarif réduit reste plafonné à 12 € dans les trois tribunes populaires, quel que soit le match.</p>
+<div class="card scroll" style="margin-top:18px"><table id="grid"></table></div>
+<p class="src" style="margin-top:14px">Prix en euros, plein / réduit. Colonnes Essentiel et Choc : proposition <span class="est">simulation</span>. Prix moyen payé calculé avec une répartition des billets par tribune et 75 % de plein tarif <span class="est">simulation</span>.</p>
+</div>
+</section>
+
+<section class="band tealf" id="regles">
+<div class="w two">
+<div>
+<h2>Des prix qui montent avec la demande, et ne baissent jamais</h2>
+<p>Le prix de départ est publié à J-30. Ensuite, la billetterie suit le rythme des ventes chaque semaine. Si un match se vend plus vite que prévu, le prix monte par paliers de 1 € (tribunes populaires) ou 2 € (tribunes premium), sans jamais dépasser le prix de la catégorie au-dessus.</p>
+<p>Acheter tôt est toujours le meilleur choix, ce qui protège la confiance des supporters. Les places restantes en fin de vente passent par les packs, jamais par une baisse publique.</p>
+<div class="curve card"><svg id="curve" role="img" aria-label="Exemple : prix d'une place en Périgord blanc pour un match Affiche qui se vend vite, de 33 à 38 euros"></svg></div>
+<p style="font-size:13.5px;margin-top:14px"><span class="est">simulation</span> Exemple en Périgord blanc, match Affiche : départ à 33 €, plafond au prix Choc de 38 €.</p>
+</div>
+<div class="rules">
+<div class="card"><h3>Abonnés protégés</h3><p>Aucun changement pour les plus de 1 000 abonnés. Ils gardent leur place et leur prix ; la dynamique ne porte que sur les billets au match.</p></div>
+<div class="card"><h3>Plafond clair</h3><p>Une place ne coûte jamais plus que le prix publié de la catégorie supérieure. Pas d'algorithme opaque, pas de prix à 150 €.</p></div>
+<div class="card"><h3>Accès populaire</h3><p>Réduit plafonné à 12 € en Périgord vert, pourpre et tribune McDonald's, même pour un Choc.</p></div>
+<div class="card"><h3>Transparence</h3><p>La catégorie de chaque match est affichée sur le calendrier du site et de l'appli, avec sa couleur, dès la sortie du calendrier.</p></div>
+<div class="card"><h3>Avant-vente</h3><p>Les abonnés et les membres des clubs de supporters achètent les matchs Choc 48 h avant le grand public.</p></div>
+</div>
+</div>
+</section>
+<div class="frieze" aria-hidden="true"></div>
+
+<section class="band" id="packs">
+<div class="w">
+<h2>Quatre packs pour remplir les soirs calmes et fidéliser les nouveaux publics</h2>
+<p>Les packs ont deux buts : donner une raison de venir un mardi soir, et faire d'un spectateur occasionnel un futur abonné. Les prix des packs sont des propositions <span class="est">simulation</span>.</p>
+<div class="packs" id="packList" style="margin-top:22px"></div>
+</div>
+</section>
+
+<section class="band dark" id="simulation">
+<div class="w sim">
+<div>
+<h2>Simulation : environ 65 000 € de plus en billetterie sur une saison</h2>
+<p>Quinze matchs à domicile. Volumes de billets au match calés sur la moyenne 2025-2026 (environ 3 120 billets vendus par soir hors abonnés et invités). Les chocs ne gagnent pas de spectateurs, la salle est déjà pleine : ils gagnent du prix. Les matchs Essentiel gagnent du public grâce aux packs.</p>
+</div>
+<div class="card">
+<p style="margin:0">Recette des billets au match par saison <span class="est">simulation</span></p>
+<div class="big" id="delta"></div>
+<div id="tot"></div>
+<div class="sbar" id="sbar"></div>
+<p class="src">1 carré = 20 000 €. En noir, la recette actuelle ; en magenta, le gain. Dans un scénario prudent où les chocs ne montent pas en cours de vente, le gain reste d'environ 45 000 €.</p>
+</div>
+</div>
+<div class="w">
+<div class="card scroll" style="margin-top:28px"><table id="sim"></table></div>
+<p class="src" style="margin-top:14px"><span class="est">simulation</span> Aucune valeur de ce tableau n'est un chiffre du club : répartition des matchs, volumes par catégorie, part de packs (3 % de remise moyenne sur Classique et Essentiel) et effet des paliers (+4 % sur Choc, +3 % sur Affiche). Recette billetterie au match uniquement, hors abonnements, hospitalités et buvette.</p>
+</div>
+</section>
+<div class="frieze" aria-hidden="true"></div>
+
+<section class="band" id="test">
+<div class="w two">
+<div>
+<h2>Un test sur la phase retour, lancé dès mon arrivée en janvier</h2>
+<p>Le calendrier de la phase retour est connu, les abonnements sont vendus : c'est le bon moment pour tester sans risque, mesurer, puis intégrer le modèle à la campagne d'abonnement 2027-2028.</p>
+<h3 style="margin-top:22px">Indicateurs suivis chaque semaine</h3>
+<ul>
+<li>Recette par place mise en vente, par catégorie</li>
+<li>Taux de remplissage des matchs Essentiel</li>
+<li>Part de primo-acheteurs et taux de retour à un 2e match</li>
+<li>Ventes de packs et conversion en abonnés</li>
+<li>Annonces de revente observées sur les matchs Choc</li>
+<li>Avis des supporters (questionnaire après match)</li>
+</ul>
+</div>
+<ol class="steps">
+<li><b>Janv. 2027</b><span>Début de l'alternance. Validation par la direction et la billetterie, vérification que le logiciel de billetterie gère les paliers de prix.</span></li>
+<li><b>Fin janv. 2027</b><span>Classement des matchs retour, rencontre avec les clubs de supporters, annonce du calendrier en couleurs.</span></li>
+<li><b>Févr. à mai 2027</b><span>Test en conditions réelles, point hebdomadaire sur les ventes, lancement du Pass Campus et du Pack Tribu.</span></li>
+<li><b>Juin 2027</b><span>Bilan chiffré, ajustement des coefficients, intégration au plan d'abonnement 2027-2028.</span></li>
+</ol>
+</div>
+</section>
+
+<footer class="band mag foot" id="sources">
+<div class="w two">
+<div>
+<h2>Hypothèses à confirmer avec le club</h2>
+<p>Nombre de places partenaires et invités par match, répartition des billets par tribune, part de plein tarif, correspondance exacte des couleurs de tribune, capacités du logiciel de billetterie, coût de l'apéritif PME. Toutes ces valeurs sont marquées « simulation » dans la page.</p>
+<h3 style="margin-top:26px">Pourquoi moi</h3>
+<p>Le BBD est le premier club que j'ai suivi enfant, de ses épopées jusqu'au retour en Betclic Élite. Mon profil joue des deux côtés du terrain : une expérience en droit, utile pour les conditions de vente et les contrats ; la data et le CRM, que j'ai mis en place chez Tépacap et pratiqués avec le suivi des ventes chez Décathlon Boulazac ; et une culture terrain, du handball aux Girondins au basket, NBA comme européen, en passant par le streetwear. Disponible en alternance dès janvier 2027.</p>
+<div class="sig"><img src="logo-bbd.webp" alt="" width="226" height="240"><span>Maxime Chades<br>Étude non commandée par le club, réalisée pour ma candidature.</span></div>
+</div>
+<div>
+<h3>Sources</h3>
+<ol>
+<li><a href="https://www.ici.fr/nouvelle-aquitaine/dordogne-24/le-boulazac-basket-dordogne-bat-encore-son-record-d-affluence-7109433">ICI Périgord, « Le BBD bat encore son record d'affluence », 23 mai 2026</a> : 4 922 de moyenne, 97 %, 6e sur 16, 4 376 et 88 % en 2024-2025</li>
+<li><a href="https://cdn.lnb.fr/uploads/content-library/687ea1e199dab29092ca8ac72dc0937673aa5b25b224170756a37d8b45bf1623.pdf">LNB, bilan des affluences à mi-saison 2025-2026</a> : moyenne 4 095, 92 %, Paris 5 928</li>
+<li><a href="https://www.bebasket.fr/orleans-en-passe-de-pulveriser-le-record-de-la-meilleure-affluence-de-lnb-paris-n1-en-betclic-elite">BeBasket, affluences à mi-saison, 28 janvier 2026</a></li>
+<li><a href="https://info.fr/boulazac-basket-dordogne-depasse-1000-abonnes-saison-2026/">info.fr, « Plus de 1 000 abonnés pour 2026-2027 », 23 juillet 2026</a> : 90 % de réabonnement, +15 €</li>
+<li><a href="https://www.boulazac-basket-dordogne.com/billetterie/informations-tarifs/">Site officiel du BBD, informations et tarifs</a>, consulté le 10 décembre 2026</li>
+<li><a href="https://en.wikipedia.org/wiki/Le_Palio_(Boulazac)">Wikipedia, Le Palio</a> : 5 200 places pour le basket</li>
+<li><a href="https://lnb.fr/en/news/le-calendrier-de-la-betclic-elite-20262027-est-connu">LNB, calendrier Betclic Élite 2026-2027</a> : Limoges, Pau, ASVEL, Paris dans l'élite</li>
+</ol>
+</div>
+</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const fr=(n,d)=>n.toFixed(d).replace('.',',');
+const T=[
+ {n:'Périgord vert',c:'#2f6b1f',w:.30,e:[11,6],k:[13,8],a:[16,9],x:[18,9]},
+ {n:'Périgord pourpre',c:'#a2286f',w:.20,e:[16,8],k:[18,10],a:[22,11],x:[24,12]},
+ {n:'Tribune McDonald\'s',c:'#2b5a3a',w:.15,e:[17,9],k:[19,11],a:[24,12],x:[26,12]},
+ {n:'Périgord blanc',c:'#ffffff',w:.15,e:[25,13],k:[28,15],a:[33,17],x:[38,20]},
+ {n:'Périgord noir',c:'#000000',w:.10,e:[29,18],k:[33,20],a:[38,22],x:[45,24]},
+ {n:'Carré or',c:'#e3c548',w:.06,e:[44,22],k:[50,25],a:[55,27],x:[68,35]},
+ {n:'Tribune rouge (bord terrain)',c:'#e2332a',w:.04,e:[57,31],k:[65,35],a:[75,39],x:[88,46]}];
+const K={e:'Essentiel',k:'Classique',a:'Affiche',x:'Choc'};
+const KC={e:'#8fd3d4',k:'#00989C',a:'#D9A56B',x:'#C0187E'};
+const panier=t=>T.reduce((s,r)=>s+r.w*(.75*r[t][0]+.25*r[t][1]),0);
+const sw=c=>`<span class="sw" style="background:${c}"></span>`;
+
+/* dunkeur pixelisé */
+const cv=$('#dunk');
+const drawDunk=()=>{
+ const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+ const cell=W<520?7:9,cols=Math.floor(W/cell),rows=Math.floor(H/cell);
+ const o=document.createElement('canvas');o.width=cols;o.height=rows;const c=o.getContext('2d');
+ const S=Math.min(cols/116,rows/108),ox=(cols-116*S)/2,oy=(rows-108*S)/2;
+ const P=(x,y)=>[ox+x*S,oy+y*S];
+ const seg=(pts,w,col)=>{c.strokeStyle=col;c.lineWidth=w*S;c.lineCap='round';c.lineJoin='round';c.beginPath();pts.forEach((p,i)=>{const q=P(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()};
+ const dot=(x,y,r,col)=>{const q=P(x,y);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],r*S,0,7);c.fill()};
+ seg([[108,2],[108,36]],3.2,'#0000ff');seg([[88,22],[108,22]],2.6,'#0000ff');
+ seg([[89,24],[92,38],[101,38],[106,24]],1.5,'#0000ff');seg([[93,25],[96,38]],1.3,'#0000ff');seg([[100,25],[98,38]],1.3,'#0000ff');
+ const Wt='#ffffff';
+ seg([[58,32],[50,64]],15,Wt);
+ seg([[58,36],[70,24],[80,14]],7,Wt);
+ seg([[52,40],[38,46],[30,38]],6.5,Wt);
+ seg([[50,62],[62,78],[56,98]],10,Wt);
+ seg([[47,62],[36,80],[22,86]],10,Wt);
+ seg([[56,98],[64,101]],6,Wt);seg([[22,86],[16,92]],6,Wt);
+ dot(61,21,8,Wt);
+ dot(88,12,8,'#ff0000');
+ const d=c.getImageData(0,0,cols,rows).data;
+ g.clearRect(0,0,W,H);
+ const ofx=(W-cols*cell)/2,ofy=(H-rows*cell)/2;
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  const i=(y*cols+x)*4,r=d[i],gg=d[i+1],b=d[i+2],a=d[i+3];
+  let col=null;
+  if(a>100){
+   if(r>140&&gg<130&&b<130)col=(x+y)%2?'#C0187E':'#0b0b0b';
+   else if(b>140&&r<130)col='#0b0b0b';
+   else if(a>190)col='#F3F1EA';
+   else col=(x+y)%2?'#F3F1EA':null;
+  } else if((x*7+y*13)%29===0)col='rgba(243,241,234,.4)';
+  if(col){g.fillStyle=col;g.fillRect(ofx+x*cell+1,ofy+y*cell+1,cell-2,cell-2)}
+ }
+};
+const roD=new ResizeObserver(drawDunk);roD.observe(cv);
+
+/* Palio en 520 pixels */
+const segs=[[100,'#00989C'],[80,'#8fd3d4'],[312,'#C0187E'],[28,'#D9A56B']];
+$('#palioGrid').innerHTML=segs.map(s=>`<i style="background:${s[1]}"></i>`.repeat(s[0])).join('');
+
+/* comparaison en carrés de 200 */
+const C=[['Paris Basketball',5928],['BBD 2025-2026',4922,1],['BBD 2024-2025 (Pro B)',4376,1],['Moyenne Betclic Élite',4095]];
+$('#cmp').innerHTML=C.map(c=>{const n=Math.round(c[1]/200);return `<div class="pb${c[2]?' me':''}"><span>${c[0]}</span><div class="cells">${'<i></i>'.repeat(n)}${'<i class="o"></i>'.repeat(Math.max(0,30-n))}</div><b>${c[1].toLocaleString('fr-FR')}</b></div>`}).join('');
+
+/* tarifs actuels */
+$('#cur').innerHTML='<thead><tr><th>Tribune</th><th>Classique plein</th><th>Classique réduit</th><th>Elite + plein</th><th>Elite + réduit</th><th>Écart plein</th></tr></thead><tbody>'+T.map(r=>`<tr><td>${sw(r.c)}${r.n}</td><td>${r.k[0]} €</td><td>${r.k[1]} €</td><td>${r.a[0]} €</td><td>${r.a[1]} €</td><td>+${r.a[0]-r.k[0]} €</td></tr>`).join('')+'</tbody>';
+
+/* grille proposée */
+$('#grid').innerHTML='<thead><tr><th>Tribune</th>'+Object.keys(K).map(k=>`<th>${sw(KC[k])}${K[k]}</th>`).join('')+'</tr></thead><tbody>'+T.map(r=>`<tr><td>${sw(r.c)}${r.n}</td>${Object.keys(K).map(k=>`<td>${r[k][0]} / ${r[k][1]} €</td>`).join('')}</tr>`).join('')+`<tr><td><b>Prix moyen payé</b></td>${Object.keys(K).map(k=>`<td><b>${fr(panier(k),2)} €</b></td>`).join('')}</tr></tbody>`;
+
+/* calculateur */
+const ids=['c0','c1','c2','c3','c4'];
+const calc=()=>{
+ const s=ids.reduce((a,i)=>a+ +$('#'+i).value,0);
+ const k=s>=7?'x':s>=5?'a':s>=3?'k':'e';
+ const r=$('#res');r.style.background=k==='e'?'#1d5f60':k==='k'?'#00777a':k==='a'?'#7a5428':'#9c1266';
+ const pk=k==='x'?'Pack 3 Chocs, avant-vente 48 h':k==='a'?'paliers de prix actifs dès J-21':k==='k'?'Pack Tribu et Pass Campus':'Pack Tribu, Pass Campus et Afterwork PME';
+ const meter=Array.from({length:8},(_,i)=>`<i style="display:inline-block;width:18px;height:18px;margin-right:3px;background:${i<s?'#fff':'rgba(255,255,255,.22)'}"></i>`).join('');
+ r.innerHTML=`<span class="sc">${s} points sur 8</span><span>${meter}</span><span class="cat">${K[k]}</span><table><tr><th>Tribune</th><th>Plein</th><th>Réduit</th></tr>${[0,3,5].map(i=>`<tr><td>${T[i].n}</td><td>${T[i][k][0]} €</td><td>${T[i][k][1]} €</td></tr>`).join('')}</table><span class="sc">À activer : ${pk}</span>`;
+};
+ids.forEach(i=>$('#'+i).addEventListener('change',calc));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{b.dataset.p.split(',').forEach((v,i)=>$('#'+ids[i]).value=v);calc()}));
+calc();
+
+/* packs avec silhouettes tampon */
+const fig=(parts,balls)=>`<svg viewBox="0 0 96 112" aria-hidden="true"><g class="stamp" fill="none" stroke="#0b0b0b" stroke-linecap="round" stroke-linejoin="round">${parts.map(p=>`<polyline points="${p[0]}" stroke-width="${p[1]}"/>`).join('')}</g>${balls.map(b=>`<g class="stamp"><circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="${b[3]||'#0b0b0b'}"/></g>`).join('')}</svg>`;
+const PK=[
+ {n:'Pack Tribu',p:'49 €',c:'#8fd3d4',f:fig([['30,34 26,66',11],['26,66 20,100',8],['26,66 34,100',8],['30,40 44,58',6],['30,40 18,58',6],['62,64 60,84',9],['60,84 55,104',6.5],['60,84 66,104',6.5],['61,68 48,60',5],['61,68 72,80',5]],[[31,22,9],[63,53,7],[80,88,7,'#C0187E']]),
+  d:'2 adultes et 2 enfants en Périgord pourpre, matchs Essentiel et Classique.',l:['2 tickets buvette de 5 € inclus','Enfant en plus : 8 €','Valeur au détail : 66 €, soit −26 %','Pour : les familles du Grand Périgueux']},
+ {n:'Pass Campus',p:'30 €',c:'#00989C',f:fig([['46,36 44,70',12],['44,70 30,100',8],['44,70 58,102',8],['46,42 64,34 70,18',6],['46,42 30,54',6],['38,40 30,62',10]],[[48,22,9],[74,12,8,'#C0187E']]),
+  d:'5 matchs au choix hors Choc, en Périgord vert, avec la carte étudiante.',l:['6 € le match au lieu de 8 €','Dernière minute à J-1 : places restantes à 6 €','Une soirée étudiante par mois avec les campus de Périgueux']},
+ {n:'Pack 3 Chocs',p:'102 €',c:'#C0187E',f:fig([['50,32 42,64',13],['50,36 62,22 72,10',6],['44,40 30,46 24,38',6],['42,62 54,78 48,100',9],['40,62 28,80 14,86',9]],[[54,18,8],[80,8,7,'#F3F1EA']]),
+  d:'Les 3 matchs Choc de la saison à la même place, en Périgord blanc, en avant-vente.',l:['3 × 38 € = 114 €, soit −10 %','Vend les places tôt et limite la revente','Première marche vers l\'abonnement']},
+ {n:'Afterwork PME',p:'320 € HT',c:'#D9A56B',f:fig([['36,38 36,74',12],['36,74 30,104',8],['36,74 44,104',8],['36,44 54,50 58,36',5.5],['36,44 22,64',5.5],['66,40 66,74',11],['66,74 60,104',8],['66,74 72,104',8],['66,46 80,56',5.5]],[[37,24,8.5],[67,27,8],[58,30,4,'#C0187E']]),
+  d:'10 places en Périgord blanc et un apéritif d\'une heure avant le match, matchs Essentiel en semaine.',l:['Billets seuls : 10 × 25 € = 250 €','Premier pas vers un contrat de partenariat','Prix et coût traiteur <span class="est">simulation</span>']}];
+$('#packList').innerHTML=PK.map(p=>`<div class="tk"><div class="top" style="background:${p.c}${p.c==='#C0187E'?';color:#fff':''}"><div><h3>${p.n}</h3><span class="pr">${p.p}</span></div>${p.f}</div><div class="body"><p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+/* simulation */
+const M=[
+ {k:'x',n:3,now:'a',v0:3400,v1:3400,up:1.04},
+ {k:'a',n:4,now:'mix',v0:3300,v1:3320,up:1.03},
+ {k:'k',n:6,now:'k',v0:3050,v1:3080,up:.97},
+ {k:'e',n:2,now:'k',v0:2850,v1:3100,up:.97}];
+let t0=0,t1=0;
+const bars=[];
+const rows=M.map(m=>{
+ const p0=m.now==='mix'?(panier('a')+panier('k'))/2:panier(m.now);
+ const p1=panier(m.k)*m.up;
+ const r0=m.n*m.v0*p0,r1=m.n*m.v1*p1;t0+=r0;t1+=r1;bars.push([m.k,r0,r1]);
+ return `<tr><td>${sw(KC[m.k])}${K[m.k]}</td><td>${m.n}</td><td>${m.v0.toLocaleString('fr-FR')} → ${m.v1.toLocaleString('fr-FR')}</td><td>${fr(p0,1)} → ${fr(p1,1)} €</td><td>${eur(r0)}</td><td>${eur(r1)}</td></tr>`;});
+$('#sim').innerHTML='<thead><tr><th>Catégorie</th><th>Matchs</th><th>Billets / match</th><th>Prix moyen</th><th>Recette actuelle</th><th>Recette proposée</th></tr></thead><tbody>'+rows.join('')+`<tr><td><b>Saison</b></td><td>15</td><td></td><td></td><td><b>${eur(t0)}</b></td><td><b>${eur(t1)}</b></td></tr></tbody>`;
+$('#delta').textContent='+'+eur(t1-t0);
+$('#tot').innerHTML=`<p style="margin:.4em 0 0">de ${eur(t0)} à ${eur(t1)}, soit <b>+${fr((t1/t0-1)*100,1)} %</b>, avec environ ${(M.reduce((a,m)=>a+m.n*(m.v1-m.v0),0)).toLocaleString('fr-FR')} spectateurs de plus sur la saison.</p>`;
+$('#sbar').innerHTML=bars.map(b=>{const a=Math.round(b[1]/2e4),z=Math.round(b[2]/2e4);return `<div class="pb"><span>${K[b[0]]}</span><div class="cells">${'<i class="n"></i>'.repeat(Math.min(a,z))}${'<i class="g"></i>'.repeat(Math.max(0,z-a))}${'<i class="o"></i>'.repeat(Math.max(0,20-Math.max(a,z)))}</div><b>${b[2]>=b[1]?'+':''}${Math.round((b[2]-b[1])/1000)} k€</b></div>`}).join('');
+
+/* courbe de prix en pixels */
+const s=$('#curve');
+const P=[[30,33],[24,33],[21,34],[17,35],[14,36],[10,37],[7,38],[3,38],[0,38]];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const L=44,R=W<520?14:22,Tp=34,B=34;
+ const x=d=>L+(30-d)/30*(W-L-R),y=v=>Tp+(39-v)/(39-31)*(H-Tp-B);
+ const cs=W<520?7:9;let sq='';
+ for(let d=30;d>=0;d-=0.5){let v=P[0][1];for(const p of P)if(d<=p[0])v=p[1];sq+=`<rect x="${x(d)-cs/2}" y="${y(v)-cs/2}" width="${cs}" height="${cs}" fill="${v>=38?'#C0187E':'#006F72'}"/>`;}
+ const ticks=(W<520?[30,15,0]:[30,21,14,7,0]).map(d=>`<text x="${x(d)}" y="${H-10}" text-anchor="middle">J-${d}</text>`).join('');
+ s.innerHTML=`<line x1="${L}" x2="${W-R}" y1="${y(38)-cs}" y2="${y(38)-cs}" stroke="#C0187E" stroke-dasharray="4 4" stroke-width="2"/><text x="${W-R}" y="${y(38)-cs-8}" text-anchor="end">Plafond 38 €</text>${[32,35,38].map(v=>`<text x="${L-10}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}${sq}<text x="${x(30)}" y="${y(33)+24}">Départ 33 €</text>${ticks}`;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
