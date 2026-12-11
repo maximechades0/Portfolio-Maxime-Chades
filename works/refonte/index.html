@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boulazac Basket Dordogne — concept de refonte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000;
+  --chalk:#EDEFEA;
+  --paper:#F8F9F6;
+  --teal:#00989C;
+  --teal-deep:#006F72;
+  --magenta:#C0187E;
+  --parquet:#D9A56B;
+  --line:rgba(0,0,0,.14);
+  --display:"Big Shoulders Display", Impact, sans-serif;
+  --text:"Familjen Grotesk", system-ui, sans-serif;
+  --wrap:min(1240px, calc(100% - 2.5rem));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{overflow-x:clip;margin:0;font-family:var(--text);background:var(--chalk);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- progress + nav ---------- */
+#progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:linear-gradient(90deg,var(--teal),var(--magenta));transform-origin:left;transform:scaleX(0)}
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(0,0,0,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:1.5rem;height:72px;color:#fff}
+.nav .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.nav .brand img{width:48px;height:48px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.nav .brand:hover img{transform:rotate(-14deg) scale(1.06)}
+.nav .brand span{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1;letter-spacing:.01em}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:.5rem .8rem;text-decoration:none;font-weight:500;border-radius:999px;transition:background .2s}
+.nav ul a:hover,.nav ul a.on{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.25rem;border-radius:999px;border:0;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.btn:active{transform:scale(.96)}
+.btn-mag{background:var(--magenta);color:#fff}
+.btn-mag:hover{background:#a3106a}
+.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-ghost:hover{background:currentColor}
+.btn-ghost:hover span{color:var(--chalk)}
+.hero .btn-ghost:hover span,.videos-sec .btn-ghost:hover span{color:#000}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:2px;background:currentColor;transition:transform .3s,opacity .3s}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
+.menu-open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open .burger i:nth-child(2){opacity:0}
+.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{background:#000;color:#fff;min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);position:relative;overflow:hidden}
+.hero-copy{padding:120px 0 56px max(1.25rem, calc((100vw - 1240px)/2));display:flex;flex-direction:column;justify-content:center;gap:2.4rem;position:relative;z-index:2}
+.kick{font-size:.95rem;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:.6rem}
+.kick b{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--magenta);box-shadow:0 0 0 0 rgba(192,24,126,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(192,24,126,0)}100%{box-shadow:0 0 0 0 rgba(192,24,126,0)}}
+.matchup{display:grid;gap:.2rem;margin:.6rem 0 0}
+.team{display:flex;align-items:center;gap:1rem}
+.team img{width:clamp(54px,6vw,84px);height:clamp(54px,6vw,84px);object-fit:contain;flex:none;background:#fff;border-radius:50%;padding:clamp(5px,.6vw,9px)}
+.team .bbd-badge{background:none}
+.team h1,.team .tn{font-family:var(--display);font-weight:900;font-size:clamp(3.4rem,8.4vw,8rem);line-height:.86;margin:0;letter-spacing:-.01em}
+.team.away .tn{color:transparent;-webkit-text-stroke:2px #fff}
+.vs{font-family:var(--display);font-weight:700;color:var(--teal);font-size:1.4rem;padding-left:calc(clamp(54px,6vw,84px) + 1rem)}
+.when{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;color:rgba(255,255,255,.78);margin-top:1.2rem}
+.count{display:flex;gap:.5rem;margin-top:1.4rem}
+.count div{min-width:76px;padding:.6rem .7rem .5rem;border:1.5px solid rgba(255,255,255,.18);border-radius:14px}
+.count strong{display:block;font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.count small{font-size:.8rem;color:rgba(255,255,255,.75)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.hero-photo{position:relative;margin:0;min-height:520px;overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.8);transform:scale(1.06);animation:heroZoom 18s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.35) 30%,rgba(0,0,0,0) 60%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 45%),linear-gradient(135deg,rgba(0,152,156,.45),rgba(192,24,126,.4));mix-blend-mode:normal}
+.hero-stand{position:absolute;right:max(1.25rem, calc((100vw - 1240px)/2));bottom:3.2rem;z-index:2;display:flex;align-items:center;gap:1rem;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:.9rem 1.2rem;text-decoration:none;color:#fff;transition:background .2s,transform .2s}
+.hero-stand:hover{background:var(--magenta);transform:translateY(-3px)}
+.hero-stand strong{font-family:var(--display);font-weight:900;font-size:2.6rem;line-height:.9}
+.hero-stand span{font-size:.88rem;line-height:1.3;color:rgba(255,255,255,.85)}
+.hero-photo figcaption{position:absolute;left:1.5rem;bottom:1.2rem;z-index:2;font-size:.8rem;color:rgba(255,255,255,.6)}
+
+/* ---------- last result strip ---------- */
+.last{background:var(--teal);color:#fff}
+.last .wrap{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:1.1rem 0}
+.last .score{display:flex;align-items:center;gap:.9rem;font-family:var(--display);font-weight:800;font-size:2rem;line-height:1}
+.last .score img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+.last p{margin:0}
+.last a{margin-left:auto;font-weight:600}
+
+/* ---------- section scaffolding ---------- */
+section{padding:clamp(4rem,9vw,7.5rem) 0}
+section:focus,.wrap:focus{outline:none}
+.head{display:flex;align-items:end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.head h2{font-family:var(--display);font-weight:900;font-size:clamp(2.8rem,6.5vw,5.4rem);line-height:.9;margin:0;letter-spacing:-.01em}
+.head p{max-width:46ch;margin:.6rem 0 0;color:rgba(0,0,0,.66)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:.45rem .95rem;font-weight:500;transition:background .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip:hover:not([aria-pressed="true"]){background:rgba(0,0,0,.07)}
+
+/* ---------- season ---------- */
+.record{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:2.2rem}
+.record div{padding:1rem 1rem 1rem 0}
+.record div+div{padding-left:1rem;border-left:1px solid var(--line)}
+.record strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3.2rem);line-height:1}
+.record small{color:rgba(0,0,0,.6)}
+.diffchart{position:relative;overflow:hidden;background:#000;border-radius:22px;padding:1.6rem 1.2rem 1rem;color:#fff;margin-bottom:2.6rem}
+.diffchart h3{margin:0 0 .2rem .4rem;font-weight:600;font-size:1rem}
+.diffchart .sub{margin:0 0 1rem .4rem;color:rgba(255,255,255,.75);font-size:.9rem}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:240px;position:relative;gap:6px}
+.bars::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(255,255,255,.25)}
+.bar{position:relative;background:none;border:0;padding:0;color:#fff}
+.bar i{position:absolute;left:14%;right:14%;border-radius:6px;transition:transform .25s,filter .25s;transform-origin:center}
+.bar.w i{bottom:50%;background:var(--teal)}
+.bar.l i{top:50%;background:var(--magenta)}
+.bar img{position:absolute;left:50%;width:28px;height:28px;object-fit:contain;transform:translateX(-50%);background:#fff;border-radius:50%;padding:3px}
+.bar.w img{top:calc(50% + 8px)}
+.bar.l img{bottom:calc(50% + 8px)}
+.bar:hover i,.bar:focus-visible i,.bar.on i{filter:brightness(1.25);transform:scaleX(1.18)}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#000;border-radius:12px;padding:.55rem .8rem;font-size:.88rem;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,-110%);transition:opacity .15s;white-space:nowrap;z-index:5}
+.tip.show{opacity:1}
+.tip b{font-family:var(--display);font-size:1.3rem}
+
+.games{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.game{display:grid;grid-template-columns:110px minmax(0,1fr) 150px auto;gap:1rem;align-items:center;padding:1rem .2rem;border-bottom:1px solid var(--line);transition:background .2s}
+.game:hover{background:rgba(255,255,255,.55)}
+.game .date{font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.05}
+.game .date small{display:block;font-family:var(--text);font-weight:400;font-size:.82rem;color:rgba(0,0,0,.6)}
+.game .opp{display:flex;align-items:center;gap:.9rem;min-width:0}
+.game .opp img{width:44px;height:44px;object-fit:contain;flex:none}
+.game .opp strong{display:block;font-size:1.08rem}
+.game .opp span{font-size:.86rem;color:rgba(0,0,0,.6);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.1rem .5rem;border-radius:999px;margin-right:.4rem;vertical-align:1px}
+.tag.h{background:var(--teal);color:#fff}
+.tag.a{box-shadow:inset 0 0 0 1px var(--ink)}
+.tag.c{background:var(--parquet)}
+.game .res{font-family:var(--display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.game .res em{font-style:normal;font-family:var(--text);font-size:.8rem;font-weight:700;padding:.1rem .45rem;border-radius:6px;color:#fff;vertical-align:4px;margin-right:.45rem}
+.game .res em.w{background:var(--teal)}.game .res em.l{background:var(--magenta)}
+.game .acts{display:flex;gap:.4rem;justify-content:flex-end}
+.mini{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:.38rem .8rem;font-size:.86rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.mini:hover{background:var(--ink);color:#fff}
+.mini.fill{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.mini.fill:hover{background:#a3106a}
+.game.next{padding-left:1rem;background:#fff;border-radius:14px;border-bottom-color:transparent;box-shadow:inset 4px 0 0 var(--magenta)}
+.more{margin-top:1.4rem}
+
+/* ---------- roster ---------- */
+.roster-sec{background:var(--paper)}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.player{position:relative;border:0;padding:0;background:#dfe3de;border-radius:20px;overflow:hidden;aspect-ratio:3/4;text-align:left;color:#fff;isolation:isolate;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.05);transition:filter .4s,transform .6s}
+.player::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85));z-index:1}
+.player .meta{position:absolute;left:1rem;right:1rem;bottom:.9rem;z-index:2}
+.player strong{display:block;font-family:var(--display);font-weight:800;font-size:1.65rem;line-height:.95}
+.player span{font-size:.85rem;opacity:.85}
+.player:hover img,.player:focus-visible img{filter:none;transform:scale(1.05)}
+.player:hover{transform:translateY(-6px) rotate(-.6deg)}
+.player .pos{position:absolute;top:.8rem;left:.8rem;z-index:2;background:var(--teal);color:#fff;border-radius:999px;padding:.15rem .6rem;font-size:.78rem;font-weight:600}
+.player.hide{display:none}
+
+dialog{border:0;padding:0;border-radius:24px;max-width:min(920px,94vw);width:100%;background:#000;color:#fff}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+dialog[open]{animation:dlg .35s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes dlg{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.x{position:absolute;top:.8rem;right:.8rem;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.4rem;line-height:1;z-index:3}
+.x:hover{background:var(--magenta)}
+.pdlg{display:grid;grid-template-columns:1fr 1fr}
+.pdlg img{width:100%;height:100%;object-fit:cover;max-height:80vh;background:#dfe3de}
+.pdlg .in{padding:2.4rem 2rem;display:flex;flex-direction:column;gap:1rem;justify-content:end}
+.pdlg h3{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,5vw,4.2rem);line-height:.88;margin:0}
+.pdlg p{margin:0;color:rgba(255,255,255,.75)}
+.pdlg .nav2{display:flex;gap:.5rem;margin-top:1rem}
+.pdlg .nav2 button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:999px;padding:.55rem 1rem}
+.pdlg .nav2 button:hover{background:rgba(255,255,255,.25)}
+
+/* ---------- news ---------- */
+.news{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,30%);gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.2rem;cursor:grab;scrollbar-width:thin}
+.news.drag{cursor:grabbing;scroll-snap-type:none}
+.news.drag a{pointer-events:none}
+.post{scroll-snap-align:start;text-decoration:none;display:flex;flex-direction:column;gap:.8rem;user-select:none}
+.post figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#000}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform .6s;-webkit-user-drag:none}
+.post:hover img{transform:scale(1.05)}
+.post time{font-size:.85rem;color:rgba(0,0,0,.58)}
+.post h3{margin:0;font-size:1.3rem;line-height:1.2;font-weight:700}
+.post p{margin:0;color:rgba(0,0,0,.68);font-size:.95rem}
+.news-ctrl{display:flex;gap:.5rem}
+.round{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:1.2rem}
+.round:hover{background:var(--ink);color:#fff}
+
+/* ---------- videos ---------- */
+.videos-sec{background:#000;color:#fff}
+.videos-sec .head p{color:rgba(255,255,255,.65)}
+.vgrid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:1fr;gap:1rem}
+.vid{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:#222;aspect-ratio:16/9;color:#fff;text-align:left}
+.vid:first-child{grid-row:span 2;aspect-ratio:auto}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .3s;opacity:.8}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
+.vid .t{position:absolute;left:1rem;right:1rem;bottom:.85rem;z-index:2;font-weight:600;line-height:1.25;font-size:.95rem}
+.vid:first-child .t{font-size:1.35rem}
+.vid .play{position:absolute;top:50%;left:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:var(--magenta);z-index:2;display:grid;place-items:center;transition:transform .3s}
+.vid .play::before{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vid:hover img{transform:scale(1.06);opacity:1}
+.vid:hover .play{transform:scale(1.15)}
+.vdlg .frame{aspect-ratio:16/9}
+.vdlg iframe{width:100%;height:100%;border:0;display:block}
+.vdlg p{margin:0;padding:1rem 1.4rem}
+
+/* ---------- tickets ---------- */
+.tix{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}
+.tile{position:relative;border-radius:24px;padding:2rem;min-height:300px;display:flex;flex-direction:column;justify-content:end;gap:.6rem;text-decoration:none;overflow:hidden;transition:transform .3s}
+.tile:hover{transform:translateY(-4px)}
+.tile h3{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,4vw,3.4rem);line-height:.9;margin:0}
+.tile p{margin:0;max-width:34ch}
+.tile .go{margin-top:.6rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.t1{background:var(--magenta);color:#fff}
+.t2{background:var(--teal);color:#fff}
+.t3{background:var(--parquet);color:#000}
+.t1 svg{position:absolute;right:-40px;top:-40px;width:260px;opacity:.25;transition:transform 1.2s}
+.t1:hover svg{transform:rotate(90deg)}
+
+/* ---------- partners ---------- */
+.partners{background:#fff;padding:4rem 0;overflow:hidden}
+.partners h2{font-family:var(--display);font-weight:800;font-size:2rem;margin:0 0 1.6rem}
+.marquee{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:3.5rem;align-items:center;padding-right:3.5rem;animation:slide 40s linear infinite;flex:none}
+.marquee:hover .track{animation-play-state:paused}
+.marquee.rev .track{animation-direction:reverse;animation-duration:48s}
+.marquee+.marquee{margin-top:2rem}
+.track a{flex:none;display:block}
+.track img{height:56px;width:auto;max-width:170px;object-fit:contain;filter:grayscale(1);opacity:.65;transition:filter .3s,opacity .3s,transform .3s}
+.track a:hover img{filter:none;opacity:1;transform:scale(1.08)}
+@keyframes slide{to{transform:translateX(-100%)}}
+
+/* ---------- footer ---------- */
+footer{background:#000;color:rgba(255,255,255,.78);padding:4.5rem 0 2rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;margin:0 0 .8rem;font-size:1rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.fbrand img{width:90px;margin-bottom:1rem}
+.fbrand p{max-width:34ch;margin:0}
+.socials{display:flex;gap:.5rem;margin-top:1.2rem}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background .2s,transform .2s}
+.socials a:hover{background:var(--teal);transform:translateY(-3px)}
+.socials svg{width:18px;height:18px;fill:#fff}
+.labels{display:flex;gap:1rem;align-items:center;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.labels img{height:44px;width:auto;background:#fff;border-radius:8px;padding:4px}
+.labels small{margin-left:auto;font-size:.82rem;color:rgba(255,255,255,.5);max-width:52ch}
+
+/* ---------- ergonomie ---------- */
+.skip{position:absolute;left:1rem;top:-60px;z-index:100;background:var(--magenta);color:#fff;padding:.7rem 1rem;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:1rem}
+.chip .n{display:inline-block;min-width:1.4em;margin-left:.35rem;padding:0 .35rem;border-radius:999px;background:rgba(0,0,0,.08);font-size:.78rem;text-align:center}
+.chip[aria-pressed="true"] .n{background:rgba(255,255,255,.22)}
+.games-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.month{list-style:none;position:sticky;top:72px;z-index:2;background:var(--chalk);font-family:var(--display);font-weight:800;font-size:1.5rem;padding:1.4rem .2rem .45rem;border-bottom:2px solid var(--ink);text-transform:capitalize}
+.games{border-top:0}
+.soon{display:inline-block!important;margin-top:.25rem;background:var(--magenta);color:#fff!important;font-weight:600!important;padding:.05rem .5rem;border-radius:999px}
+.game .opp span.tag{display:inline-block;white-space:nowrap}
+.soon{white-space:nowrap}
+.game .opp>div{min-width:0}
+html{overflow-x:clip}
+.game .tv{font-size:.8rem;color:rgba(0,0,0,.6);display:block;font-family:var(--text);font-weight:500}
+.round:disabled{opacity:.28;cursor:default;background:none!important;color:inherit!important}
+.pcount{font-size:.85rem;color:rgba(255,255,255,.6)}
+.totop{position:fixed;right:1.4rem;bottom:1.4rem;z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.3rem;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--magenta)}
+.dock{display:none}
+.live{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--teal)}
+
+/* ---------- classement + stats ---------- */
+.stand-sec{background:var(--paper)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;gap:2px;background:var(--paper)}
+.seg button{border:0;background:none;border-radius:999px;padding:.45rem 1rem;font-weight:600;color:inherit}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tablewrap{overflow-x:auto;border-top:2px solid var(--ink);-webkit-overflow-scrolling:touch}
+table.data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:760px}
+.data th{font-size:.8rem;font-weight:600;color:rgba(0,0,0,.62);text-align:right;padding:.75rem .55rem;border-bottom:1px solid var(--line);white-space:nowrap}
+.data th button{all:unset;cursor:pointer;display:inline-flex;gap:.3rem;align-items:center;border-radius:6px}
+.data th button:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+.data th button:hover{color:var(--ink)}
+.data th[aria-sort] button::after{content:"↕";opacity:.3}
+.data th[aria-sort="descending"] button::after{content:"↓";opacity:1}
+.data th[aria-sort="ascending"] button::after{content:"↑";opacity:1}
+.data th[aria-sort="descending"],.data th[aria-sort="ascending"]{color:var(--ink)}
+.data abbr{text-decoration:none}
+.data td{padding:.6rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.data .l{text-align:left}
+.data tbody tr{transition:background .15s}
+.data tbody tr:hover{background:rgba(0,152,156,.08)}
+.data .stick{position:sticky;left:0;background:var(--paper);z-index:1}
+.stats-sec .data .stick{background:var(--chalk)}
+.data tbody tr:hover .stick{background:#e6efec}
+.data tr.me{background:#fff}
+.data tr.me .stick{background:#fff;box-shadow:inset 4px 0 0 var(--magenta)}
+.data tr.me td{font-weight:700}
+.data td.sorted{background:linear-gradient(270deg,rgba(0,152,156,.17) var(--w,0%),transparent var(--w,0%))}
+.team-cell{display:flex;align-items:center;gap:.7rem}
+.team-cell img{width:30px;height:30px;object-fit:contain;flex:none}
+.rank{font-family:var(--display);font-weight:800;font-size:1.25rem}
+.formdots{display:inline-flex;gap:3px;vertical-align:middle}
+.formdots i{width:19px;height:19px;border-radius:5px;font-style:normal;font-size:.66rem;font-weight:700;display:grid;place-items:center;color:#fff}
+.formdots i.v{background:var(--teal)}.formdots i.d{background:var(--magenta)}
+.up{color:var(--teal-deep)}.down{color:var(--magenta)}
+.nextopp{display:inline-flex;align-items:center;gap:.4rem}
+.nextopp img{width:22px;height:22px;object-fit:contain}
+.source{font-size:.85rem;color:rgba(0,0,0,.58);margin:1rem 0 0}
+.source a{color:inherit}
+.scatter{background:#000;border-radius:22px;padding:1.2rem;color:#fff;position:relative}
+.scatter svg{width:100%;height:auto;display:block;overflow:visible}
+.scatter .dot{cursor:pointer;outline:none}
+.scatter .dot circle.bg{fill:#fff}
+.scatter .dot:focus-visible circle.ring{stroke:var(--teal);stroke-width:4}
+.lede{display:flex;gap:1.2rem 2.4rem;flex-wrap:wrap;margin:0 0 1.6rem}
+.lede strong{font-family:var(--display);font-size:1.9rem;font-weight:800;display:block;line-height:1}
+.lede span{color:rgba(0,0,0,.62);font-size:.88rem}
+
+.leaders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:2rem}
+.leader{display:flex;gap:.9rem;align-items:center;background:#fff;border-radius:18px;padding:.9rem 1rem;border:0;text-align:left;color:inherit;transition:transform .25s,box-shadow .25s}
+.leader:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.leader img{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:top;background:#dfe3de;flex:none}
+.leader strong{font-family:var(--display);font-size:2.1rem;font-weight:800;line-height:1;display:block}
+.leader b{display:block;font-weight:600;font-size:.95rem;line-height:1.2}
+.leader span{font-size:.82rem;color:rgba(0,0,0,.6)}
+.stat-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.plname{all:unset;cursor:pointer;display:flex;align-items:center;gap:.65rem;font-weight:600}
+.plname:hover{color:var(--magenta)}
+.plname:focus-visible{outline:3px solid var(--magenta);outline-offset:2px;border-radius:6px}
+.plname img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;background:#dfe3de;flex:none}
+.low{display:inline-block;font-size:.7rem;font-weight:600;color:rgba(0,0,0,.6);border:1px solid var(--line);border-radius:999px;padding:0 .4rem;margin-left:.35rem}
+.sub3{display:block;font-size:.72rem;color:rgba(0,0,0,.5);font-weight:400}
+.gloss{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem}
+.gloss summary{cursor:pointer;font-weight:600;list-style:none;display:inline-flex;gap:.5rem;align-items:center}
+.gloss summary::-webkit-details-marker{display:none}
+.gloss summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);font-weight:700}
+.gloss[open] summary::before{content:"–"}
+.gloss dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.4rem 2rem;margin:1rem 0 0}
+.gloss dt{font-weight:700}
+.gloss dd{margin:0 0 .6rem;color:rgba(0,0,0,.7);font-size:.93rem}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:center;background:#000;color:#fff;border-radius:24px;padding:clamp(1.4rem,3vw,2.4rem);margin-top:2.6rem}
+.compare>div{min-width:0}
+.pick select{min-width:0;width:100%}
+.pick label{min-width:0}
+.compare h3{font-family:var(--display);font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:.95;margin:0 0 .6rem}
+.compare p{margin:0 0 1.2rem;color:rgba(255,255,255,.72)}
+.pick{display:grid;gap:.7rem;margin-bottom:1.2rem}
+.pick label{display:flex;align-items:center;gap:.7rem;font-weight:600}
+.pick label i{width:14px;height:14px;border-radius:50%;flex:none}
+.pick select{flex:1;font:inherit;background:#1b1b1b;color:#fff;border:1.5px solid rgba(255,255,255,.25);border-radius:12px;padding:.6rem .8rem}
+.cmp-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.93rem}
+.cmp-table td{padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.cmp-table td:nth-child(2),.cmp-table td:nth-child(3){text-align:right;width:24%;font-weight:600}
+.cmp-table .best{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.cmp-table td.a.best{text-decoration-color:var(--teal)}.cmp-table td.b.best{text-decoration-color:var(--magenta)}
+.radar svg{width:100%;height:auto;display:block;overflow:visible}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.4rem 0}
+.dstats div{background:rgba(255,255,255,.08);border-radius:12px;padding:.5rem .7rem}
+.dstats strong{display:block;font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1}
+.dstats span{font-size:.76rem;color:rgba(255,255,255,.65)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:.3rem}
+.spark i{flex:1;background:var(--teal);border-radius:3px 3px 0 0;min-height:2px}
+.spark i:hover{background:var(--magenta)}
+.spark-l{font-size:.78rem;color:rgba(255,255,255,.6);margin:0}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .leaders{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .compare{grid-template-columns:1fr}
+  .nav ul a{padding:.5rem .55rem;font-size:.95rem}
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:110px 1.25rem 1rem}
+  .hero-photo{min-height:340px}
+  .hero-stand{bottom:2.6rem}
+  .vgrid{grid-template-columns:1fr 1fr}
+  .vid:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/9}
+  .tix{grid-template-columns:1fr}
+  .tile{min-height:220px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .news{grid-auto-columns:minmax(280px,44%)}
+}
+@media (max-width:860px){
+  .dock{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;position:fixed;left:.6rem;right:.6rem;bottom:calc(.6rem + env(safe-area-inset-bottom));z-index:45;background:rgba(0,0,0,.94);backdrop-filter:blur(10px);border-radius:20px;padding:.35rem;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s}
+  .dock.away{transform:translateY(140%)}
+  .dock a{display:flex;flex-direction:column;align-items:center;gap:.15rem;color:rgba(255,255,255,.75);text-decoration:none;font-size:.74rem;font-weight:600;padding:.45rem .2rem;border-radius:14px}
+  .dock a.on{color:#fff;background:rgba(255,255,255,.12)}
+  .dock svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dock .dock-cta{background:var(--magenta);color:#fff}
+  body{padding-bottom:84px}
+  .totop{display:none}
+  body.menu-open{overflow:hidden}
+  .month{top:72px;font-size:1.3rem}
+  .nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;background:#000;padding:1rem 1.25rem 1.6rem;gap:.2rem;transform:translateY(-120%);transition:transform .35s;z-index:-1}
+  .menu-open .nav ul{transform:none}
+  .nav ul a{font-family:var(--display);font-size:2rem;font-weight:800;padding:.3rem .6rem}
+  .burger{display:block}
+  .nav .btn-mag{display:none}
+  .record{grid-template-columns:repeat(2,1fr)}
+  .record div:nth-child(3){padding-left:0;border-left:0}
+  .record div:nth-child(n+3){border-top:1px solid var(--line)}
+  .game{grid-template-columns:84px minmax(0,1fr);grid-template-areas:"d o" "r a"}
+  .game .date{grid-area:d}.game .opp{grid-area:o}.game .res{grid-area:r}.game .acts{grid-area:a}
+  .pdlg{grid-template-columns:1fr}
+  .pdlg img{max-height:46vh}
+  .bars{height:200px;gap:3px}
+  .bar img{width:20px;height:20px;padding:2px}
+}
+@media (max-width:560px){
+  .leaders{gap:.6rem}
+  .leader{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .leader strong{font-size:1.7rem}
+  .data .hide-s{display:none}
+  table.data{min-width:0}
+  .roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .player strong{font-size:1.25rem}
+  .player .pos{font-size:.7rem}
+  .fgrid{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:1fr}
+  .vid:first-child{grid-column:auto}
+  .news{grid-auto-columns:86%}
+  .count div{min-width:64px}
+  .last a{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .track{animation:none}
+  .marquee{overflow-x:auto}
+}
+/* ---------- menu complet ---------- */
+.burger{display:flex!important;align-items:center;gap:.55rem;width:auto;height:44px;padding:0 .9rem 0 .7rem;margin-left:.4rem;border-radius:999px;background:rgba(255,255,255,.1)}
+.burger:hover{background:rgba(255,255,255,.2)}
+.burger .bi{position:relative;width:22px;height:16px;display:block}
+.burger i{left:0;right:0}
+.burger i:nth-child(1){top:1px}.burger i:nth-child(2){top:7px}.burger i:nth-child(3){top:13px}
+.burger b{font-weight:600}
+.mega{position:fixed;inset:0;z-index:49;background:#000;color:#fff;overflow-y:auto;padding:110px 0 3rem;clip-path:circle(0 at calc(100% - 60px) 36px);visibility:hidden;transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.menu-open .mega{clip-path:circle(150% at calc(100% - 60px) 36px);visibility:visible;transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.menu-open{overflow:hidden}
+.mega-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem 2rem}
+.mega h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 .6rem;font-weight:700}
+.mega ul{list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
+.mega li a{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1.1;text-decoration:none;display:inline-block;transition:color .2s,transform .25s}
+.mega li a:hover,.mega li a:focus-visible{color:var(--magenta);transform:translateX(6px)}
+.mega-foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;margin-top:3rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7)}
+.mega-foot a{color:#fff}
+.nav{z-index:50}
+
+/* ---------- blocs communs ---------- */
+.kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--teal-deep);margin:0 0 .4rem}
+.dark{background:#000;color:#fff}
+.dark .head p,.dark .source{color:rgba(255,255,255,.68)}
+.dark .kicker{color:var(--teal)}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;border-bottom:2px solid currentColor;margin-bottom:2rem}
+.tabs button{border:0;background:none;color:inherit;font-family:var(--display);font-weight:800;font-size:1.5rem;padding:.4rem 1rem .5rem;border-radius:12px 12px 0 0;opacity:.55;transition:opacity .2s,background .2s}
+.tabs button:hover{opacity:1}
+.tabs button[aria-selected="true"]{opacity:1;background:currentColor}
+.tabs button[aria-selected="true"] span{color:var(--chalk)}
+.dark .tabs button[aria-selected="true"] span{color:#000}
+.panel[hidden]{display:none}
+.panel{animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.facts div{background:var(--paper);padding:1.1rem 1.2rem}
+.facts strong{display:block;font-family:var(--display);font-weight:900;font-size:2.4rem;line-height:1}
+.facts span{font-size:.88rem;color:rgba(0,0,0,.62)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.card{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img.cover{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card .in{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card h4{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;margin:0}
+.card p{margin:0;color:rgba(0,0,0,.7);font-size:.95rem}
+.card .more{margin-top:auto;font-weight:600;text-underline-offset:4px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem}
+.person{text-align:left}
+.person .ph{aspect-ratio:1;border-radius:18px;overflow:hidden;background:#dfe3de;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:2.4rem;color:rgba(0,0,0,.35)}
+.person .ph img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1);transition:filter .35s,transform .5s}
+.person:hover .ph img{filter:none;transform:scale(1.04)}
+.person b{display:block;margin-top:.55rem;font-weight:700;line-height:1.2}
+.person span{font-size:.84rem;color:rgba(0,0,0,.62)}
+.dark .person span{color:rgba(255,255,255,.65)}
+.dark .person .ph{background:#1b1b1b;color:rgba(255,255,255,.35)}
+.subh{font-family:var(--display);font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:.95;margin:3.2rem 0 1.2rem}
+
+/* ---------- staff ---------- */
+#staff{margin-top:3.5rem}
+
+/* ---------- club : histoire ---------- */
+.club-sec{background:var(--chalk)}
+.tl-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.tl-years{display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none;padding:.2rem}
+.tl-years::-webkit-scrollbar{display:none}
+.tl-years button{flex:none;border:1.5px solid var(--ink);background:none;border-radius:999px;padding:.3rem .75rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tl-years button[aria-current="true"]{background:var(--ink);color:#fff}
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,32%);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin}
+.tl article{scroll-snap-align:start;background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:440px}
+.tl .yr{font-family:var(--display);font-weight:900;font-size:4.6rem;line-height:.85;color:var(--teal);margin:0}
+.tl article:nth-child(3n+2) .yr{color:var(--magenta)}
+.tl article:nth-child(3n) .yr{color:var(--parquet)}
+.tl article img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(.3)}
+.tl article .in{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.tl h4{margin:0;font-size:1.15rem;line-height:1.25}
+.tl p{margin:0;font-size:.95rem;color:rgba(0,0,0,.72)}
+.tl article.nophoto{background:var(--ink);color:#fff;justify-content:end}
+.tl article.nophoto p{color:rgba(255,255,255,.75)}
+.tl article.nophoto .yr{font-size:6.4rem}
+.tl-prog{height:3px;background:var(--line);border-radius:3px;margin-top:.4rem}
+.tl-prog i{display:block;height:100%;width:0;background:var(--ink);border-radius:3px;transition:width .2s}
+
+/* ---------- club : palio ---------- */
+.palio{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:start}
+.palio-photo{border-radius:22px;overflow:hidden;position:relative}
+.palio-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.thumbs{display:flex;gap:.5rem;margin-top:.6rem;overflow-x:auto}
+.thumbs button{flex:none;border:0;padding:0;border-radius:10px;overflow:hidden;width:78px;height:58px;opacity:.6;transition:opacity .2s;outline-offset:2px}
+.thumbs button[aria-current="true"],.thumbs button:hover{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.palio h3{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,4vw,3.2rem);line-height:.92;margin:0 0 .8rem}
+.palio p{margin:0 0 1.2rem;color:rgba(0,0,0,.72)}
+
+/* ---------- club : engagements ---------- */
+.sup{display:flex;gap:.8rem;align-items:center}
+.sup img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.linkrow{display:flex;gap:.8rem;flex-wrap:wrap;font-weight:600;margin-top:auto}
+.linkrow a{text-underline-offset:4px}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}
+.boards div{background:#fff;border-radius:18px;padding:1.2rem 1.3rem}
+.boards h4{margin:0 0 .5rem;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep)}
+.boards ul{margin:0;padding:0;list-style:none;columns:2;gap:1rem}
+.boards li{padding:.15rem 0;break-inside:avoid}
+
+/* ---------- formation ---------- */
+.form-sec{background:var(--teal-deep);color:#fff}
+.form-sec .head p{color:rgba(255,255,255,.78)}
+.form-sec .kicker{color:#fff;opacity:.8}
+.values{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2.2rem;padding:0;list-style:none}
+.values li{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1;padding:.35rem 1rem .45rem;border:2px solid #fff;border-radius:999px;transition:background .25s,color .25s}
+.values li:hover{background:#fff;color:var(--teal-deep)}
+.form-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.fbox{background:rgba(0,0,0,.18);border-radius:20px;padding:1.4rem 1.5rem}
+.fbox h4{font-family:var(--display);font-weight:800;font-size:1.8rem;margin:0 0 .5rem;line-height:1}
+.fbox p{margin:0 0 .6rem;color:rgba(255,255,255,.82);font-size:.95rem}
+.fbox.big{background:#fff;color:#000;display:flex;flex-direction:column;justify-content:space-between}
+.fbox.big strong{font-family:var(--display);font-weight:900;font-size:5.4rem;line-height:.85;color:var(--teal-deep)}
+.fbox.big p{color:rgba(0,0,0,.7)}
+.form-sec .seg{border-color:#fff;background:none}
+.form-sec .seg button[aria-pressed="true"]{background:#fff;color:var(--teal-deep)}
+.form-sec .person span{color:rgba(255,255,255,.75)}
+.form-sec .person .ph{background:rgba(0,0,0,.2);color:rgba(255,255,255,.5)}
+.youth{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.youth .num{font-size:.75rem;font-weight:700;background:#fff;color:var(--teal-deep);border-radius:999px;padding:0 .4rem;margin-left:.3rem}
+.apply{display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center;background:#000;border-radius:24px;padding:1.8rem 2rem;margin-top:2.6rem}
+.apply h3{font-family:var(--display);font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:.95;margin:0 0 .4rem}
+.apply p{margin:0;color:rgba(255,255,255,.75)}
+.apply .acts{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn-white{background:#fff;color:#000}
+.btn-white:hover{background:var(--chalk)}
+
+/* ---------- tarifs ---------- */
+.prices{display:grid;grid-template-columns:1fr 1.05fr;gap:2rem;margin-top:3rem;align-items:start}
+.plan{background:#fff;border-radius:24px;padding:1rem;position:relative}
+.plan img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 48%;border-radius:16px}
+.plan figcaption{font-size:.85rem;color:rgba(0,0,0,.6);padding:.6rem .4rem 0}
+.ptable{background:#fff;border-radius:24px;padding:1.4rem 1.5rem}
+.ptable .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.ptable h3{font-family:var(--display);font-weight:900;font-size:2.2rem;line-height:1;margin:0}
+.trib{list-style:none;margin:0;padding:0}
+.trib label{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:.9rem;padding:.6rem .5rem;border-bottom:1px solid var(--line);cursor:pointer;border-radius:10px;transition:background .15s}
+.trib label:hover{background:var(--paper)}
+.trib input{position:absolute;opacity:0;pointer-events:none}
+.trib input:checked+label{background:var(--ink);color:#fff}
+.trib input:focus-visible+label{outline:3px solid var(--magenta)}
+.sw{width:30px;height:20px;border-radius:6px;border:1.5px solid rgba(0,0,0,.25)}
+.trib .pp{font-family:var(--display);font-weight:800;font-size:1.5rem;min-width:3.2ch;text-align:right}
+.trib .pr{font-size:.9rem;opacity:.7;min-width:6ch;text-align:right}
+.calc{display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:end;margin-top:1.2rem;padding-top:1rem}
+.step{display:flex;flex-direction:column;gap:.3rem;font-size:.85rem;font-weight:600}
+.step div{display:flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;width:max-content}
+.step button{width:38px;height:38px;border:0;background:none;font-size:1.2rem;border-radius:50%}
+.step button:hover{background:var(--chalk)}
+.step output{min-width:2ch;text-align:center;font-weight:700;font-size:1.1rem}
+.total{text-align:right}
+.total span{display:block;font-size:.85rem;color:rgba(0,0,0,.6)}
+.total strong{font-family:var(--display);font-weight:900;font-size:3rem;line-height:1}
+.note{font-size:.85rem;color:rgba(0,0,0,.6);margin:.8rem 0 0}
+.tinfo{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.tinfo .card .in{gap:.6rem}
+.cheques{display:flex;gap:.6rem}
+.cheques div{flex:1;border:1.5px dashed var(--ink);border-radius:14px;padding:.6rem .8rem}
+.cheques strong{font-family:var(--display);font-size:2rem;font-weight:900;line-height:1;display:block}
+.cheques span{font-size:.8rem;color:rgba(0,0,0,.62)}
+
+/* ---------- boutique ---------- */
+.shop-sec{background:#000;color:#fff}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
+.prod{background:#111;border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .3s}
+.prod:hover{transform:translateY(-6px)}
+.prod .pi{aspect-ratio:1;background:#f2f2f0;display:grid;place-items:center;overflow:hidden}
+.prod .pi img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.prod:hover .pi img{transform:scale(1.06)}
+.prod .in{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.prod b{font-weight:600;line-height:1.25}
+.prod .in>span{font-family:var(--display);font-weight:800;font-size:1.4rem;white-space:nowrap}
+.nike{display:flex;gap:1rem;align-items:center;margin-top:1.6rem;color:rgba(255,255,255,.75);flex-wrap:wrap}
+.nike strong{color:#fff}
+
+/* ---------- partenaires ---------- */
+.part-sec{background:#fff}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.6rem}
+.counters div{border-top:3px solid var(--ink);padding-top:.8rem}
+.counters strong{display:block;font-family:var(--display);font-weight:900;font-size:clamp(3rem,6vw,5rem);line-height:.9;font-variant-numeric:tabular-nums}
+.counters span{font-size:.92rem;color:rgba(0,0,0,.65)}
+.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.2rem 0 3rem}
+.contacts div{background:var(--chalk);border-radius:16px;padding:1rem 1.1rem;font-size:.92rem}
+.contacts b{display:block;font-size:1.05rem}
+.contacts a{display:block;text-decoration:none;word-break:break-all}
+.contacts a:hover{text-decoration:underline}
+.dir-bar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.search{display:flex;align-items:center;gap:.5rem;border:1.5px solid var(--ink);border-radius:999px;padding:.2rem .4rem .2rem 1rem;flex:1;min-width:240px;max-width:420px}
+.search input{border:0;outline:0;font:inherit;padding:.5rem 0;flex:1;background:none;min-width:0}
+.search:focus-within{outline:3px solid var(--magenta);outline-offset:2px}
+.letters{display:flex;flex-wrap:wrap;gap:.2rem}
+.letters button{width:30px;height:30px;border:0;border-radius:8px;background:var(--chalk);font-weight:600;font-size:.85rem}
+.letters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.letters button:disabled{opacity:.3;cursor:default}
+.dir{columns:4 220px;gap:1.5rem;margin:0;padding:0;list-style:none;max-height:420px;overflow-y:auto;border-top:1px solid var(--line);padding-top:.8rem;font-size:.94rem}
+.dir li{padding:.18rem 0;break-inside:avoid}
+.dir li.L{font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--teal);padding-top:.5rem}
+.dir mark{background:#ffe08a;border-radius:3px}
+.dir-count{font-size:.9rem;color:rgba(0,0,0,.6)}
+.academy{display:grid;grid-template-columns:1fr 2fr;gap:2rem;margin-top:3.5rem;background:var(--chalk);border-radius:24px;padding:clamp(1.4rem,3vw,2.4rem)}
+.academy blockquote{margin:0;font-size:1.05rem;line-height:1.5}
+.academy blockquote footer{background:none;color:var(--teal-deep);padding:.8rem 0 0;font-weight:700}
+.academy h3{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,4vw,3.2rem);line-height:.92;margin:0 0 1rem}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.offer{background:#fff;border-radius:16px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem}
+.offer .tag{align-self:start}
+.offer b{line-height:1.25}
+.offer span{font-size:.88rem;color:rgba(0,0,0,.65)}
+.offer strong{font-family:var(--display);font-size:1.6rem;font-weight:800;margin-top:auto}
+
+/* ---------- infos pratiques ---------- */
+.info-sec{background:var(--paper)}
+.infogrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1rem}
+.ibox{background:#fff;border-radius:22px;padding:1.5rem}
+.ibox h3{font-family:var(--display);font-weight:900;font-size:2rem;line-height:1;margin:0 0 .8rem}
+.ibox p{margin:0 0 .7rem;color:rgba(0,0,0,.72);font-size:.96rem}
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.7rem;padding:.75rem 0;font-weight:600}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acc summary::after{content:"+";margin-left:auto;font-size:1.3rem;transition:transform .25s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc details p{margin:0 0 .9rem 2.2rem;font-size:.93rem}
+.ibox ul{margin:0;padding:0 0 0 1.1rem;font-size:.95rem;color:rgba(0,0,0,.75)}
+.ibox li{margin-bottom:.3rem}
+.ibox .btn{margin-top:.6rem}
+.hours{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.92rem;margin-bottom:.8rem}
+.hours i{width:10px;height:10px;border-radius:50%;background:#bbb}
+.hours.open i{background:#1db954;box-shadow:0 0 0 4px rgba(29,185,84,.2)}
+.topics{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .8rem}
+.topics span{font-size:.8rem;background:var(--chalk);border-radius:999px;padding:.15rem .6rem}
+
+@media (max-width:1000px){
+  .mega-grid{grid-template-columns:1fr 1fr}
+  .palio,.prices,.academy{grid-template-columns:1fr}
+  .form-cols{grid-template-columns:1fr 1fr}
+  .tinfo,.infogrid{grid-template-columns:1fr 1fr}
+  .counters,.contacts{grid-template-columns:1fr 1fr}
+  .tl{grid-auto-columns:minmax(280px,48%)}
+  .nav ul a{padding:.5rem .6rem}
+}
+@media (max-width:860px){
+  .nav ul#menu{display:none}
+  .apply{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .mega-grid{grid-template-columns:1fr;gap:1.6rem}
+  .burger b{display:none}
+  .burger{padding:0 .7rem}
+  .form-cols,.tinfo,.infogrid,.offers,.boards,.contacts{grid-template-columns:1fr}
+  .tl{grid-auto-columns:86%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tabs button{flex:none}
+  .seg button{padding:.45rem .8rem}
+  .tabs button{font-size:1.2rem;padding:.35rem .7rem .45rem}
+  .calc{grid-template-columns:1fr 1fr}
+  .total{grid-column:1/-1;text-align:left}
+  .trib label{gap:.6rem}
+  .boards ul{columns:1}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .youth{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#saison">Aller au contenu</a>
+<div id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Boulazac Basket Dordogne, accueil">
+      <img src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2020/10/logo-header5.png" alt="">
+      <span>Boulazac<br>Basket Dordogne</span>
+    </a>
+    <ul id="menu">
+      <li><a href="#saison">Matchs</a></li>
+      <li><a href="#classement">Classement</a></li>
+      <li><a href="#effectif">Effectif</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#club">Club</a></li>
+      <li><a href="#billets">Billets</a></li>
+    </ul>
+    <a class="btn btn-mag" href="https://boulazac-basket.billetterie-club.fr/home" target="_blank" rel="noopener">Prendre ma place</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mega"><span class="bi"><i></i><i></i><i></i></span><b>Menu</b></button>
+  </div>
+</header>
+
+<div class="mega" id="mega" aria-label="Menu du site">
+  <div class="wrap">
+    <div class="mega-grid">
+      <div><h3>La saison</h3><ul><li><a href="#saison">Matchs et résultats</a></li><li><a href="#classement">Classement</a></li><li><a href="#stats">Stats des joueurs</a></li></ul></div>
+      <div><h3>Les équipes</h3><ul><li><a href="#effectif">Effectif pro</a></li><li><a href="#staff">Staff</a></li><li><a href="#formation">Centre de formation</a></li></ul></div>
+      <div><h3>Le club</h3><ul><li><a href="#club" data-tab="tab-histoire">Histoire</a></li><li><a href="#club" data-tab="tab-palio">Le Palio</a></li><li><a href="#club" data-tab="tab-engage">Engagements</a></li><li><a href="#club" data-tab="tab-orga">Organisation</a></li></ul></div>
+      <div><h3>Les soirs de match</h3><ul><li><a href="#billets">Billets et tarifs</a></li><li><a href="#infos">Venir au Palio</a></li><li><a href="#boutique">Boutique</a></li></ul></div>
+      <div><h3>Médias</h3><ul><li><a href="#actus">Actualités</a></li><li><a href="#videos">BBD TV</a></li></ul></div>
+      <div><h3>Entreprises</h3><ul><li><a href="#partenaires">Partenaires</a></li><li><a href="#academie">BBD Académie</a></li><li><a href="#infos">Contact</a></li></ul></div>
+    </div>
+    <div class="mega-foot"><a class="btn btn-mag" href="https://boulazac-basket.billetterie-club.fr/home" target="_blank" rel="noopener">Prendre ma place</a><span>05 53 54 59 70</span><span>Espace Agora, 24750 Boulazac</span></div>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-label="Prochain match" style="padding:0">
+    <div class="hero-copy">
+      <div>
+        <p class="kick"><b></b><span id="kickText">Prochain match, Betclic Élite</span></p>
+        <div class="matchup" id="matchup"></div>
+        <div class="when" id="when"></div>
+        <div class="count" id="count" aria-live="off"></div>
+      </div>
+      <div class="hero-cta" id="heroCta"></div>
+    </div>
+    <figure class="hero-photo">
+      <img src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2016/08/JEEP-ELITE-JOURNEE-09-BBD-CSP-LIMOGES-045-1160x773.jpg" alt="Le Palio plein un soir de match" fetchpriority="high">
+      <a class="hero-stand" id="heroStand" href="#classement"></a>
+      <figcaption>Le Palio, 5200 places, un soir de match</figcaption>
+    </figure>
+  </section>
+
+  <div class="last"><div class="wrap" id="last"></div></div>
+
+  <!-- SEASON -->
+  <section id="saison">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Saison 2026-27</h2>
+          <p>Chaque barre est un match joué : sa hauteur, c'est l'écart au score. Survole-la pour le détail.</p>
+        </div>
+      </div>
+      <div class="record" id="record"></div>
+      <div class="diffchart">
+        <h3>Écart de points, match par match</h3>
+        <p class="sub">Au-dessus de la ligne, une victoire. En dessous, une défaite.</p>
+        <div class="bars" id="bars"></div>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="games-bar">
+        <div class="chips" role="group" aria-label="Filtrer les matchs" id="gameFilters">
+          <button class="chip" aria-pressed="true" data-f="next">À venir</button>
+          <button class="chip" aria-pressed="false" data-f="played">Résultats</button>
+          <button class="chip" aria-pressed="false" data-f="home">Au Palio</button>
+          <button class="chip" aria-pressed="false" data-f="away">À l'extérieur</button>
+          <button class="chip" aria-pressed="false" data-f="all">Tout</button>
+        </div>
+        <button class="mini" id="icsAll">Tous les matchs à venir dans mon agenda</button>
+      </div>
+      <ul class="games" id="games"></ul>
+      <button class="btn btn-ghost more" id="moreGames"><span>Voir plus de matchs</span></button>
+    </div>
+  </section>
+
+  <!-- STANDINGS -->
+  <section id="classement" class="stand-sec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Classement Betclic Élite</h2>
+          <p>Clique sur un en-tête de colonne pour trier. La vue « Attaque et défense » place chaque club selon ses points marqués et encaissés.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Affichage du classement" id="standView">
+          <button aria-pressed="true" data-v="table">Tableau</button>
+          <button aria-pressed="false" data-v="scatter">Attaque et défense</button>
+        </div>
+      </div>
+      <div class="lede" id="standLede"></div>
+      <div id="standTable" class="tablewrap"><table class="data" id="stand"></table></div>
+      <div id="standScatter" class="scatter" hidden><div class="tip" id="sTip"></div></div>
+      <p class="source">Forme : les 5 derniers matchs, du plus ancien (à gauche) au plus récent. Source : <a href="https://lnb.fr/fr/standings/betclicelite?did=1&abbrev=PROA&yid=2026&cid=317" target="_blank" rel="noopener">LNB</a>, classement au 10 décembre 2026.</p>
+    </div>
+  </section>
+
+  <!-- ROSTER -->
+  <section id="effectif" class="roster-sec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>L'effectif</h2>
+          <p>Onze joueurs pour la saison 2026-27. Clique sur un joueur pour l'afficher en grand.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filtrer par poste" id="posFilters">
+          <button class="chip" aria-pressed="true" data-p="all">Tous</button>
+          <button class="chip" aria-pressed="false" data-p="m">Meneurs</button>
+          <button class="chip" aria-pressed="false" data-p="a">Ailiers</button>
+          <button class="chip" aria-pressed="false" data-p="i">Intérieurs</button>
+        </div>
+      </div>
+      <div class="roster" id="roster"></div>
+      <div id="staff">
+        <h3 class="subh" style="margin-top:0">Le staff</h3>
+        <div class="people" id="staffPro"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYER STATS -->
+  <section id="stats" class="stats-sec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Stats des joueurs</h2>
+          <p>Moyennes en Betclic Élite après 10 journées, calculées à partir des feuilles de match. Les stats avancées mesurent l'efficacité, pas seulement le volume.</p>
+        </div>
+      </div>
+      <div class="leaders" id="leaders"></div>
+      <div class="stat-bar">
+        <div class="seg" role="group" aria-label="Type de statistiques" id="statMode">
+          <button aria-pressed="true" data-m="classic">Classiques</button>
+          <button aria-pressed="false" data-m="adv">Avancées</button>
+        </div>
+        <span class="source" style="margin:0">Clique sur un joueur pour voir son détail match par match.</span>
+      </div>
+      <div class="tablewrap"><table class="data" id="pstats"></table></div>
+      <details class="gloss">
+        <summary>Comment lire les stats avancées</summary>
+        <dl>
+          <div><dt>TS% (adresse réelle)</dt><dd>Points marqués rapportés aux tirs pris, en comptant les lancers francs et la valeur des tirs à 3 points. Au-dessus de 55 %, c'est efficace.</dd></div>
+          <div><dt>eFG% (adresse effective)</dt><dd>Adresse aux tirs où un panier à 3 points compte pour 1,5 panier à 2 points.</dd></div>
+          <div><dt>Pts/36</dt><dd>Points ramenés à 36 minutes de jeu, pour comparer titulaires et remplaçants.</dd></div>
+          <div><dt>Éval/40</dt><dd>Évaluation LNB ramenée à 40 minutes de jeu.</dd></div>
+          <div><dt>Pd/BP</dt><dd>Passes décisives par balle perdue. Plus c'est haut, mieux le joueur protège le ballon.</dd></div>
+          <div><dt>Part des tirs</dt><dd>Part des tirs de l'équipe pris par le joueur dans les matchs qu'il a joués.</dd></div>
+          <div><dt>+/-</dt><dd>Écart au score cumulé pendant que le joueur était sur le terrain.</dd></div>
+          <div><dt>Peu de matchs</dt><dd>Moins de 5 matchs joués : les pourcentages sont à prendre avec prudence, et ces joueurs ne comptent pas pour les meilleurs de l'équipe.</dd></div>
+        </dl>
+      </details>
+
+      <div class="compare">
+        <div>
+          <h3>Compare deux joueurs</h3>
+          <p>Chaque axe est rapporté au meilleur joueur de l'effectif sur ce critère.</p>
+          <div class="pick">
+            <label><i style="background:var(--teal)"></i><span class="sr">Joueur 1</span><select id="cmpA"></select></label>
+            <label><i style="background:var(--magenta)"></i><span class="sr">Joueur 2</span><select id="cmpB"></select></label>
+          </div>
+          <table class="cmp-table" id="cmpTable"></table>
+        </div>
+        <div class="radar" id="radar"></div>
+      </div>
+      <p class="source">Source : feuilles de match <a href="https://lnb.fr/fr/teams/details?tid=boulazac-1858&did=1&ca=PROA&yid=2026&cid=317&clid=10&tab=roster" target="_blank" rel="noopener">LNB</a>, 10 matchs de Betclic Élite. Shannon Bogues n'a pas encore de match enregistré.</p>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="actus">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Actus du club</h2>
+          <p>Fais glisser pour parcourir les derniers articles.</p>
+        </div>
+        <div class="news-ctrl">
+          <button class="round" id="nPrev" aria-label="Articles précédents">←</button>
+          <button class="round" id="nNext" aria-label="Articles suivants">→</button>
+        </div>
+      </div>
+      <div class="news" id="news"></div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" class="videos-sec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>BBD TV</h2>
+          <p>Conférences d'après-match et images des Espoirs, sans quitter la page.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://www.youtube.com/channel/UCiXHg-CFrjISlMzoYCoHz-A" target="_blank" rel="noopener"><span>Toute la chaîne YouTube</span></a>
+      </div>
+      <div class="vgrid" id="vgrid"></div>
+    </div>
+  </section>
+
+  <!-- CLUB -->
+  <section id="club" class="club-sec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">Le club</p>
+          <h2>Un petit club devenu grand</h2>
+          <p>De l'Agora au Palio, de la Nationale 3 à la Betclic Élite : l'histoire, la salle, les engagements et les femmes et les hommes du BBD.</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Le club">
+        <button role="tab" id="tab-histoire" aria-controls="p-histoire" aria-selected="true"><span>Histoire</span></button>
+        <button role="tab" id="tab-palio" aria-controls="p-palio" aria-selected="false" tabindex="-1"><span>Le Palio</span></button>
+        <button role="tab" id="tab-engage" aria-controls="p-engage" aria-selected="false" tabindex="-1"><span>Engagements</span></button>
+        <button role="tab" id="tab-orga" aria-controls="p-orga" aria-selected="false" tabindex="-1"><span>Organisation</span></button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-histoire" aria-labelledby="tab-histoire">
+        <div class="tl-bar">
+          <div class="tl-years" id="tlYears" aria-label="Aller à une année"></div>
+          <div style="display:flex;gap:.5rem;flex:none">
+            <button class="round" id="tlPrev" aria-label="Étape précédente">←</button>
+            <button class="round" id="tlNext" aria-label="Étape suivante">→</button>
+          </div>
+        </div>
+        <div class="tl" id="tl" tabindex="0" aria-label="Frise chronologique du club"></div>
+        <div class="tl-prog"><i id="tlProg"></i></div>
+        <p class="source">Photos d'archives : NR Photo et Loïc Favard. Texte d'après la page « Notre histoire » du club.</p>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-palio" aria-labelledby="tab-palio" hidden>
+        <div class="palio">
+          <div>
+            <div class="palio-photo"><img id="palioMain" src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2016/08/JEEP-ELITE-JOURNEE-09-BBD-CSP-LIMOGES-045-600x400.jpg" alt="Le Palio un soir de match"></div>
+            <div class="thumbs" id="palioThumbs" aria-label="Photos du Palio"></div>
+          </div>
+          <div>
+            <h3>Le Palio, l'une des plus belles salles de France</h3>
+            <p>Ouvert en septembre 2008, le Palio a remplacé la petite salle de l'Agora. Il figure dans le top 10 des plus grandes salles de France. Le parquet est amovible : retiré, il accueille patinoire, spectacles ou congrès.</p>
+            <div class="facts">
+              <div><strong data-count="5200">5200</strong><span>places assises pour le basket</span></div>
+              <div><strong data-count="6500">6500</strong><span>spectateurs en configuration assis-debout</span></div>
+              <div><strong>21,73 m</strong><span>de hauteur, pour 73 × 70 m au sol</span></div>
+              <div><strong data-count="4500">4500</strong><span>places de parking aux alentours</span></div>
+              <div><strong>1500 m²</strong><span>de hall d'accueil</span></div>
+              <div><strong>30</strong><span>places réservées aux personnes à mobilité réduite, 3 ascenseurs</span></div>
+            </div>
+            <p style="margin-top:1.2rem"><a class="btn btn-ghost" href="#infos"><span>Comment venir au Palio</span></a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-engage" aria-labelledby="tab-engage" hidden>
+        <div class="cards">
+          <article class="card">
+            <img class="cover" src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2022/08/3861196d-3a0f-4e0a-9881-eb57946e9333.png" alt="" loading="lazy">
+            <div class="in">
+              <span class="tag h" style="align-self:start">Label AFNOR</span>
+              <h4>Un club engagé RSE</h4>
+              <p>Après deux jours d'audit par l'AFNOR selon la norme ISO 26000, le BBD a obtenu le label « Engagé RSE ». Il est la deuxième entité sportive labellisée, après le Stade Français.</p>
+              <a class="more" href="https://www.boulazac-basket-dordogne.com/bbd-club-engage-rse/" target="_blank" rel="noopener">Les actions RSE du club</a>
+            </div>
+          </article>
+          <article class="card">
+            <img class="cover" src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2016/09/406448752_761572806003675_2934927958765540906_n-1160x773.jpg" alt="" loading="lazy">
+            <div class="in">
+              <span class="tag h" style="align-self:start">BBD Citoyen</span>
+              <h4>Au service du département</h4>
+              <p>Avec le Conseil départemental de la Dordogne, le club promeut le basket partout dans le département : visites aux enfants hospitalisés, campagnes de sensibilisation, entraînements avec les joueurs pro dans les clubs locaux.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="cover" src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2016/09/BBD-CCRB-21-01-2019-020-1024x683.jpg" alt="" loading="lazy">
+            <div class="in">
+              <span class="tag h" style="align-self:start">Bénévoles</span>
+              <h4>Plus de 60 bénévoles</h4>
+              <p>Ils organisent les matchs à domicile et veillent au bien-être des joueurs. Envie de les rejoindre ? Contactez André Catalan ou Marie Rouzier.</p>
+              <div class="linkrow"><a href="tel:+33553545970">05 53 54 59 70</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <img class="cover" src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2019/04/BBD-supporters-LES-REQUINS.jpg" alt="" loading="lazy">
+            <div class="in">
+              <span class="tag h" style="align-self:start">Supporters</span>
+              <h4>Le sixième homme</h4>
+              <div class="sup"><img src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2019/05/logo-Les-Requins.jpg" alt=""><div><b>Les Requins</b><div class="linkrow"><a href="http://www.facebook.com/requinsbbd/" target="_blank" rel="noopener">Facebook</a><a href="http://www.requinsbbd.net/" target="_blank" rel="noopener">requinsbbd.net</a></div></div></div>
+              <div class="sup"><img src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2019/05/logo-Les-Gouyats.jpg" alt=""><div><b>Les Gouyats</b><div class="linkrow"><a href="https://www.facebook.com/LesGouyats/" target="_blank" rel="noopener">Facebook</a></div></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-orga" aria-labelledby="tab-orga" hidden>
+        <div class="people" id="adminStaff"></div>
+        <div class="boards">
+          <div><h4>Conseil de surveillance</h4><ul><li>Jacques Auzou, président</li><li>Jeanine Lécolier</li><li>Eric Joly</li><li>Bruno Magnanou</li><li>Serge Raynaud</li><li>Patrick Sauvage</li><li>Jean-Yves Vergne</li><li>Jean Vigier</li></ul></div>
+          <div><h4>Directoire</h4><ul><li>Laurent Serres, président</li><li>Fabrice Beyney</li><li>Philippe Doumen</li><li>Christophe Larraud</li><li>Philippe Sauvageot</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATION -->
+  <section id="formation" class="form-sec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">Centre de formation</p>
+          <h2>Former les joueurs de demain</h2>
+          <p>Faire progresser les jeunes sur le plan sportif et leur permettre de réussir leur projet scolaire : c'est le double projet du centre de formation.</p>
+        </div>
+      </div>
+      <ul class="values"><li>Plaisir</li><li>Dépassement de soi</li><li>Esprit d'équipe</li><li>Rigueur</li></ul>
+      <div class="form-cols">
+        <div class="fbox">
+          <h4>U18 Élite</h4>
+          <p>Première étape du cursus, de 15 à 18 ans. Les U18 disputent un championnat national de 60 équipes réparties en 10 poules.</p>
+          <p>Ils profitent du cadre d'un club professionnel et de la force du Boulazac Basket Asso.</p>
+        </div>
+        <div class="fbox">
+          <h4>Espoirs</h4>
+          <p>Deuxième étape, de 18 à 21 ans : le tremplin vers le basket pro, en volume d'entraînement comme en discipline de vie. Chaque club de Betclic Élite engage une équipe Espoirs.</p>
+          <p>Entraînements à l'Agora, au Palio et en salle de musculation avec le préparateur physique du club.</p>
+        </div>
+        <div class="fbox big">
+          <strong>100 %</strong>
+          <p>de réussite au bac pour les élèves-joueurs. Internat et tutorat au lycée Saint-Joseph de Périgueux, suivi médical complet et suivi scolaire au quotidien.</p>
+        </div>
+      </div>
+
+      <h3 class="subh">Les effectifs</h3>
+      <div class="stat-bar">
+        <div class="seg" role="group" aria-label="Choisir l'équipe" id="youthSeg">
+          <button aria-pressed="true" data-t="esp">Espoirs</button>
+          <button aria-pressed="false" data-t="u18">U18 Élite</button>
+        </div>
+      </div>
+      <div class="people youth" id="youth"></div>
+
+      <h3 class="subh">Le staff du centre</h3>
+      <div class="people" id="cdfStaff"></div>
+
+      <div class="apply">
+        <div>
+          <h3>Tenter sa chance au BBD</h3>
+          <p>Les joueurs nés entre 2010 et 2012 peuvent candidater pour intégrer les U18. Remplis le formulaire et envoie-le par mail à Anthony Monset, coach U18.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-white" href="https://www.boulazac-basket-dordogne.com/centre-de-formation/candidatez/" target="_blank" rel="noopener">Télécharger le formulaire</a>
+          <a class="btn btn-ghost" href="mailto:anthony.monset@boulazacbasket.com"><span>Envoyer ma candidature</span></a>
+        </div>
+      </div>
+      <p class="source" style="color:rgba(255,255,255,.7)">Le club amateur : <a href="http://boulazacbasketasso.fr/" target="_blank" rel="noopener">Boulazac Basket Asso</a>.</p>
+    </div>
+  </section>
+
+  <!-- TICKETS -->
+  <section id="billets">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Viens au Palio</h2>
+          <p>Billet pour un soir ou abonnement pour la saison, et le maillot pour aller avec.</p>
+        </div>
+      </div>
+      <div class="tix">
+        <a class="tile t1" href="https://boulazac-basket.billetterie-club.fr/home" target="_blank" rel="noopener">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="4"/><path d="M4 50h92M50 4v92M18 18c18 18 18 46 0 64M82 18c-18 18-18 46 0 64" fill="none" stroke="#fff" stroke-width="4"/></svg>
+          <h3>Billetterie</h3>
+          <p id="tixNext">Choisis ta place pour le prochain match à l'Arena Le Palio Périgord.</p>
+          <span class="go">Prendre ma place</span>
+        </a>
+        <a class="tile t2" href="https://www.boulazac-basket-dordogne.com/abonnements-26-27/" target="_blank" rel="noopener">
+          <h3>Abonnements 26-27</h3>
+          <p>Ta place réservée pour tous les matchs à domicile de la saison.</p>
+          <span class="go">Voir les formules sur le site du club</span>
+        </a>
+        <a class="tile t3" href="#boutique">
+          <h3>Boutique</h3>
+          <p>Maillots, textile et accessoires officiels du BBD.</p>
+          <span class="go">Voir les produits</span>
+        </a>
+      </div>
+      <div class="prices" id="tarifs">
+        <figure class="plan" style="margin:0">
+          <img src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2021/09/Test-stade.png" alt="Plan des tribunes du Palio, chaque tribune a sa couleur" loading="lazy">
+          <figcaption>Le plan du Palio : chaque couleur correspond à une tribune et à un tarif.</figcaption>
+        </figure>
+        <div class="ptable">
+          <div class="top">
+            <h3>Tarifs à l'unité</h3>
+            <div class="seg" role="group" aria-label="Type de match" id="matchType">
+              <button aria-pressed="true" data-m="0">Matchs classiques</button>
+              <button aria-pressed="false" data-m="1">Matchs Élite +</button>
+            </div>
+          </div>
+          <ul class="trib" id="trib" aria-label="Choisis ta tribune"></ul>
+          <div class="calc">
+            <div class="step"><span id="lblFull">Plein tarif</span><div><button data-q="full" data-d="-1" aria-label="Retirer une place plein tarif">−</button><output id="qFull" aria-labelledby="lblFull">2</output><button data-q="full" data-d="1" aria-label="Ajouter une place plein tarif">+</button></div></div>
+            <div class="step"><span id="lblRed">Tarif réduit</span><div><button data-q="red" data-d="-1" aria-label="Retirer une place tarif réduit">−</button><output id="qRed" aria-labelledby="lblRed">0</output><button data-q="red" data-d="1" aria-label="Ajouter une place tarif réduit">+</button></div></div>
+            <div class="total" aria-live="polite"><span id="totLbl">Total estimé</span><strong id="tot">0 €</strong></div>
+          </div>
+          <p class="note">Tarif réduit : enfants de 17 ans et moins et étudiants, sur justificatif. Total indicatif, d'après la grille publiée par le club.</p>
+          <a class="btn btn-mag" style="margin-top:1rem" href="https://boulazac-basket.billetterie-club.fr/home" target="_blank" rel="noopener">Réserver en ligne</a>
+        </div>
+      </div>
+      <div class="tinfo">
+        <div class="card"><div class="in">
+          <h4>Réserver par téléphone</h4>
+          <p>Commande et paiement par carte à distance, billets reçus par mail : plus besoin de faire la queue au guichet. Indique la tribune, le nombre de places et le tarif.</p>
+          <p>Jusqu'à la veille du match à 17h30.</p>
+          <div class="linkrow"><a href="tel:+33553545970">05 53 54 59 70</a><a href="mailto:billetterie@boulazacbasket.com">billetterie@boulazacbasket.com</a></div>
+        </div></div>
+        <div class="card"><div class="in">
+          <h4>Flexi'BBD, les chéquiers</h4>
+          <p>Des tickets de 5 € valables à la billetterie, à la buvette et à la boutique. L'idée cadeau pour un fan du BBD.</p>
+          <div class="cheques"><div><strong>50 €</strong><span>10 tickets</span></div><div><strong>100 €</strong><span>20 tickets</span></div></div>
+          <p style="font-size:.85rem">En vente à l'Agora, par mail ou à la boutique les soirs de match. La monnaie n'est pas rendue.</p>
+        </div></div>
+        <div class="card"><div class="in">
+          <h4>Abonnements</h4>
+          <p>Ta place réservée pour toute la saison, choisie sur le plan du Palio. Paiement en ligne, ou à l'Agora en plusieurs fois sans frais.</p>
+          <p>Pack famille : au moins deux adultes et un enfant de moins de 17 ans, sur demande au club.</p>
+          <a class="more" href="https://www.boulazac-basket-dordogne.com/abonnements-26-27/" target="_blank" rel="noopener">Les abonnements 2026-27</a>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="boutique" class="shop-sec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker" style="color:var(--teal)">Boutique officielle</p>
+          <h2>Porte les couleurs</h2>
+          <p style="color:rgba(255,255,255,.7)">Maillots 2026-27, collection Nike et accessoires. Livraison ou retrait sur place.</p>
+        </div>
+        <a class="btn btn-mag" href="https://boutique.boulazac-basket-dordogne.com/" target="_blank" rel="noopener">Voir toute la boutique</a>
+      </div>
+      <div class="shop" id="shop"></div>
+      <p class="nike"><strong>Nike, équipementier officiel.</strong> En partenariat avec Basketball Emotion. Paiement sécurisé, livraison et click &amp; collect.</p>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partenaires" class="part-sec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">Entreprises</p>
+          <h2>Ils font jouer le BBD</h2>
+          <p>Devenir partenaire, c'est s'associer à un club de première division, partager des soirées d'émotion au Palio et rejoindre un réseau d'entreprises du Périgord.</p>
+        </div>
+      </div>
+      <div class="counters" id="counters">
+        <div><strong data-to="5200">0</strong><span>places au Palio en configuration basket</span></div>
+        <div><strong data-to="4650">0</strong><span>spectateurs par match</span></div>
+        <div><strong data-to="400">0</strong><span>partenaires</span></div>
+        <div><strong data-to="50" data-suf=" %">0</strong><span>du budget du club apporté par les partenaires</span></div>
+      </div>
+      <div class="marquee" id="mq1"></div>
+      <div class="marquee rev" id="mq2"></div>
+
+      <h3 class="subh">Des contacts à votre écoute</h3>
+      <div class="contacts" id="salesContacts"></div>
+
+      <h3 class="subh" style="margin-top:0">L'annuaire des partenaires</h3>
+      <div class="dir-bar">
+        <label class="search"><span class="sr">Rechercher un partenaire</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="dirQ" type="search" placeholder="Rechercher une entreprise" autocomplete="off"></label>
+        <span class="dir-count" id="dirCount" aria-live="polite"></span>
+      </div>
+      <div class="letters" id="letters" role="group" aria-label="Filtrer par lettre"></div>
+      <ul class="dir" id="dir" style="margin-top:1rem"></ul>
+
+      <div class="academy" id="academie">
+        <div>
+          <p class="kicker">BBD Académie</p>
+          <h3>Le management du sport de haut niveau, en entreprise</h3>
+          <blockquote>« Je tiens à partager dans la BBD Académie cette expérience humaine autrement appelée management. »<footer>Claude Bergeaud</footer></blockquote>
+          <p class="note">Formations prises en charge par les OPCO. Intervenants possibles : Claude Bergeaud, Sylvain Laupie (Coach to Coast, ASVEL), le staff technique et médical.</p>
+        </div>
+        <div class="offers">
+          <div class="offer"><span class="tag h">Inter-entreprises · 1 jour</span><b>Les outils de management du sport de haut niveau</b><span>Managers d'entreprises partenaires, de 7 à 15 personnes.</span><strong>490 € HT</strong></div>
+          <div class="offer"><span class="tag h">Inter-entreprises · 14h-23h</span><b>Au cœur de la préparation d'un match</b><span>Top managers, groupe de 15. Prise de décision en temps réel, jusqu'au coup de sifflet.</span><strong>3500 € HT</strong></div>
+          <div class="offer"><span class="tag h">Intra-entreprise · 1 jour</span><b>Intelligence collective et culture de la gagne</b><span>Les équipes d'un partenaire, à partir de 8 personnes.</span><strong>300 € HT</strong></div>
+          <div class="offer"><span class="tag h">Intra-entreprise</span><b>Appliquer les outils du haut niveau</b><span>Middle managers, de 8 à 15 personnes.</span><strong>300 € HT</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFOS -->
+  <section id="infos" class="info-sec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">Infos pratiques</p>
+          <h2>Venir au Palio</h2>
+          <p>Le Palio est au centre-ville de Boulazac, entre la salle Jean Jaurès et la zone commerciale du Ponteix, à 2 km de Périgueux.</p>
+        </div>
+        <a class="btn btn-mag" href="https://www.google.com/maps/search/?api=1&query=Le+Palio+Boulazac" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+      <div class="infogrid">
+        <div class="ibox acc">
+          <h3>Accès</h3>
+          <details open><summary><svg viewBox="0 0 24 24"><path d="M5 17h14l-1.5-6.5a2 2 0 00-2-1.5h-7a2 2 0 00-2 1.5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>En voiture</summary><p>A89 (Bordeaux-Lyon), sortie 16 Angoulême / Trélissac / Boulazac / Périgueux Est. Au rond-point « Mémorial », direction Limoges. Plus de 4500 places de parking sur les zones commerciales et autour de l'Agora.</p></details>
+          <details><summary><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/></svg>En train</summary><p>Gare TER de Périgueux. Gares TGV les plus proches : Angoulême et Libourne.</p></details>
+          <details><summary><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/></svg>En bus</summary><p>Péribus, ligne 7, arrêt Agora.</p></details>
+          <details><summary><svg viewBox="0 0 24 24"><path d="M2 16l20-6-3-3-7 2-5-5-2 1 3 5-4 1-2-2-1 1z"/></svg>En avion</summary><p>Aéroports de Bergerac, Brive-la-Gaillarde, Angoulême, Limoges, Bordeaux et Périgueux-Bassillac.</p></details>
+          <details><summary><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M8 21a5 5 0 008-4M12 13h5l2 6"/></svg>Accessibilité</summary><p>Trois ascenseurs desservent tous les niveaux. 21 à 30 places sont réservées aux personnes à mobilité réduite, avec une bonne visibilité.</p></details>
+        </div>
+        <div class="ibox">
+          <h3>Mobilité douce</h3>
+          <p>Près de 60 % des émissions d'un match viennent des déplacements des spectateurs. Le BBD propose deux solutions.</p>
+          <ul>
+            <li><b>Covoit'Park Crédit Mutuel</b> : parking dédié au plus près du Palio, 3 adultes minimum par voiture, premier arrivé premier servi.</li>
+            <li><b>Parking vélo</b> surveillé à l'entrée de la salle, avec consigne pour tes affaires. Les vélos électriques gardent leur batterie.</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://covoitmodalis.fr/covoiturage-communaute/186/BBD---Boulazac-Basket-Dordogne-Palio" target="_blank" rel="noopener"><span>Trouver un covoiturage</span></a>
+        </div>
+        <div class="ibox">
+          <h3>Contact</h3>
+          <div class="hours" id="hours"><i></i><span>Billetterie</span></div>
+          <p><b>BBD SASP Pro</b><br>Complexe sportif Agora, Espace Agora, 1er étage<br>24750 Boulazac Isle Manoire</p>
+          <p>Billetterie ouverte du lundi au vendredi, 9h-12h30 et 14h-17h30.</p>
+          <div class="linkrow" style="margin-bottom:.8rem"><a href="tel:+33553545970">05 53 54 59 70</a><a href="tel:+33553541590">05 53 54 15 90</a></div>
+          <p style="margin-bottom:.2rem">Le formulaire du club oriente ta demande vers :</p>
+          <div class="topics"><span>Commercial</span><span>Communication</span><span>Secrétariat et billetterie</span><span>Organisation</span><span>Boutique</span></div>
+          <a class="btn btn-mag" href="https://www.boulazac-basket-dordogne.com/nous-contacter/" target="_blank" rel="noopener">Écrire au club</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2020/10/logo-header5.png" alt="Boulazac Basket Dordogne">
+        <p>Spectacle, émotions et partage, chaque soir de match à l'Arena Le Palio Périgord.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/Boulazac.Basket.Officiel/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h2V1h-3c-3.3 0-4 2.4-4 4v3H7v4h3v11h4V12h3l.5-4H14z"/></svg></a>
+          <a href="https://www.instagram.com/boulazacbasketofficiel/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 1.8c-2.8 0-3.1 0-4.2.1C3.5 2.1 2.1 3.6 1.9 7.8 1.8 8.9 1.8 9.2 1.8 12s0 3.1.1 4.2c.2 4.2 1.6 5.7 5.9 5.9 1.1.1 1.4.1 4.2.1s3.1 0 4.2-.1c4.2-.2 5.7-1.7 5.9-5.9.1-1.1.1-1.4.1-4.2s0-3.1-.1-4.2C21.9 3.6 20.5 2.1 16.2 1.9 15.1 1.8 14.8 1.8 12 1.8z"/></svg></a>
+          <a href="https://twitter.com/BoulazacBasketD" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4L18.2 2zm-1.2 18h1.9L7.1 4H5.1L17 20z"/></svg></a>
+          <a href="https://www.linkedin.com/company/boulazac-basket-dordogne/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCiXHg-CFrjISlMzoYCoHz-A" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Le club</h4>
+        <ul>
+          <li><a href="#club" data-tab="tab-histoire">Notre histoire</a></li>
+          <li><a href="#club" data-tab="tab-palio">Le Palio</a></li>
+          <li><a href="https://www.boulazac-basket-dordogne.com/bbd-club-engage-rse/">Club engagé RSE</a></li>
+          <li><a href="#club" data-tab="tab-engage">Supporters</a></li>
+          <li><a href="#club" data-tab="tab-engage">Bénévoles</a></li>
+          <li><a href="http://boulazacbasketasso.fr/">BBD Asso</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Formation</h4>
+        <ul>
+          <li><a href="#formation">Centre de formation</a></li>
+          <li><a href="#formation">U18 Élite / Espoirs</a></li>
+          <li><a href="https://www.boulazac-basket-dordogne.com/centre-de-formation/candidatez/">Candidater</a></li>
+          <li><a href="#academie">BBD Académie</a></li>
+          <li><a href="#partenaires">Devenir partenaire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>BBD SASP Pro</li>
+          <li>Espace Agora, 1er étage<br>24750 Boulazac</li>
+          <li><a href="tel:+33553545970">05 53 54 59 70</a></li>
+          <li><a href="#infos">Venir au Palio</a></li>
+          <li><a href="https://www.boulazac-basket-dordogne.com/nous-contacter/">Écrire au club</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="labels">
+      <img src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2024/04/LNB_LOGO_RVB_BLEU_150.jpg" alt="Ligue Nationale de Basket">
+      <img src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2016/07/Label-Bronze-e1469542165699.png" alt="Label Club Bronze LNB">
+      <img src="https://www.boulazac-basket-dordogne.com/wp-content/uploads/2022/07/RSE-150.png" alt="Club engagé RSE">
+      <small>Concept de refonte non officiel. Logos, photos et contenus appartiennent au Boulazac Basket Dordogne et à leurs ayants droit.</small>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Revenir en haut de la page">↑</button>
+<nav class="dock" id="dock" aria-label="Accès rapide">
+  <a href="#saison"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Matchs</a>
+  <a href="#classement"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Classement</a>
+  <a href="#effectif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.1 5 2.4 5 5.3"/></svg>Effectif</a>
+  <a class="dock-cta" href="https://boulazac-basket.billetterie-club.fr/home" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Billets</a>
+</nav>
+
+<dialog id="pDlg" class="pdlg-wrap" aria-label="Fiche joueur">
+  <button class="x" data-close aria-label="Fermer">×</button>
+  <div class="pdlg" id="pBody"></div>
+</dialog>
+<dialog id="vDlg" class="vdlg" aria-label="Vidéo">
+  <button class="x" data-close aria-label="Fermer">×</button>
+  <div class="frame" id="vFrame"></div>
+  <p id="vTitle"></p>
+</dialog>
+
+<script>
+const UP = 'https://www.boulazac-basket-dordogne.com/wp-content/uploads/';
+const BBD_LOGO = UP + '2020/10/logo-header5.png';
+const LOGO = {
+  'Roanne':UP+'2016/09/Roanne.png',
+  'Strasbourg':UP+'2025/08/Logo_SIG_Strasbourg_-_2024.svg_.png',
+  'Challans':UP+'2026/09/Challans.png',
+  'JL Bourg':UP+'2019/02/JL-Bourg.png',
+  'Paris Basketball':UP+'2025/08/LOGO_PARISBASKETBALL_LOGO_FULL_B2.png',
+  'Le Mans':UP+'2026/01/Le_Mans_Sarthe_Basket_logo_nouveau.png',
+  'Limoges':UP+'2026/09/W-CSP-AJLP-Mono-Vert.png',
+  'Gravelines-Dunkerque':UP+'2025/08/Logo_BCM_Gravelines-Dunkerque_2025.svg_.png',
+  'Chalon-sur-Saône':UP+'2025/08/Logo_Elan_Chalon_2018.svg_.png',
+  'Cholet':UP+'2021/04/Logo-Cholet-Basket-1975.png',
+  'Nancy':UP+'2020/01/SLUC_Nancy_2015.png',
+  'JDA Dijon':UP+'2025/08/JDA_Dijon_Basket.png',
+  'Saint-Quentin':UP+'2025/08/Saint-Quentin.png',
+  'Élan Béarnais':UP+'2026/09/4158-Elan-Bearnais-Sources-RVB_Logotype-Vert-Fond-Transparent.png',
+  'Nanterre':UP+'2017/07/JSF-Nanterre-lnb.png',
+  'ASVEL':UP+'2019/02/ASVEL-logo-copy.png'
+};
+const PALIO='Arena Le Palio Périgord';
+// [date, heure, domicile?, adversaire, salle, score BBD, score adv, compétition]
+const RAW = [
+ ['2026-09-26','18:00',1,'Roanne',PALIO,79,81],
+ ['2026-10-03','18:30',0,'Strasbourg','Rhenus',75,87],
+ ['2026-10-06','20:00',0,'Challans','Salle Michel Vrignaud',96,107,'Coupe de France'],
+ ['2026-10-10','20:30',1,'JL Bourg',PALIO,84,73],
+ ['2026-10-18','16:30',0,'Paris Basketball','Adidas Arena',75,90],
+ ['2026-10-24','18:00',1,'Le Mans',PALIO,72,97],
+ ['2026-10-31','18:30',0,'Limoges','Palais des Sports de Beaublanc',99,89],
+ ['2026-11-06','20:00',1,'Gravelines-Dunkerque',PALIO,83,69],
+ ['2026-11-14','18:00',0,'Chalon-sur-Saône','Colisée',74,97],
+ ['2026-11-21','18:30',0,'Cholet','La Meilleraie',81,86],
+ ['2026-12-05','18:30',1,'Nancy',PALIO,72,82],
+ ['2026-12-13','16:30',0,'JDA Dijon','Palais des Sports J.-M. Geoffroy'],
+ ['2026-12-19','18:00',1,'Saint-Quentin',PALIO],
+ ['2026-12-22','20:00',0,'Élan Béarnais','Palais des Sports de Pau'],
+ ['2026-12-27','16:00',1,'Nanterre',PALIO],
+ ['2027-01-10','16:30',1,'ASVEL',PALIO],
+ ['2027-01-17','16:30',0,'Roanne','Halle André Vacheresse'],
+ ['2027-01-23','18:30',0,'Le Mans','Antares'],
+ ['2027-01-31','16:30',1,'Paris Basketball',PALIO],
+ ['2027-02-06','20:00',1,'Cholet',PALIO],
+ ['2027-02-13','20:00',0,'ASVEL','Astroballe'],
+ ['2027-03-06','20:00',1,'Limoges',PALIO],
+ ['2027-03-13','20:00',0,'Gravelines-Dunkerque','Salle Dewerdt'],
+ ['2027-03-20','20:00',1,'Strasbourg',PALIO],
+ ['2027-03-27','20:00',0,'Saint-Quentin','Palais des Sports Pierre Ratte'],
+ ['2027-04-03','20:00',0,'Nancy','Palais des Sports Jean Weille'],
+ ['2027-04-10','20:00',1,'JDA Dijon',PALIO],
+ ['2027-04-17','20:00',0,'Nanterre','Palais des Sports Maurice Thorez'],
+ ['2027-04-27','20:00',0,'JL Bourg','Ekinox'],
+ ['2027-05-01','20:00',1,'Élan Béarnais',PALIO],
+ ['2027-05-09','20:00',1,'Chalon-sur-Saône',PALIO]
+];
+const GAMES = RAW.map((g,i)=>({id:i,date:new Date(g[0]+'T'+g[1]+':00'),day:g[0],time:g[1],home:!!g[2],opp:g[3],salle:g[4],bbd:g[5],adv:g[6],comp:g[7]||'Betclic Élite',played:g[5]!=null}));
+const TICKETS='https://boulazac-basket.billetterie-club.fr/home';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmtDay=d=>d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const fmtLong=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- hero: next match ---------- */
+const now=new Date();
+const next=GAMES.find(g=>!g.played && g.date>now) || GAMES.find(g=>!g.played);
+const nextHome=GAMES.find(g=>!g.played && g.home && g.date>now);
+function teamRow(name,logo,cls,isH1){
+  const tag=isH1?'h1':'div';
+  return `<div class="team ${cls}"><img src="${logo}" alt="" width="84" height="84"><${tag} class="tn">${esc(name)}</${tag}></div>`;
+}
+(function(){
+  const bbd=['Boulazac',BBD_LOGO], opp=[next.opp,LOGO[next.opp]];
+  const [a,b]=next.home?[bbd,opp]:[opp,bbd];
+  $('#matchup').innerHTML=teamRow(a[0],a[1],'',true)+'<div class="vs">contre</div>'+teamRow(b[0],b[1],'away',false);
+  $('#when').innerHTML=`<span>${fmtLong(next.date)}, ${next.time.replace(':','h')}</span><span>${esc(next.salle)}</span><span>En direct sur DAZN</span>`;
+  $('#kickText').textContent=(next.home?'Prochain match au Palio':'Prochain match, à l\'extérieur')+', '+next.comp;
+  let cta='';
+  if(next.home) cta+=`<a class="btn btn-mag" href="${TICKETS}" target="_blank" rel="noopener">Prendre ma place</a>`;
+  else if(nextHome) cta+=`<a class="btn btn-mag" href="${TICKETS}" target="_blank" rel="noopener">Billets pour ${esc(nextHome.opp)}, le ${nextHome.date.getDate()}/${nextHome.date.getMonth()+1}</a>`;
+  cta+=`<button class="btn btn-ghost" data-ics="${next.id}"><span>Ajouter à mon agenda</span></button>`;
+  $('#heroCta').innerHTML=cta;
+  if(nextHome) $('#tixNext').textContent=`Prochain match au Palio : Boulazac contre ${nextHome.opp}, ${fmtLong(nextHome.date)} à ${nextHome.time.replace(':','h')}.`;
+})();
+function tick(){
+  const diff=next.date-new Date();
+  if(diff<=0){ $('#count').innerHTML=diff>-2.5*36e5?'<span class="live">Match en cours, en direct sur DAZN</span>':''; return; }
+  let ms=diff;
+  const d=Math.floor(ms/864e5); ms-=d*864e5;
+  const h=Math.floor(ms/36e5); ms-=h*36e5;
+  const m=Math.floor(ms/6e4); const s=Math.floor((ms-m*6e4)/1e3);
+  const p=n=>String(n).padStart(2,'0');
+  $('#count').innerHTML=[[d,'jours'],[p(h),'heures'],[p(m),'min'],[p(s),'sec']].map(([v,l])=>`<div><strong>${v}</strong><small>${l}</small></div>`).join('');
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- last result ---------- */
+(function(){
+  const played=GAMES.filter(g=>g.played), g=played[played.length-1];
+  const w=g.bbd>g.adv;
+  const L=[['Boulazac',BBD_LOGO,g.bbd],[g.opp,LOGO[g.opp],g.adv]]; if(!g.home) L.reverse();
+  $('#last').innerHTML=`<p><strong>Dernier match</strong>, ${fmtDay(g.date)}</p>
+  <div class="score"><img src="${L[0][1]}" alt="${esc(L[0][0])}">${L[0][2]} – ${L[1][2]}<img src="${L[1][1]}" alt="${esc(L[1][0])}"></div>
+  <p>${w?'Victoire':'Défaite'} ${g.home?'au Palio':'à l\'extérieur'} contre ${esc(g.opp)}</p>
+  <a href="#videos">Revoir la conférence d'après-match</a>`;
+})();
+
+/* ---------- record + chart ---------- */
+(function(){
+  const lg=GAMES.filter(g=>g.played && g.comp==='Betclic Élite');
+  const W=lg.filter(g=>g.bbd>g.adv).length, L=lg.length-W;
+  const pf=lg.reduce((s,g)=>s+g.bbd,0)/lg.length, pa=lg.reduce((s,g)=>s+g.adv,0)/lg.length;
+  const homeW=lg.filter(g=>g.home&&g.bbd>g.adv).length, homeN=lg.filter(g=>g.home).length;
+  $('#record').innerHTML=`<div><strong>${W}–${L}</strong><small>bilan en Betclic Élite</small></div>
+  <div><strong>${pf.toFixed(1)}</strong><small>points marqués par match</small></div>
+  <div><strong>${pa.toFixed(1)}</strong><small>points encaissés par match</small></div>
+  <div><strong>${homeW}/${homeN}</strong><small>victoires au Palio</small></div>`;
+  const played=GAMES.filter(g=>g.played);
+  const max=Math.max(...played.map(g=>Math.abs(g.bbd-g.adv)));
+  const bars=$('#bars'), tip=$('#tip');
+  bars.innerHTML=played.map(g=>{
+    const diff=g.bbd-g.adv, h=Math.abs(diff)/max*46;
+    return `<button class="bar ${diff>0?'w':'l'}" data-id="${g.id}" aria-label="${fmtDay(g.date)}, ${g.home?'contre':'à'} ${esc(g.opp)}, ${g.bbd} à ${g.adv}"><i style="height:${h}%"></i><img src="${LOGO[g.opp]}" alt=""></button>`;
+  }).join('');
+  const show=(b)=>{
+    const g=GAMES[b.dataset.id], diff=g.bbd-g.adv;
+    tip.innerHTML=`<b>${g.bbd} – ${g.adv}</b> ${diff>0?'+':''}${diff}<br>${g.home?'Contre':'À'} ${esc(g.opp)}, ${fmtDay(g.date)}${g.comp!=='Betclic Élite'?'<br>'+g.comp:''}`;
+    const r=b.getBoundingClientRect(), pr=b.closest('.diffchart').getBoundingClientRect();
+    const i=b.querySelector('i').getBoundingClientRect();
+    tip.style.left=Math.min(Math.max(r.left-pr.left+r.width/2,90),pr.width-90)+'px';
+    tip.style.top=(i.top-pr.top-6)+'px';
+    tip.classList.add('show');
+  };
+  bars.addEventListener('pointerover',e=>{const b=e.target.closest('.bar'); if(b) show(b)});
+  bars.addEventListener('focusin',e=>{const b=e.target.closest('.bar'); if(b) show(b)});
+  bars.addEventListener('pointerleave',()=>tip.classList.remove('show'));
+  bars.addEventListener('focusout',()=>tip.classList.remove('show'));
+  bars.addEventListener('click',e=>{const b=e.target.closest('.bar'); if(!b) return; setFilter('played'); const row=document.querySelector(`.game[data-id="${b.dataset.id}"]`); if(row){row.scrollIntoView({behavior:'smooth',block:'center'}); row.animate([{background:'rgba(0,152,156,.25)'},{background:'transparent'}],{duration:1600});}});
+})();
+
+/* ---------- games list ---------- */
+let gFilter='next', gLimit=6;
+function renderGames(){
+  let list=GAMES.filter(g=>({next:!g.played,played:g.played,home:g.home,away:!g.home,all:true})[gFilter]);
+  if(gFilter==='played') list=list.slice().reverse();
+  const shown=list.slice(0,gLimit);
+  let lastM='';
+  $('#games').innerHTML=shown.map(g=>{
+    const m=g.date.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+    const mh=m!==lastM?`<li class="month" aria-hidden="true">${m}</li>`:''; lastM=m;
+    const r=g.played?'':rel(g.date);
+    const isNext=g===next;
+    const loc=g.home?'<span class="tag h">Palio</span>':'<span class="tag a">Extérieur</span>';
+    const comp=g.comp!=='Betclic Élite'?`<span class="tag c">${g.comp}</span>`:'';
+    let res, acts='';
+    if(g.played){const w=g.bbd>g.adv; res=`<em class="${w?'w':'l'}">${w?'V':'D'}</em>${g.bbd}–${g.adv}`;}
+    else { res=g.time.replace(':','h')+'<span class="tv">DAZN</span>';
+      if(g.home) acts+=`<a class="mini fill" href="${TICKETS}" target="_blank" rel="noopener">Billets</a>`;
+      acts+=`<button class="mini" data-ics="${g.id}" aria-label="Ajouter ${esc(g.opp)} à mon agenda">Agenda</button>`;
+    }
+    return mh+`<li class="game${isNext?' next':''}" data-id="${g.id}">
+      <div class="date">${g.date.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}<small>${g.date.toLocaleDateString('fr-FR',{weekday:'long'})}</small>${r?`<small class="soon">${r}</small>`:''}</div>
+      <div class="opp"><img src="${LOGO[g.opp]}" alt="" loading="lazy"><div><strong>${g.home?'Contre':'À'} ${esc(g.opp)}</strong><span>${loc}${comp}${esc(g.salle)}</span></div></div>
+      <div class="res">${res}</div>
+      <div class="acts">${acts}</div></li>`;
+  }).join('');
+  $('#moreGames').hidden=list.length<=gLimit;
+  $('#moreGames span').textContent=`Voir ${Math.min(8,list.length-gLimit)} matchs de plus`;
+}
+function rel(d){
+  const days=Math.round((new Date(d.toDateString())-new Date(new Date().toDateString()))/864e5);
+  if(days===0) return "Aujourd'hui"; if(days===1) return 'Demain'; if(days>1&&days<8) return 'Dans '+days+' jours'; return '';
+}
+const FCOUNT={next:GAMES.filter(g=>!g.played).length,played:GAMES.filter(g=>g.played).length,home:GAMES.filter(g=>g.home).length,away:GAMES.filter(g=>!g.home).length,all:GAMES.length};
+$$('#gameFilters .chip').forEach(c=>c.insertAdjacentHTML('beforeend',`<span class="n">${FCOUNT[c.dataset.f]}</span>`));
+function setFilter(f){gFilter=f;gLimit=6;$$('#gameFilters .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));renderGames();}
+$('#gameFilters').addEventListener('click',e=>{const c=e.target.closest('.chip'); if(c) setFilter(c.dataset.f)});
+$('#moreGames').addEventListener('click',()=>{gLimit+=8;renderGames()});
+renderGames();
+
+/* ---------- .ics ---------- */
+function icsEvent(g){
+  const d=g.day.replace(/-/g,''), t=g.time.replace(':','')+'00';
+  const end=new Date(g.date.getTime()+2*36e5), p=n=>String(n).padStart(2,'0');
+  const e2=`${end.getFullYear()}${p(end.getMonth()+1)}${p(end.getDate())}T${p(end.getHours())}${p(end.getMinutes())}00`;
+  const title=g.home?`Boulazac – ${g.opp}`:`${g.opp} – Boulazac`;
+  return ['BEGIN:VEVENT',`UID:bbd-${g.day}@concept`,`DTSTART;TZID=Europe/Paris:${d}T${t}`,`DTEND;TZID=Europe/Paris:${e2}`,`SUMMARY:${title} (${g.comp})`,`LOCATION:${g.salle}`,'DESCRIPTION:En direct sur DAZN','END:VEVENT'];
+}
+function icsDownload(games,name,btn){
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BBD concept//FR',...games.flatMap(icsEvent),'END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  const span=btn.querySelector('span')||btn, old=span.textContent; span.textContent=games.length>1?games.length+' matchs ajoutés':'Ajouté'; setTimeout(()=>span.textContent=old,2000);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ics]'); if(!b) return;
+  const g=GAMES[b.dataset.ics];
+  icsDownload([g],`BBD-${g.opp.replace(/\W+/g,'-')}-${g.day}.ics`,b);
+});
+$('#icsAll').addEventListener('click',e=>icsDownload(GAMES.filter(g=>!g.played&&g.date>new Date()),'BBD-saison-2026-27.ics',e.currentTarget));
+
+/* ---------- roster ---------- */
+const PLAYERS=[
+ ['Thomas Ville','Meneur','Poste 1','m','Thomas.png'],
+ ['Antoine Eïto','Meneur','Poste 1','m','Antoine.png'],
+ ['Pat Beverley','Meneur, arrière','Postes 1 et 2','m','Pat.png'],
+ ['Aaron Estrada','Arrière, meneur','Postes 2 et 1','m','Aaron.png'],
+ ['J.T. Shumate','Ailier','Poste 3','a','JT.png'],
+ ['Joshua Uduje','Ailier','Poste 3','a','Joshua.png'],
+ ['Cyrille Eliezer-Vanerot','Ailier','Postes 3 et 4, n°7','a','Cyrille.png'],
+ ['Obinna Anochili-Killen','Intérieur','Postes 4 et 5','i','Obi.png'],
+ ['Matthew-Alexander Moncrieffe','Intérieur','Postes 4 et 5','i','Matthew.jpg'],
+ ['Essomé Miyem','Pivot','Poste 5','i','Essome%CC%81.png'],
+ ['Godwin Omenaka','Pivot','Poste 5','i','Godwin.png']
+];
+$('#roster').innerHTML=PLAYERS.map((p,i)=>`<button class="player" data-i="${i}" data-p="${p[3]}" aria-label="${esc(p[0])}, ${p[1]}">
+  <img src="${UP}2026/10/${p[4]}" alt="" loading="lazy"><span class="pos">${p[1]}</span>
+  <span class="meta"><strong>${esc(p[0])}</strong><span>${p[2]}</span></span></button>`).join('');
+$('#posFilters').addEventListener('click',e=>{
+  const c=e.target.closest('.chip'); if(!c) return;
+  $$('#posFilters .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
+  $$('.player').forEach(pl=>pl.classList.toggle('hide',c.dataset.p!=='all'&&pl.dataset.p!==c.dataset.p));
+});
+const PCOUNT={all:PLAYERS.length,m:0,a:0,i:0}; PLAYERS.forEach(p=>PCOUNT[p[3]]++);
+$$('#posFilters .chip').forEach(c=>c.insertAdjacentHTML('beforeend',`<span class="n">${PCOUNT[c.dataset.p]}</span>`));
+let cur=0, lastCard=null;
+function visible(){return $$('.player:not(.hide)').map(b=>+b.dataset.i)}
+function openPlayer(i){
+  cur=i; const p=PLAYERS[cur], vis=visible(), k=vis.indexOf(cur);
+  $('#pBody').innerHTML=`<img src="${UP}2026/10/${p[4]}" alt="${esc(p[0])}"><div class="in">
+    <span class="tag h" style="align-self:start">${p[1]}</span><h3>${esc(p[0])}</h3><p>${p[2]}. Effectif Betclic Élite 2026-27.</p><span class="pcount">${k+1} sur ${vis.length}</span>${statBlock(PKEY[cur])}
+    <a class="btn btn-mag" style="align-self:start" href="https://www.boulazac-basket-dordogne.com/lequipe-pro/effectif/" target="_blank" rel="noopener">Fiche complète sur le site du club</a>
+    <div class="nav2"><button data-step="-1">Joueur précédent</button><button data-step="1">Joueur suivant</button></div></div>`;
+  const d=$('#pDlg'); if(!d.open) d.showModal();
+}
+function stepPlayer(d){const v=visible(); openPlayer(v[(v.indexOf(cur)+d+v.length)%v.length]);}
+$('#roster').addEventListener('click',e=>{const b=e.target.closest('.player'); if(b){lastCard=b; openPlayer(+b.dataset.i)}});
+$('#pDlg').addEventListener('click',e=>{const s=e.target.closest('[data-step]'); if(s) stepPlayer(+s.dataset.step)});
+$('#pDlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight')stepPlayer(1); if(e.key==='ArrowLeft')stepPlayer(-1)});
+$('#pDlg').addEventListener('close',()=>{const b=document.querySelector(`.player[data-i="${cur}"]`)||lastCard; b&&b.focus()});
+
+/* ---------- classement ---------- */
+const TEAMS={
+ paris:['Paris','Paris Basketball'],lemans:['Le Mans','Le Mans'],nanterre:['Nanterre','Nanterre'],dijon:['Dijon','JDA Dijon'],
+ asvel:['ASVEL','ASVEL'],chalon:['Chalon-sur-Saône','Chalon-sur-Saône'],roanne:['Roanne','Roanne'],sig:['Strasbourg','Strasbourg'],
+ cholet:['Cholet','Cholet'],nancy:['Nancy','Nancy'],bourg:['Bourg-en-Bresse','JL Bourg'],bbd:['Boulazac',null],
+ limoges:['Limoges','Limoges'],pau:['Pau-Lacq-Orthez','Élan Béarnais'],bcm:['Gravelines-Dunkerque','Gravelines-Dunkerque'],sq:['Saint-Quentin','Saint-Quentin']
+};
+const tLogo=k=>TEAMS[k][1]?LOGO[TEAMS[k][1]]:BBD_LOGO;
+// [club, MJ, V, D, pts marqués, pts encaissés, dom V-D, ext V-D, forme (ancien → récent), prochain adversaire] : LNB, 10/12/2026
+const STAND_RAW=[
+ ['paris',11,10,1,1075,942,'5-0','5-1','DVVVV','asvel'],
+ ['lemans',10,8,2,976,878,'4-1','4-1','VVVDV','chalon'],
+ ['nanterre',10,7,3,892,805,'4-1','3-2','VVVDV','limoges'],
+ ['dijon',10,7,3,923,840,'3-2','4-1','DVDVD','bbd'],
+ ['asvel',10,7,3,912,888,'3-1','4-2','DVDDV','paris'],
+ ['chalon',10,6,4,932,842,'5-0','1-4','DDVVD','lemans'],
+ ['roanne',10,6,4,817,822,'3-1','3-3','VVVVD','pau'],
+ ['sig',11,6,5,904,945,'3-2','3-3','VDVVD','bcm'],
+ ['cholet',11,5,6,890,949,'3-3','2-3','VDVVD','bourg'],
+ ['nancy',10,4,6,810,825,'2-3','2-3','VDDVV','sq'],
+ ['bourg',10,4,6,888,915,'3-2','1-4','DDDVV','cholet'],
+ ['bbd',10,3,7,794,851,'2-3','1-4','VVDDD','dijon'],
+ ['limoges',10,3,7,863,880,'2-3','1-4','DVDDV','nanterre'],
+ ['pau',10,2,8,821,894,'2-3','0-5','DDDDD','roanne'],
+ ['bcm',10,2,8,803,908,'2-4','0-4','DDVDV','sig'],
+ ['sq',11,2,9,940,1056,'2-5','0-4','VDDDD','nancy']
+];
+const ST=STAND_RAW.map((r,i)=>({rank:i+1,k:r[0],name:TEAMS[r[0]][0],mj:r[1],v:r[2],d:r[3],pct:r[2]/r[1],psg:r[4]/r[1],pog:r[5]/r[1],diff:r[4]-r[5],dom:r[6],ext:r[7],form:r[8],next:r[9],me:r[0]==='bbd'}));
+(function(){
+  const me=ST.find(t=>t.me), eighth=ST[7];
+  const gap=eighth.v-me.v;
+  $('#standLede').innerHTML=`<div><strong>${me.rank}e</strong><span>place du BBD sur 16</span></div>
+   <div><strong>${me.v}–${me.d}</strong><span>bilan</span></div>
+   <div><strong>${gap>0?gap+' victoire'+(gap>1?'s':''):'Dans le top 8'}</strong><span>${gap>0?'de retard sur le 8e ('+eighth.name+')':'du championnat'}</span></div>
+   <div><strong>${me.psg.toFixed(1)} / ${me.pog.toFixed(1)}</strong><span>points marqués / encaissés par match</span></div>`;
+})();
+const SCOLS=[
+ {k:'rank',l:'#',t:'Rang',cls:'l',asc:true},
+ {k:'name',l:'Équipe',cls:'l stick',sort:false},
+ {k:'mj',l:'MJ',t:'Matchs joués',hs:1},
+ {k:'vd',l:'V–D',t:'Victoires et défaites',by:'pct'},
+ {k:'pct',l:'%V',t:'Pourcentage de victoires'},
+ {k:'psg',l:'Marqués',t:'Points marqués par match',hs:1},
+ {k:'pog',l:'Encaissés',t:'Points encaissés par match',asc:true,hs:1},
+ {k:'diff',l:'+/-',t:'Différence de points'},
+ {k:'dom',l:'Dom.',t:'Bilan à domicile',sort:false,hs:1},
+ {k:'ext',l:'Ext.',t:'Bilan à l\'extérieur',sort:false,hs:1},
+ {k:'form',l:'Forme',t:'5 derniers matchs, du plus ancien au plus récent',sort:false,cls:'l'},
+ {k:'next',l:'Prochain',t:'Prochain adversaire',sort:false,cls:'l',hs:1}
+];
+let sSort={k:'rank',dir:1};
+const sBy=c=>c.by||c.k;
+function renderStand(){
+  const col=SCOLS.find(c=>c.k===sSort.k);
+  const rows=ST.slice().sort((a,b)=>(a[sBy(col)]-b[sBy(col)])*sSort.dir || a.rank-b.rank);
+  const mx=Math.max(...rows.map(r=>Math.abs(r[sBy(col)])))||1;
+  const cell=(c,r,html,extra='')=>{
+    const on=c.k===sSort.k && c.k!=='rank';
+    const cls=[c.cls||'',c.hs?'hide-s':'',on?'sorted':'',extra].filter(Boolean).join(' ');
+    return `<td class="${cls}"${on?` style="--w:${Math.round(Math.abs(r[sBy(c)])/mx*100)}%"`:''}>${html}</td>`;
+  };
+  const C=k=>SCOLS.find(c=>c.k===k);
+  $('#stand').innerHTML=`<caption class="sr">Classement Betclic Élite 2026-27</caption><thead><tr>${SCOLS.map(c=>{
+    const srt=c.sort===false?'':` aria-sort="${c.k===sSort.k?(sSort.dir===1?'ascending':'descending'):'none'}"`;
+    const lab=c.t?`<abbr title="${c.t}">${c.l}</abbr>`:c.l;
+    return `<th class="${[c.cls||'',c.hs?'hide-s':''].join(' ')}" scope="col"${srt}>${c.sort===false?lab:`<button data-k="${c.k}">${lab}</button>`}</th>`}).join('')}</tr></thead>
+  <tbody>${rows.map(r=>`<tr class="${r.me?'me':''}">
+    ${cell(C('rank'),r,r.rank,'rank')}
+    <td class="l stick"><span class="team-cell"><img src="${tLogo(r.k)}" alt="" loading="lazy">${esc(r.name)}</span></td>
+    ${cell(C('mj'),r,r.mj)}
+    ${cell(C('vd'),r,`${r.v}–${r.d}`)}
+    ${cell(C('pct'),r,Math.round(r.pct*100)+' %')}
+    ${cell(C('psg'),r,r.psg.toFixed(1))}
+    ${cell(C('pog'),r,r.pog.toFixed(1))}
+    ${cell(C('diff'),r,(r.diff>0?'+':'')+r.diff,r.diff>=0?'up':'down')}
+    ${cell(C('dom'),r,r.dom)}${cell(C('ext'),r,r.ext)}
+    <td class="l"><span class="formdots" role="img" aria-label="Forme : ${r.form.split('').map(x=>x==='V'?'victoire':'défaite').join(', ')}">${r.form.split('').map(x=>`<i class="${x==='V'?'v':'d'}">${x}</i>`).join('')}</span></td>
+    <td class="l hide-s"><span class="nextopp"><img src="${tLogo(r.next)}" alt="">${esc(TEAMS[r.next][0])}</span></td></tr>`).join('')}</tbody>`;
+}
+$('#stand').addEventListener('click',e=>{
+  const b=e.target.closest('th button'); if(!b) return;
+  const c=SCOLS.find(x=>x.k===b.dataset.k);
+  sSort = sSort.k===c.k ? {k:c.k,dir:-sSort.dir} : {k:c.k,dir:c.asc?1:-1};
+  renderStand(); $(`#stand th button[data-k="${c.k}"]`).focus();
+});
+renderStand();
+
+function renderScatter(){
+  const W=820,H=500,m={l:64,r:30,t:30,b:58};
+  const xs=ST.map(t=>t.psg), ys=ST.map(t=>t.pog);
+  const x0=Math.floor(Math.min(...xs)-2), x1=Math.ceil(Math.max(...xs)+2), y0=Math.floor(Math.min(...ys)-2), y1=Math.ceil(Math.max(...ys)+2);
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>m.t+(v-y0)/(y1-y0)*(H-m.t-m.b);
+  const ax=xs.reduce((a,b)=>a+b)/xs.length, ay=ys.reduce((a,b)=>a+b)/ys.length;
+  let g='';
+  for(let v=Math.ceil(x0/2)*2;v<=x1;v+=2) g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="rgba(255,255,255,.07)"/><text x="${X(v)}" y="${H-m.b+20}" fill="rgba(255,255,255,.65)" font-size="12" text-anchor="middle">${v}</text>`;
+  for(let v=Math.ceil(y0/2)*2;v<=y1;v+=2) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${m.l-10}" y="${Y(v)+4}" fill="rgba(255,255,255,.65)" font-size="12" text-anchor="end">${v}</text>`;
+  g+=`<line x1="${X(ax)}" x2="${X(ax)}" y1="${m.t}" y2="${H-m.b}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5"/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(ay)}" y2="${Y(ay)}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5"/>`;
+  g+=`<text x="${W-m.r-6}" y="${m.t+16}" fill="#2fc4c8" font-size="13" font-weight="600" text-anchor="end">Bonne attaque, bonne défense</text>`;
+  g+=`<text x="${m.l+8}" y="${H-m.b-10}" fill="#ef6fbb" font-size="13" font-weight="600">En difficulté des deux côtés</text>`;
+  g+=`<text x="${(W+m.l)/2}" y="${H-12}" fill="#fff" font-size="13" text-anchor="middle">Points marqués par match →</text>`;
+  g+=`<text transform="translate(16 ${(H-m.b+m.t)/2}) rotate(-90)" fill="#fff" font-size="13" text-anchor="middle">Points encaissés par match (moins en haut)</text>`;
+  const dots=ST.slice().sort((a,b)=>a.me-b.me).map(t=>{
+    const cx=X(t.psg), cy=Y(t.pog);
+    return `<g class="dot" tabindex="0" role="img" data-k="${t.k}" aria-label="${esc(t.name)}, ${t.rank}e : ${t.psg.toFixed(1)} points marqués et ${t.pog.toFixed(1)} encaissés par match">
+      <circle class="ring" cx="${cx}" cy="${cy}" r="${t.me?27:22}" fill="none" stroke="${t.me?'#C0187E':'none'}" stroke-width="4"/>
+      <circle class="bg" cx="${cx}" cy="${cy}" r="${t.me?23:19}"/>
+      <image href="${tLogo(t.k)}" x="${cx-13}" y="${cy-13}" width="26" height="26" preserveAspectRatio="xMidYMid meet"/></g>`}).join('');
+  const box=$('#standScatter');
+  box.querySelector('svg')?.remove();
+  box.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" aria-label="Attaque et défense des 16 clubs">${g}${dots}</svg>`);
+  const tip=$('#sTip');
+  const show=el=>{const t=ST.find(x=>x.k===el.dataset.k), r=el.getBoundingClientRect(), pr=box.getBoundingClientRect();
+    tip.innerHTML=`<b>${t.rank}e ${esc(t.name)}</b><br>${t.v}–${t.d}, ${t.psg.toFixed(1)} marqués, ${t.pog.toFixed(1)} encaissés`;
+    tip.style.left=Math.min(Math.max(r.left-pr.left+r.width/2,120),pr.width-120)+'px'; tip.style.top=(r.top-pr.top-4)+'px'; tip.classList.add('show');};
+  box.querySelectorAll('.dot').forEach(d=>{d.addEventListener('pointerenter',()=>show(d));d.addEventListener('focus',()=>show(d));d.addEventListener('pointerleave',()=>tip.classList.remove('show'));d.addEventListener('blur',()=>tip.classList.remove('show'));});
+}
+$('#standView').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  $$('#standView button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const sc=b.dataset.v==='scatter'; $('#standTable').hidden=sc; $('#standScatter').hidden=!sc; if(sc) renderScatter();
+});
+
+/* ---------- stats joueurs ---------- */
+const STATS={"ville": {"gp": 10, "min": 21.4, "pts": 5.3, "reb": 2.6, "ast": 2.8, "stl": 0.7, "blk": 0.1, "tov": 1.6, "ev": 7.1, "pm": -37, "fgm": 19, "fga": 44, "m3": 14, "a3": 34, "ft": 1, "fta": 4, "ts": 57.9, "efg": 59.1, "fg": 43.2, "p3": 41.2, "pft": 25.0, "p36": 8.9, "ev40": 13.3, "asto": 1.75, "shot": 7.4, "log": [["26 sept.", "ROANNE", 3, 4, 10], ["3 oct.", "STRASBOURG", 3, 0, 42], ["10 oct.", "BOURG-EN-BRESSE", 6, 7, 16], ["18 oct.", "PARIS", 5, 3, 26], ["24 oct.", "LE MANS", 3, 7, 21], ["31 oct.", "LIMOGES", 14, 22, 23], ["6 nov.", "GRAVELINES-DUNKERQUE", 0, 5, 14], ["14 nov.", "CHALON/SAÔNE", 0, 3, 17], ["21 nov.", "CHOLET", 11, 11, 22], ["5 déc.", "NANCY", 8, 9, 23]]}, "omenaka": {"gp": 4, "min": 13.7, "pts": 4.0, "reb": 3.0, "ast": 0.5, "stl": 0.5, "blk": 0.0, "tov": 1.5, "ev": 4.8, "pm": 9, "fgm": 6, "fga": 9, "m3": 0, "a3": 0, "ft": 4, "fta": 8, "ts": 63.9, "efg": 66.7, "fg": 66.7, "p3": null, "pft": 50.0, "p36": 10.5, "ev40": 13.9, "asto": 0.33, "shot": 3.7, "log": [["26 sept.", "ROANNE", 6, 5, 19], ["3 oct.", "STRASBOURG", 3, 6, 14], ["10 oct.", "BOURG-EN-BRESSE", 0, 3, 9], ["18 oct.", "PARIS", 7, 5, 13]]}, "shumate": {"gp": 10, "min": 23.7, "pts": 5.1, "reb": 2.6, "ast": 0.8, "stl": 0.5, "blk": 1.3, "tov": 0.6, "ev": 7.0, "pm": -3, "fgm": 18, "fga": 45, "m3": 11, "a3": 36, "ft": 4, "fta": 4, "ts": 54.5, "efg": 52.2, "fg": 40.0, "p3": 30.6, "pft": 100.0, "p36": 7.7, "ev40": 11.8, "asto": 1.33, "shot": 7.5, "log": [["26 sept.", "ROANNE", 5, 8, 21], ["3 oct.", "STRASBOURG", 3, -1, 36], ["10 oct.", "BOURG-EN-BRESSE", 7, 3, 21], ["18 oct.", "PARIS", 7, 10, 17], ["24 oct.", "LE MANS", 13, 21, 27], ["31 oct.", "LIMOGES", 3, 8, 33], ["6 nov.", "GRAVELINES-DUNKERQUE", 0, 2, 22], ["14 nov.", "CHALON/SAÔNE", 0, 1, 15], ["21 nov.", "CHOLET", 10, 15, 21], ["5 déc.", "NANCY", 3, 3, 23]]}, "estrada": {"gp": 10, "min": 24.2, "pts": 11.9, "reb": 3.3, "ast": 2.3, "stl": 1.2, "blk": 0.3, "tov": 2.4, "ev": 10.3, "pm": -49, "fgm": 45, "fga": 99, "m3": 17, "a3": 43, "ft": 12, "fta": 21, "ts": 55.0, "efg": 54.0, "fg": 45.5, "p3": 39.5, "pft": 57.1, "p36": 17.7, "ev40": 17.0, "asto": 0.96, "shot": 16.6, "log": [["26 sept.", "ROANNE", 21, 23, 27], ["3 oct.", "STRASBOURG", 19, 13, 43], ["10 oct.", "BOURG-EN-BRESSE", 20, 25, 26], ["18 oct.", "PARIS", 4, 3, 24], ["24 oct.", "LE MANS", 11, 7, 21], ["31 oct.", "LIMOGES", 14, 10, 23], ["6 nov.", "GRAVELINES-DUNKERQUE", 8, 2, 14], ["14 nov.", "CHALON/SAÔNE", 5, 2, 18], ["21 nov.", "CHOLET", 5, 6, 18], ["5 déc.", "NANCY", 12, 12, 28]]}, "beverley": {"gp": 3, "min": 23.3, "pts": 12.7, "reb": 3.3, "ast": 4.3, "stl": 1.3, "blk": 0.3, "tov": 4.0, "ev": 12.3, "pm": -6, "fgm": 10, "fga": 26, "m3": 7, "a3": 14, "ft": 11, "fta": 12, "ts": 60.7, "efg": 51.9, "fg": 38.5, "p3": 50.0, "pft": 91.7, "p36": 19.6, "ev40": 21.2, "asto": 1.08, "shot": 14.1, "log": [["26 sept.", "ROANNE", 11, 9, 24], ["3 oct.", "STRASBOURG", 9, 10, 25], ["10 oct.", "BOURG-EN-BRESSE", 18, 18, 21]]}, "eito": {"gp": 10, "min": 28.6, "pts": 9.2, "reb": 3.1, "ast": 5.0, "stl": 1.7, "blk": 0.0, "tov": 1.9, "ev": 12.7, "pm": -41, "fgm": 31, "fga": 70, "m3": 17, "a3": 50, "ft": 13, "fta": 18, "ts": 59.0, "efg": 56.4, "fg": 44.3, "p3": 34.0, "pft": 72.2, "p36": 11.6, "ev40": 17.8, "asto": 2.63, "shot": 11.7, "log": [["26 sept.", "ROANNE", 12, 15, 29], ["3 oct.", "STRASBOURG", 6, 7, 43], ["10 oct.", "BOURG-EN-BRESSE", 5, 7, 25], ["18 oct.", "PARIS", 13, 18, 29], ["24 oct.", "LE MANS", 3, -1, 26], ["31 oct.", "LIMOGES", 16, 22, 33], ["6 nov.", "GRAVELINES-DUNKERQUE", 15, 26, 28], ["14 nov.", "CHALON/SAÔNE", 7, 7, 23], ["21 nov.", "CHOLET", 11, 24, 29], ["5 déc.", "NANCY", 4, 2, 20]]}, "miyem": {"gp": 10, "min": 24.5, "pts": 10.6, "reb": 5.9, "ast": 0.6, "stl": 1.0, "blk": 0.2, "tov": 1.2, "ev": 13.3, "pm": -32, "fgm": 40, "fga": 69, "m3": 2, "a3": 12, "ft": 24, "fta": 33, "ts": 63.5, "efg": 59.4, "fg": 58.0, "p3": 16.7, "pft": 72.7, "p36": 15.6, "ev40": 21.7, "asto": 0.5, "shot": 11.6, "log": [["26 sept.", "ROANNE", 8, 8, 18], ["3 oct.", "STRASBOURG", 12, 16, 42], ["10 oct.", "BOURG-EN-BRESSE", 7, 7, 24], ["18 oct.", "PARIS", 15, 19, 23], ["24 oct.", "LE MANS", 9, 11, 22], ["31 oct.", "LIMOGES", 4, 3, 16], ["6 nov.", "GRAVELINES-DUNKERQUE", 10, 15, 21], ["14 nov.", "CHALON/SAÔNE", 17, 24, 26], ["21 nov.", "CHOLET", 19, 22, 27], ["5 déc.", "NANCY", 5, 8, 25]]}, "cev": {"gp": 10, "min": 21.0, "pts": 5.2, "reb": 2.0, "ast": 1.6, "stl": 1.1, "blk": 0.7, "tov": 0.8, "ev": 6.5, "pm": -30, "fgm": 19, "fga": 46, "m3": 6, "a3": 26, "ft": 8, "fta": 14, "ts": 49.8, "efg": 47.8, "fg": 41.3, "p3": 23.1, "pft": 57.1, "p36": 8.9, "ev40": 12.4, "asto": 2.0, "shot": 7.7, "log": [["26 sept.", "ROANNE", 0, 0, 12], ["3 oct.", "STRASBOURG", 6, 6, 23], ["10 oct.", "BOURG-EN-BRESSE", 3, 4, 18], ["18 oct.", "PARIS", 8, 10, 24], ["24 oct.", "LE MANS", 5, 6, 27], ["31 oct.", "LIMOGES", 7, 11, 19], ["6 nov.", "GRAVELINES-DUNKERQUE", 10, 16, 30], ["14 nov.", "CHALON/SAÔNE", 2, 1, 22], ["21 nov.", "CHOLET", 2, 0, 18], ["5 déc.", "NANCY", 9, 11, 18]]}, "obi": {"gp": 10, "min": 19.6, "pts": 6.1, "reb": 2.9, "ast": 0.5, "stl": 0.4, "blk": 0.3, "tov": 1.0, "ev": 5.8, "pm": -43, "fgm": 21, "fga": 50, "m3": 6, "a3": 21, "ft": 13, "fta": 18, "ts": 52.7, "efg": 48.0, "fg": 42.0, "p3": 28.6, "pft": 72.2, "p36": 11.2, "ev40": 11.8, "asto": 0.5, "shot": 8.4, "log": [["26 sept.", "ROANNE", 7, 11, 24], ["3 oct.", "STRASBOURG", 4, 3, 13], ["10 oct.", "BOURG-EN-BRESSE", 11, 12, 24], ["18 oct.", "PARIS", 3, 5, 14], ["24 oct.", "LE MANS", 2, -2, 20], ["31 oct.", "LIMOGES", 7, 6, 25], ["6 nov.", "GRAVELINES-DUNKERQUE", 14, 11, 22], ["14 nov.", "CHALON/SAÔNE", 8, 5, 22], ["21 nov.", "CHOLET", 2, 4, 17], ["5 déc.", "NANCY", 3, 3, 13]]}, "uduje": {"gp": 10, "min": 24.7, "pts": 15.0, "reb": 2.8, "ast": 1.2, "stl": 1.0, "blk": 0.6, "tov": 0.8, "ev": 13.4, "pm": -36, "fgm": 54, "fga": 108, "m3": 14, "a3": 43, "ft": 28, "fta": 38, "ts": 60.1, "efg": 56.5, "fg": 50.0, "p3": 32.6, "pft": 73.7, "p36": 21.9, "ev40": 21.7, "asto": 1.5, "shot": 18.1, "log": [["26 sept.", "ROANNE", 6, 6, 15], ["3 oct.", "STRASBOURG", 10, 6, 18], ["10 oct.", "BOURG-EN-BRESSE", 7, 9, 17], ["18 oct.", "PARIS", 13, 5, 30], ["24 oct.", "LE MANS", 26, 26, 26], ["31 oct.", "LIMOGES", 21, 20, 30], ["6 nov.", "GRAVELINES-DUNKERQUE", 21, 24, 30], ["14 nov.", "CHALON/SAÔNE", 15, 12, 28], ["21 nov.", "CHOLET", 8, 5, 21], ["5 déc.", "NANCY", 23, 21, 33]]}, "moncrieffe": {"gp": 3, "min": 10.9, "pts": 4.0, "reb": 3.0, "ast": 0.7, "stl": 0.0, "blk": 0.0, "tov": 2.3, "ev": 3.3, "pm": -22, "fgm": 3, "fga": 4, "m3": 0, "a3": 0, "ft": 6, "fta": 11, "ts": 67.9, "efg": 75.0, "fg": 75.0, "p3": null, "pft": 54.5, "p36": 13.2, "ev40": 12.2, "asto": 0.29, "shot": 2.3, "log": [["14 nov.", "CHALON/SAÔNE", 2, 2, 7], ["21 nov.", "CHOLET", 5, 1, 11], ["5 déc.", "NANCY", 5, 7, 15]]}};
+const PKEY=['ville','eito','beverley','estrada','shumate','uduje','cev','obi','moncrieffe','miyem','omenaka'];
+const pIdx=k=>PKEY.indexOf(k);
+const face=k=>`${UP}2026/10/${PLAYERS[pIdx(k)][4]}`;
+const pname=k=>PLAYERS[pIdx(k)][0];
+const f1=v=>v==null?'–':v.toFixed(1), pc=v=>v==null?'–':v.toFixed(1)+' %';
+const PCOLS={
+ classic:[
+  {k:'gp',l:'MJ',t:'Matchs joués',f:v=>v},{k:'min',l:'Min',t:'Minutes par match',f:f1},{k:'pts',l:'Pts',t:'Points par match',f:f1},
+  {k:'reb',l:'Reb',t:'Rebonds par match',f:f1},{k:'ast',l:'Pd',t:'Passes décisives par match',f:f1},{k:'stl',l:'Int',t:'Interceptions par match',f:f1},
+  {k:'blk',l:'Ct',t:'Contres par match',f:f1},{k:'tov',l:'BP',t:'Balles perdues par match',f:f1,asc:true},{k:'ev',l:'Éval',t:'Évaluation LNB par match',f:f1}],
+ adv:[
+  {k:'ts',l:'TS%',t:'Adresse réelle',f:pc},{k:'efg',l:'eFG%',t:'Adresse effective',f:pc},
+  {k:'p3',l:'3 pts',t:'Adresse à 3 points',f:(v,s)=>`${pc(v)}<span class="sub3">${s.m3}/${s.a3}</span>`},
+  {k:'pft',l:'LF',t:'Adresse aux lancers francs',f:(v,s)=>`${pc(v)}<span class="sub3">${s.ft}/${s.fta}</span>`},
+  {k:'p36',l:'Pts/36',t:'Points sur 36 minutes',f:f1},{k:'ev40',l:'Éval/40',t:'Évaluation sur 40 minutes',f:f1},
+  {k:'asto',l:'Pd/BP',t:'Passes décisives par balle perdue',f:v=>v==null?'–':v.toFixed(2)},{k:'shot',l:'Part des tirs',t:'Part des tirs de l\'équipe',f:pc},
+  {k:'pm',l:'+/-',t:'Écart au score cumulé sur le terrain',f:v=>(v>0?'+':'')+v}]
+};
+let pMode='classic', pSort={k:'pts',dir:-1};
+function renderPStats(){
+  const cols=PCOLS[pMode];
+  if(!cols.find(c=>c.k===pSort.k)) pSort={k:pMode==='adv'?'ts':'pts',dir:-1};
+  const keys=Object.keys(STATS).sort((a,b)=>{const la=STATS[a].gp<5, lb=STATS[b].gp<5; if(la!==lb && pSort.k!=='gp') return la?1:-1; const x=STATS[a][pSort.k],y=STATS[b][pSort.k]; if(x==null) return 1; if(y==null) return -1; return (x-y)*pSort.dir;});
+  const mx=Math.max(...keys.map(k=>Math.abs(STATS[k][pSort.k]||0)))||1;
+  $('#pstats').innerHTML=`<caption class="sr">Statistiques des joueurs du BBD</caption><thead><tr><th class="l stick" scope="col">Joueur</th>${cols.map(c=>`<th scope="col" aria-sort="${c.k===pSort.k?(pSort.dir===1?'ascending':'descending'):'none'}"><button data-k="${c.k}"><abbr title="${c.t}">${c.l}</abbr></button></th>`).join('')}</tr></thead>
+  <tbody>${keys.map(k=>{const s=STATS[k]; return `<tr><td class="l stick"><button class="plname" data-p="${k}"><img src="${face(k)}" alt="" loading="lazy">${esc(pname(k))}${s.gp<5?`<span class="low">${s.gp} MJ</span>`:''}</button></td>
+    ${cols.map(c=>`<td class="${c.k===pSort.k?'sorted':''}"${c.k===pSort.k?` style="--w:${Math.round(Math.abs(s[c.k]||0)/mx*100)}%"`:''}>${c.f(s[c.k],s)}</td>`).join('')}</tr>`}).join('')}</tbody>`;
+}
+function resetPosFilter(){ $$('#posFilters .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p==='all')); $$('.player').forEach(p=>p.classList.remove('hide')); }
+$('#pstats').addEventListener('click',e=>{
+  const b=e.target.closest('th button');
+  if(b){const c=PCOLS[pMode].find(x=>x.k===b.dataset.k); pSort=pSort.k===c.k?{k:c.k,dir:-pSort.dir}:{k:c.k,dir:c.asc?1:-1}; renderPStats(); $(`#pstats th button[data-k="${c.k}"]`).focus(); return;}
+  const pl=e.target.closest('.plname'); if(pl){ resetPosFilter(); lastCard=pl; openPlayer(pIdx(pl.dataset.p)); }
+});
+$('#statMode').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; $$('#statMode button').forEach(x=>x.setAttribute('aria-pressed',x===b)); pMode=b.dataset.m; renderPStats();});
+renderPStats();
+
+(function(){
+  const elig=Object.keys(STATS).filter(k=>STATS[k].gp>=5);
+  const best=f=>elig.reduce((a,b)=>STATS[b][f]>STATS[a][f]?b:a);
+  const L=[['pts','points par match',v=>v.toFixed(1)],['reb','rebonds par match',v=>v.toFixed(1)],['ast','passes par match',v=>v.toFixed(1)],['ts','d\'adresse réelle (TS%)',v=>v.toFixed(1)+' %']];
+  $('#leaders').innerHTML=L.map(([f,lab,fmt])=>{const k=best(f);return `<button class="leader" data-p="${k}" aria-label="${esc(pname(k))} : ${fmt(STATS[k][f])} ${lab}"><img src="${face(k)}" alt=""><div><strong>${fmt(STATS[k][f])}</strong><span>${lab}</span><b>${esc(pname(k))}</b></div></button>`}).join('');
+  $('#leaders').addEventListener('click',e=>{const b=e.target.closest('.leader'); if(b){resetPosFilter(); lastCard=b; openPlayer(pIdx(b.dataset.p));}});
+})();
+
+function statBlock(k){
+  const s=STATS[k]; if(!s) return '<p class="spark-l">Pas encore de match enregistré en Betclic Élite.</p>';
+  const mx=Math.max(...s.log.map(g=>g[2]),1);
+  return `<div class="dstats">
+    <div><strong>${s.pts.toFixed(1)}</strong><span>points</span></div><div><strong>${s.reb.toFixed(1)}</strong><span>rebonds</span></div><div><strong>${s.ast.toFixed(1)}</strong><span>passes</span></div>
+    <div><strong>${s.ev.toFixed(1)}</strong><span>évaluation</span></div><div><strong>${s.ts==null?'–':Math.round(s.ts)+' %'}</strong><span>adresse réelle</span></div><div><strong>${Math.round(s.min)}'</strong><span>minutes</span></div></div>
+    <p class="spark-l">Points match par match (${s.gp} matchs, survole une barre)</p>
+    <div class="spark" role="img" aria-label="Points par match : ${s.log.map(g=>g[2]).join(', ')}">${s.log.map(g=>`<i style="height:${Math.max(3,g[2]/mx*100)}%" title="${g[0]}, ${g[1]} : ${g[2]} pts en ${g[4]} min"></i>`).join('')}</div>`;
+}
+
+/* ---------- comparateur ---------- */
+const AX=[['p36','Pts/36'],['reb','Rebonds'],['ast','Passes'],['ts','TS%'],['def','Int + Ct'],['ev40','Éval/40']];
+Object.values(STATS).forEach(s=>s.def=+(s.stl+s.blk).toFixed(1));
+const AXMAX=Object.fromEntries(AX.map(([k])=>[k,Math.max(...Object.values(STATS).map(s=>s[k]||0))]));
+(function(){
+  const opts=Object.keys(STATS).map(k=>`<option value="${k}">${esc(pname(k))}${STATS[k].gp<5?' ('+STATS[k].gp+' MJ)':''}</option>`).join('');
+  $('#cmpA').innerHTML=opts; $('#cmpB').innerHTML=opts; $('#cmpA').value='uduje'; $('#cmpB').value='estrada';
+  const N=AX.length, C=200, Rr=150, pt=(i,r)=>[C+r*Math.sin(2*Math.PI*i/N), C-r*Math.cos(2*Math.PI*i/N)];
+  let grid='';
+  [.25,.5,.75,1].forEach(f=>grid+=`<polygon points="${AX.map((_,i)=>pt(i,Rr*f).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.15)"/>`);
+  AX.forEach(([k,l],i)=>{const [x,y]=pt(i,Rr),[lx,ly]=pt(i,Rr+26); grid+=`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.15)"/><text x="${lx}" y="${ly+4}" fill="rgba(255,255,255,.85)" font-size="14" text-anchor="middle">${l}</text>`;});
+  $('#radar').innerHTML=`<svg viewBox="-30 -20 460 440" role="img" aria-label="Radar de comparaison des deux joueurs">${grid}<polygon class="pa" fill="rgba(0,152,156,.35)" stroke="#00989C" stroke-width="2.5"/><polygon class="pb" fill="rgba(192,24,126,.3)" stroke="#C0187E" stroke-width="2.5"/></svg>`;
+  function upd(){
+    const a=$('#cmpA').value,b=$('#cmpB').value;
+    const poly=k=>AX.map(([f],i)=>pt(i,Rr*Math.max(.02,(STATS[k][f]||0)/AXMAX[f])).join(',')).join(' ');
+    $('#radar .pa').setAttribute('points',poly(a)); $('#radar .pb').setAttribute('points',poly(b));
+    const last=k=>esc(pname(k).split(' ').slice(-1)[0]);
+    $('#cmpTable').innerHTML=`<tr><td></td><td>${last(a)}</td><td>${last(b)}</td></tr>`+AX.map(([f,l])=>{
+      const va=STATS[a][f]||0, vb=STATS[b][f]||0, fm=v=>f==='ts'?v.toFixed(1)+' %':v.toFixed(1);
+      return `<tr><td>${l}</td><td class="a${va>vb?' best':''}">${fm(va)}</td><td class="b${vb>va?' best':''}">${fm(vb)}</td></tr>`}).join('');
+  }
+  $('#cmpA').onchange=upd; $('#cmpB').onchange=upd; upd();
+})();
+
+/* ---------- news (js) ---------- */
+const S='https://www.boulazac-basket-dordogne.com/';
+const NEWS=[
+ ['BBD – Nancy : infos pratiques','2026-12-04','2026/12/Infos-pratiques.png','bbd-nancy-infos-pratiques/','Jeux concours, animations, horaires : tout ce qui t\'attend avant, pendant et après le match au Palio.'],
+ ['Le scouting J10 : SLUC Nancy','2026-12-04','2026/12/Plan-de-travail-1.jpg','scouting-j10-sluc-nancy/','Même bilan pour les deux équipes avant la 10e journée. Les clés du match face au SLUC.'],
+ ['BBDecember, la tombola de Noël','2026-12-01','2026/12/Header-site-1.jpg','bbdecember-tombola-de-noel/','Du 1er au 31 décembre, une tombola géante et des lots tout le mois.'],
+ ['Le scouting J9 : Cholet Basket','2026-11-20','2026/11/Plan-de-travail-1.jpg','scouting-j9-cholet-basket/','9e contre 10e, une victoire d\'écart : un match qui fait bouger le classement.'],
+ ['Shannon Bogues rejoint le BBD','2026-10-26','2026/10/Header.png','shannon-bogues-bbd/','L\'arrière américain arrive comme joker médical pendant l\'absence de Pat Beverley.'],
+ ['L\'effectif de la saison 2026-27','2026-08-20','2026/08/Slider-effectif.png','leffectif-saison-2026-2027/','Le groupe qui défendra les couleurs du BBD en Betclic Élite.'],
+ ['Godwin Omenaka renforce la raquette','2026-07-15','2026/07/SLIDER.png','godwin/','Un pivot de plus pour muscler l\'intérieur boulazacois.']
+];
+$('#news').innerHTML=NEWS.map(n=>`<a class="post" href="${S+n[3]}" target="_blank" rel="noopener"><figure><img src="${UP+n[2]}" alt="" loading="lazy" draggable="false"></figure>
+  <time datetime="${n[1]}">${new Date(n[1]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</time><h3>${n[0]}</h3><p>${n[4]}</p></a>`).join('');
+(function(){
+  const el=$('#news'); let down=false,sx=0,sl=0,moved=false;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=el.scrollLeft});
+  window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){moved=true;el.classList.add('drag')}el.scrollLeft=sl-dx});
+  window.addEventListener('pointerup',()=>{if(!down)return;down=false;setTimeout(()=>el.classList.remove('drag'),0)});
+  el.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+  const step=()=>el.querySelector('.post').getBoundingClientRect().width+18;
+  $('#nPrev').onclick=()=>el.scrollBy({left:-step(),behavior:'smooth'});
+  $('#nNext').onclick=()=>el.scrollBy({left:step(),behavior:'smooth'});
+  const upd=()=>{$('#nPrev').disabled=el.scrollLeft<8; $('#nNext').disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-8;};
+  el.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+})();
+
+/* ---------- videos ---------- */
+const VIDS=[
+ ['1XXSL6cUJKQ','BBD – Nancy, J10 : conférence d\'après-match d\'Alexandre Ménard'],
+ ['p-oM3asm9AM','Espoirs : BBD contre Nancy, J10'],
+ ['FGWU0sZNtJM','Cholet – BBD, J9 : conférence d\'après-match d\'Antoine Eïto'],
+ ['slQ7S5ZOc24','Chalon – BBD, J8 : conférence d\'après-match d\'Alexandre Ménard'],
+ ['LQzS0AVow9g','BBD – BCM, J7 : conférence d\'après-match d\'Alexandre Ménard']
+];
+$('#vgrid').innerHTML=VIDS.map((v,i)=>`<button class="vid" data-v="${i}" aria-label="Lire : ${esc(v[1])}"><img src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="t">${esc(v[1])}</span></button>`).join('');
+$('#vgrid').addEventListener('click',e=>{
+  const b=e.target.closest('.vid'); if(!b) return; const v=VIDS[b.dataset.v];
+  $('#vFrame').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1&rel=0" title="${esc(v[1])}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  $('#vTitle').textContent=v[1]; $('#vDlg').showModal();
+});
+$('#vDlg').addEventListener('close',()=>$('#vFrame').innerHTML='');
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+
+/* ---------- partners ---------- */
+const PARTNERS=[
+ ['Crédit Agricole Charente-Périgord','2026/11/Logo-CACP-Vert-Q_CMJN-300x227.png'],['Groupe Deluc','2016/07/Deluc-vecto-300x123.png'],
+ ['Groupe Vigier','2016/07/LOGO-BATIR-VOTRE-AVENIR-BLEU-300x106.png'],['Boulazac Isle Manoire','2016/07/boulazac-2-300x65.png'],
+ ['Veolia Eau','2019/09/veolia-1-300x101.jpg'],['Eurovia','2016/07/eurovia-300x121.png'],
+ ['Alliance Andres Automobiles','2020/10/cropped-IMG_1455-300x106.png'],['Département de la Dordogne','2021/05/Logo_D%C3%A9partement_Dordogne_juin_2015-300x121.png'],
+ ['Région Nouvelle-Aquitaine','2016/07/nouvelle-aquitaine-300x121.png'],['Bpifrance','2020/10/BPI-France-300x106.jpg'],
+ ['GIE Qualité Entreprise','2016/07/GIE-300x172.png'],['Groupe Event','2024/10/Logo-Enseigne-Couleur-300x108.png'],
+ ['Le Grand Périgueux','2021/05/grand-perigueux-300x121.png'],['Transports Doumen','2019/09/doumen-300x121.png'],
+ ['Nike','2016/07/Logo-Nike-2-300x300.png'],['E.Leclerc','2016/07/Leclerc-2-600x285.png'],
+ ['Jaroussie','2016/07/Jaroussie-600x285.png'],['France Bleu Périgord','2016/08/logo_francebleu.png']
+];
+function fillMarquee(el,items){
+  const html=items.map(p=>`<a href="https://www.boulazac-basket-dordogne.com/partenaires/" target="_blank" rel="noopener" title="${esc(p[0])}"><img src="${UP+p[1]}" alt="${esc(p[0])}" loading="lazy"></a>`).join('');
+  el.innerHTML=`<div class="track">${html}</div><div class="track" aria-hidden="true">${html}</div>`;
+  el.querySelectorAll('.track')[1].querySelectorAll('a').forEach(a=>a.tabIndex=-1);
+}
+fillMarquee($('#mq1'),PARTNERS.slice(0,9)); fillMarquee($('#mq2'),PARTNERS.slice(9));
+
+/* ---------- nav ---------- */
+const nav=$('#nav'), prog=$('#progress');
+let lastY=0;
+function onScroll(){
+  nav.classList.toggle('solid',scrollY>40);
+  $('#totop').classList.toggle('show',scrollY>innerHeight*1.2);
+  $('#dock').classList.toggle('away',scrollY>lastY+4 && scrollY>innerHeight*.6 && !document.body.classList.contains('menu-open'));
+  if(Math.abs(scrollY-lastY)>4) lastY=scrollY;
+  const h=document.documentElement.scrollHeight-innerHeight; prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+$('#totop').onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); $('.brand').focus({preventScroll:true});};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){document.body.classList.remove('menu-open');$('#burger').setAttribute('aria-expanded',false);$('#burger').focus();}});
+$('#burger').onclick=()=>{const o=document.body.classList.toggle('menu-open');$('#burger').setAttribute('aria-expanded',o)};
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');$('#burger').setAttribute('aria-expanded',false)}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#menu a, #dock a[href^="#"], #mega a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['saison','classement','effectif','stats','actus','videos','club','formation','billets','boutique','partenaires','infos'].forEach(id=>io.observe(document.getElementById(id)));
+
+/* ---------- personnes (staff, formation) ---------- */
+const initials=n=>n.split(/[\s-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+function personCard(p){
+  const [name,role,img,num]=p;
+  const ph=img?`<img src="${img.startsWith('http')?img:UP+img}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${initials(name)}'))">`:initials(name);
+  return `<div class="person"><div class="ph">${ph}</div><b>${esc(name)}${num?`<span class="num">#${num}</span>`:''}</b><span>${esc(role)}</span></div>`;
+}
+const STAFF_PRO=[
+ ['Alexandre Ménard','Coach','2026/10/Alex-580x580.png'],
+ ['Jordan Faligant','Coach adjoint','2026/10/Jordan-580x580.png'],
+ ['Maxime Nelaton','Coach adjoint','2026/10/Maxime-580x580.png'],
+ ['Rodrigo Fernández Viñes','Responsable performance et préparateur physique','2026/10/Rodri-580x580.png'],
+ ['Endy Miyem','Directrice des opérations sportives','2026/10/Endy-580x580.png'],
+ ['Joël Drivet','Intendant','2026/10/Joe%CC%88l-580x580.png'],
+ ['Eric Joly','Médecin référent','2026/10/Eric-580x580.png']
+];
+const ADMIN=[
+ ['Laurent Serres','Président','2021/11/BBD-PORTRAITS-LAURENT-SERRES-10-09-2021-021-683x1024.jpg'],
+ ['Marie Rouzier','Directrice administrative et financière','2021/11/BBD-MEDIA-DAY-11-09-2025-0010.jpg'],
+ ['Sophie Puybonnieux','Secrétariat et billetterie','2021/11/BBD-MEDIA-DAY-334-683x1024.jpeg'],
+ ['Monica Bondue','Comptable','2021/11/Monica-27.jpg'],
+ ['Johan Dufour','Directeur commercial, marketing et communication','2021/11/BBD-PRO-B-MEDIA-DAY-15-09-2021-006-683x1024.jpg'],
+ ['Julie Faou','Attachée commerciale','2021/11/Julie-Site-web.png'],
+ ['Kayle Selmi','Attaché commercial','2021/11/Kayle-Site-Web.png'],
+ ['Octave Reboul','Attaché commercial','2021/11/Octave-Site-web-1.png'],
+ ['Eloi Pierron','Responsable communication','2021/11/Eloi-Site-web.png'],
+ ['Lucas Pierrard','Graphiste','2021/11/Lucas.png']
+];
+const CDF=[
+ ['Kevin Poinsot','Responsable du centre et coach Espoirs','2023/12/Kevin-580x580.png'],
+ ['Endy Miyem','Directrice des opérations sportives','2026/10/Endy-580x580.png'],
+ ['Anthony Monset','Coach U18',null],
+ ['Arnaud Lafarge','Médecin du centre de formation',null]
+];
+const YOUTH={
+ esp:[['Yanis Pierrot','Meneur, arrière','2026/10/Yanis.png'],['Ismaël Cissé-Garcin','Arrière, ailier','2026/10/Ismae%CC%88l.png'],['Hugo Lasalvary','Meneur, arrière','2026/10/Hugo.png'],['Corentin Pages','Arrière','2023/12/Pages.png'],['Bastien Courant','Ailier fort','2026/10/Bastien.png'],['Pierre-Louis Prely','Pivot','2026/10/Pierre-Louis.png'],['Nathan Hypolite','Ailier, arrière','2026/10/Nathan.png'],['Albin Boitrel','Pivot','2026/10/Albin.png'],['Evan Teukam Tamo','Ailier fort, ailier','2026/10/Evan.png'],['Charles Alexandre Mpome','Ailier','2025/09/Charles.png',13],['Kevin Poinsot','Coach','2023/12/Kevin.png'],['Jean-François Lécolier','Intendant','2026/10/JF.png']],
+ u18:[['Julien Dargelas','Ailier, arrière','2026/10/Julien-2.png'],['Ibrahim Samut','Ailier, arrière','2026/10/Ibrahim-2.png'],['Valentino Feurgard','Arrière, meneur','2026/10/Valentinp.png'],['Elie Ségaud','Pivot','2026/10/Elie-2.png',12],['Sean Arthur','Meneur','2026/10/Sean-2.png'],['Liam Jean-Philippe','Meneur, arrière','2026/10/Liam-2.png'],['Nahel Adekambi','Meneur','2026/10/Nahel-2.png'],['Maguette Seck','Arrière, meneur','2026/10/Maguette-2.png'],['Elliott Loupadière','Ailier','2026/10/Elliott-2.png'],['Antoine Cany-Domont','Ailier fort, pivot','2026/10/Antoien.png'],['Jason Essoua','Ailier fort','2026/10/Jason-2.png'],['Ewen Leborgne','Pivot','2026/10/Ewen-2.png'],['Anthony Monset','Coach',null],['Joëlle Clady','Intendante','2026/10/Joe%CC%88lle-2.png']]
+};
+$('#staffPro').innerHTML=STAFF_PRO.map(personCard).join('');
+$('#adminStaff').innerHTML=ADMIN.map(personCard).join('');
+$('#cdfStaff').innerHTML=CDF.map(personCard).join('');
+function renderYouth(t){ $('#youth').innerHTML=YOUTH[t].map(personCard).join(''); }
+renderYouth('esp');
+$$('#youthSeg button').forEach(b=>b.insertAdjacentHTML('beforeend',` <span class="n">${YOUTH[b.dataset.t].filter(p=>!/Coach|Intendant/.test(p[1])).length}</span>`));
+$('#youthSeg').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; $$('#youthSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderYouth(b.dataset.t);});
+
+/* ---------- onglets du club ---------- */
+const clubTabs=$$('#club [role="tab"]');
+function selectTab(t,focus){
+  clubTabs.forEach(x=>{const on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+  if(focus) t.focus();
+}
+clubTabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>selectTab(t));
+  t.addEventListener('keydown',e=>{
+    const k={ArrowRight:1,ArrowLeft:-1}[e.key]; if(k){e.preventDefault(); selectTab(clubTabs[(i+k+clubTabs.length)%clubTabs.length],true);}
+    if(e.key==='Home'){e.preventDefault();selectTab(clubTabs[0],true)} if(e.key==='End'){e.preventDefault();selectTab(clubTabs.at(-1),true)}
+  });
+});
+
+/* ---------- frise ---------- */
+const TL=[
+ ['1992','De Périgueux à Boulazac',"À l'étroit au Clos Chassaing (500 à 1000 places), l'US Périgueux Basket s'installe à l'Agora de Boulazac, un gymnase de 2000 places voulu par le maire Jacques Auzou. Le club devient l'US Périgord Boulazac.",null],
+ ['1998','Les premiers Américains',"Au terme d'une saison exceptionnelle en NM3, le club monte en NM2. Les premiers joueurs américains débarquent en Périgord.",null],
+ ['2003','Champion de NM2',"Porté par un public de plus en plus fidèle, le désormais Boulazac Basket Dordogne est champion de France de NM2 et monte en NM1, le plus haut niveau de son histoire à l'époque.",'2016/07/2002-2003-860x571.jpg'],
+ ['2005','Champion de NM1, l\'entrée chez les pros',"Avec Cédric Bertorelle, Stéphane Wagner et Kelvin Howell, le BBD remporte le titre de NM1 et découvre la Pro B.",'2016/07/2004-2005-860x542.jpg'],
+ ['2008','Le Palio ouvre ses portes',"La petite salle de l'Agora laisse place au grand Palio : 4200 places à l'origine, 5200 aujourd'hui avec la grande tribune.",'2016/08/Le-Palio.jpg'],
+ ['2012','Finale à Bercy, direction la Pro A',"Au coude à coude toute la saison avec Limoges, le BBD élimine Boulogne-sur-Mer puis Châlons-Reims. La finale à Bercy est une fête : les deux clubs montent en Pro A.",'2016/07/2011-2012.jpg'],
+ ['2013','Le Palio devient un enfer',"Pour sa première saison en Pro A, le BBD bat au Palio Nancy, l'ASVEL, Roanne, Limoges et Nanterre, futur champion. Il n'est relégué qu'à la dernière journée, malgré 11 victoires.",'2016/07/2012-2013-860x541.jpg'],
+ ['2015','Le retour en playoffs',"Arrivé à l'été 2014, Antoine Michon construit un collectif sans star. 3e de Pro B, le BBD tombe en demi-finale face à Denain, au match d'appui.",'2016/07/2014-2015-860x573.jpg'],
+ ['2016','Disneyland et la Leaders Cup',"Emmenée par Thomas Dubiez et Arnaud Kerckhof, l'équipe atteint la finale de la Leaders Cup, termine 4e et s'arrête de nouveau en demi-finale, contre Évreux.",'2016/07/2015-2016-860x494.jpg'],
+ ['2025','Champion de Pro B',"Le BBD est sacré champion de France de Pro B et retrouve l'élite du basket français.",null],
+ ['2026','Le maintien, puis la confirmation',"Pour son retour dans l'élite, le club relève le défi du maintien. La saison 2026-27 en Betclic Élite est celle de la confirmation.",null]
+];
+const tl=$('#tl');
+tl.innerHTML=TL.map(([y,t,p,img],i)=>`<article class="${img?'':'nophoto'}" id="tl-${i}">${img?`<img src="${UP+img}" alt="" loading="lazy">`:''}<div class="in"><p class="yr">${y}</p><h4>${esc(t)}</h4><p>${esc(p)}</p></div></article>`).join('');
+$('#tlYears').innerHTML=TL.map(([y],i)=>`<button data-i="${i}" aria-current="${i===0}">${y}</button>`).join('');
+const tlCards=$$('#tl article');
+const tlGo=i=>{i=Math.max(0,Math.min(TL.length-1,i)); tl.scrollTo({left:tlCards[i].offsetLeft-tl.offsetLeft,behavior:'smooth'});};
+let tlIdx=0;
+function tlUpdate(){
+  const max=tl.scrollWidth-tl.clientWidth; $('#tlProg').style.width=(max>0?tl.scrollLeft/max*100:100)+'%';
+  tlIdx=tlCards.reduce((best,c,i)=>Math.abs(c.offsetLeft-tl.offsetLeft-tl.scrollLeft)<Math.abs(tlCards[best].offsetLeft-tl.offsetLeft-tl.scrollLeft)?i:best,0);
+  $$('#tlYears button').forEach((b,i)=>b.setAttribute('aria-current',i===tlIdx));
+  $('#tlPrev').disabled=tl.scrollLeft<4; $('#tlNext').disabled=tl.scrollLeft>max-4;
+  const yb=$$('#tlYears button')[tlIdx]; yb && yb.parentElement.scrollTo({left:yb.offsetLeft-yb.parentElement.offsetLeft-40,behavior:'smooth'});
+}
+tl.addEventListener('scroll',()=>requestAnimationFrame(tlUpdate),{passive:true});
+$('#tlYears').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) tlGo(+b.dataset.i);});
+$('#tlPrev').onclick=()=>tlGo(tlIdx-1); $('#tlNext').onclick=()=>tlGo(tlIdx+1);
+tl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();tlGo(tlIdx+1)} if(e.key==='ArrowLeft'){e.preventDefault();tlGo(tlIdx-1)}});
+tlUpdate();
+
+/* ---------- photos du Palio ---------- */
+const PALIO_PH=[
+ ['2016/08/JEEP-ELITE-JOURNEE-09-BBD-CSP-LIMOGES-045-600x400.jpg','Le Palio un soir de match'],
+ ['2016/08/JEEP-ELITE-JOURNEE-09-BBD-CSP-LIMOGES-043-600x400.jpg','Les tribunes du Palio pleines'],
+ ['2016/08/Le-Palio.jpg','Le Palio'],
+ ['2016/08/PALIO-EXTERIEUR-1-300x300.jpg','Façade du Palio'],
+ ['2016/08/PALIO-EXTERIEUR-2-1-300x300.jpg','Façade du Palio'],
+ ['2016/08/PALIO-EXTERIEUR-3-300x300.jpg','Le Palio vu de l\'extérieur'],
+ ['2016/08/PALIO-EXTERIEUR-4-300x300.jpg','Le Palio vu de l\'extérieur'],
+ ['2016/08/PALIO-EXTERIEUR-5-300x300.jpg','Le Palio vu de l\'extérieur']
+];
+$('#palioThumbs').innerHTML=PALIO_PH.map(([f,a],i)=>`<button aria-current="${i===0}" aria-label="Photo ${i+1} : ${esc(a)}"><img src="${UP+f}" alt="" loading="lazy"></button>`).join('');
+$('#palioThumbs').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const i=$$('#palioThumbs button').indexOf(b);
+  $$('#palioThumbs button').forEach(x=>x.setAttribute('aria-current',x===b)); const m=$('#palioMain'); m.src=UP+PALIO_PH[i][0]; m.alt=PALIO_PH[i][1];});
+
+/* ---------- tarifs ---------- */
+// [tribune, couleur, plein classique, réduit classique, plein Élite +, réduit Élite +] : grille publiée par le club
+const TRIB=[
+ ['Périgord vert','#2e6b2a',13,8,16,9],['Périgord pourpre','#9b2c7f',18,10,22,11],['Tribune McDonald\'s','#264d33',19,11,24,12],
+ ['Périgord blanc','#ffffff',28,15,33,17],['Périgord noir','#000000',33,20,38,22],['Carré or','#e3c445',50,25,55,27],['Tribune rouge, bord du terrain','#e2342a',65,35,75,39]
+];
+let mType=0, tSel=1, qty={full:2,red:0};
+function renderTrib(){
+  $('#trib').innerHTML=TRIB.map((t,i)=>`<li><input type="radio" name="trib" id="tr${i}" value="${i}" ${i===tSel?'checked':''}><label for="tr${i}"><span class="sw" style="background:${t[1]}"></span><span>${t[0]}</span><span class="pp">${t[2+mType*2]} €</span><span class="pr">réduit ${t[3+mType*2]} €</span></label></li>`).join('');
+  calcTot();
+}
+function calcTot(){
+  const t=TRIB[tSel]; const sum=qty.full*t[2+mType*2]+qty.red*t[3+mType*2];
+  $('#qFull').textContent=qty.full; $('#qRed').textContent=qty.red;
+  $('#tot').textContent=sum+' €'; $('#totLbl').textContent=`Total estimé, ${t[0]}`;
+}
+$('#trib').addEventListener('change',e=>{tSel=+e.target.value; calcTot();});
+$('#matchType').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; $$('#matchType button').forEach(x=>x.setAttribute('aria-pressed',x===b)); mType=+b.dataset.m; renderTrib();});
+$$('.calc .step button').forEach(b=>b.onclick=()=>{qty[b.dataset.q]=Math.max(0,Math.min(20,qty[b.dataset.q]+ +b.dataset.d)); calcTot();});
+renderTrib();
+
+/* ---------- boutique ---------- */
+const BQ='https://boutique.boulazac-basket-dordogne.com/';
+const PRODUCTS=[
+ ['Maillot domicile 2026-27','dès 70 €','produit/maillot-domicile-saison-26-27/','wp-content/uploads/2026/10/Maillot-noir-Boutique.webp'],
+ ['Maillot extérieur 2026-27','dès 70 €','produit/maillot-exterieur-saison-26-27/','wp-content/uploads/2026/10/Maillot-vert-Boutique.webp'],
+ ['Maillot collector 2026-27','dès 70 €','produit/maillot-collector-saison-26-27/','wp-content/uploads/2026/12/Preview.png'],
+ ['Tee-shirt Nike Boulazac noir','39 €','produit/tee-shirt-nike-boulazac-noir/','wp-content/uploads/2026/09/bbd-tee-boulazac-noir-1.jpg'],
+ ['Écharpe BBD 2026-27','15 €','produit/echarpe-bbd-26-27/','wp-content/uploads/2026/11/DSC01682-819x1024.jpg'],
+ ['Gourde BBD','20 €','produit/gourde-bbd/','wp-content/uploads/2026/11/Gourdes.png']
+];
+$('#shop').innerHTML=PRODUCTS.map(p=>`<a class="prod" href="${BQ+p[2]}" target="_blank" rel="noopener"><span class="pi"><img src="${BQ+p[3]}" alt="" loading="lazy"></span><span class="in"><b>${esc(p[0])}</b><span>${p[1]}</span></span></a>`).join('');
+
+/* ---------- partenaires ---------- */
+const SALES=[['Johan Dufour','Directeur commercial','johandufour@boulazacbasket.com','06 83 94 04 97'],['Kayle Selmi','Attaché commercial','kayle.selmi@boulazacbasket.com','06 86 32 66 46'],['Julie Faou','Attachée commerciale','julie.faou@boulazacbasket.com','06 75 82 36 67'],['Octave Reboul','Attaché commercial','octave.reboul@boulazacbasket.com','06 15 46 87 49']];
+$('#salesContacts').innerHTML=SALES.map(s=>`<div><b>${s[0]}</b><span style="font-size:.85rem;color:rgba(0,0,0,.6)">${s[1]}</span><a href="tel:+33${s[3].replace(/\s/g,'').slice(1)}">${s[3]}</a><a href="mailto:${s[2]}">${s[2]}</a></div>`).join('');
+const ALLP=["2M Diffusion", "A.T.E", "AA IMMOBILIER", "ACI DELMAS", "ACOM AUDIT", "ACS Patrimoine", "Actifs Entreprises", "ACTION PUB", "ACTUAL INTERIM", "ADVENIS", "AEC (Audit et Conseils)", "AES", "AFM", "AG2R La mondiale", "Agema", "Agence du Périgord", "Agence Fauché", "Agora des Champs", "Agri Services", "Agur", "Aléas Coiffure", "Alienor Promotion", "Allez et Cie Boulazac", "Alliance Andres Automobiles", "Allianz Dal Chele", "Allianz Valette", "Allo 3D", "Alu 24", "AM RAGAVEN", "Amicale des Sapeurs Pompiers", "Amicale du Commissariat de Police de Périgueux", "Apave", "APPEL MEDICAL - RANDSTAD", "Applifilm", "Aquacap", "Aquitaine Trans Courses", "ARES GROUPE", "Ariane Bureautique", "Arkhedia", "Artistyk Coiffure", "ASCEET 24", "ATEC", "ATP BIARD SIORAT", "ATSE Bordes", "Attila PG Toiture", "AU FOURNIL DE BOULAZAC", "AU FOURNIL DE LA CITE", "AU FOURNIL D’ANTONNE ET TRIGONANT", "AU TEMPS D'EUGENIE", "AUDITION LANGLET", "AUTO BILAN ASTERIEN", "AUTOEASY", "AXA Martinet", "AXA RIBERAC", "AXO ET ACTIFS - L'IMMOMOBILE", "AYOR", "BANQUE POPULAIRE", "Banque Tarneaud", "Bar Tabac Cours Saint-Georges", "Bar Tabac Le Sporting", "Baudin Chateauneuf", "BDE ADEBIO", "BDE AEP", "BDE AGC", "BDE ASC", "BDE TECH DE CO", "Beauvieux Electricité", "Benoit Menuiserie", "Bergès", "Bernard & Roussarie", "Bernard Electricité", "BERNIER PROBIS", "Betail 24", "Biaussol", "BL MENUISERIE", "BMT", "Bonis Energies", "BONNIN & CO", "Boulanger", "Boulangerie 4 Pains", "BOULANGERIE/PATISSERIE ANTOINE GIRARD", "Boulazac Autos", "Boulazac Isle Manoire", "Boussarie", "Bouthier SARL", "BPI France", "Branché", "Brasserie des 3 croquants", "BRC", "BS Affûtage", "BSK Immobilier", "Buffalo Grill", "Burger King", "C.I.H.B", "CA VRAC", "CABINET DENTAIRE BERNAZEAU", "Cabinet Fidal", "CABINET GALANT LARONZE", "Cabinet Joly", "CABINET LEMPEREUR", "CABS BESOINS SERVICES", "CAFE DE LA PLACE", "CANDY SHOP", "Capi France", "Carlos Martins", "Carrières de Thiviers", "Carrosserie Baylet", "Castello", "CAVE DE BOULAZAC", "CENTRALE AUTO 24", "CENTRE MEDICAL DE SOINS IMMEDIAT DE PERIGUEUX", "CEPP", "CERFRANCE Dordogne", "CETEC", "Chabrié Isolation", "Charpent du Bois", "Château Le Raz", "Chaud froid confort 24", "CHEZ ALFRED BARNABE", "CIMROD", "CIRFA Armée de Terre", "CITYA IMMOBILIER", "Cityzen Architectes", "CLAUD'S AUTOS SEAT", "Claudette Interim", "CLINIQUE DU PARC", "Clinique Francheville", "Clint Agency", "Club Dordogne Entrepreneurs", "CMCAS Périgord", "CMN Rénovation", "Cocotte Image", "Cofidur", "Cogitime", "Colas", "COM NEUVE ECORESPONSABLE", "COMITE DEPARTEMENTAL OLYMPIQUE ET SPORTIF", "COMITE DORDOGNE BASKET", "Concept nature paysage", "CONSTRUCTION CLEMENT VIRGO", "COS PERSONNEL DORDOGNE", "COS PREFECTURE DE LA DORDOGNE", "COS PTT 24", "CPA Serre", "Crédit Agricole", "Crédit Mutuel du Sud Ouest", "CSE COLAS", "CSE Groupe La Brégère", "CSE LALANDE", "CSE Leclerc", "CSE MADEMOISELLE DESSERTS", "CSE Perigord habitat", "CSE Perigord VDL", "CSE SOBEVAL", "CUISINELLA", "Culligan", "CYL & COM", "DANIEL MOCQUET ALLEES", "DANIEL MOCQUET CLOTURES", "DARFEUILLE MOTOCULTURE", "Darlavoix", "DBS Chaudronnerie", "Dc Hecquet", "Dc House Immobilier - G. Lafon", "DCI DIAG", "De Oliveira", "DEBOSS’24", "Decathlon", "DECO 24", "Département Dordogne", "DEPARTEMENTALE DE CARRIERES", "Dessange Coiffure", "DETECT RESEAUX", "DIAG PLUS", "Digital Valley", "Docteur Bellot", "Docteur Lafarge", "Dordogne immobilier", "Dr FRITSCH", "Dr Moukarzel", "DSN Formation Audit Conseil", "Dubois Turban", "Dubreuilh TP", "Duflam", "DUPRAT MOTOCULTURE", "Durand Batiparc", "Duvergt", "E. Leclerc", "ECOBULLES", "ECOCUISINE", "Ecoles CCI Dordogne", "Eden Auto", "EGAP", "ELEC 24", "Elite Immobilier", "EMP Prolians", "Endesa", "Enedis", "Engee", "Engie Home Services", "ENGIE SOLUTIONS", "ENTRE2", "ERCTP", "Erelec", "ESTARDIER TP", "ETCHART CONSTRUCTUTION", "Etec", "ETPM", "ETS BREL", "ETS GALAN", "Ets Lévèque", "ETS Marty Frederic", "ETS Ribeiro", "Eurl Verral", "Eurovia", "Eurovia Bergerac", "Ewigo", "Fasthotel", "Faurie 24", "FAURIE CITY", "Faurie SARL", "FEDERATION FRANCAISE DU BATIMENT", "FERME TEILLET", "FESTIVAL ECAUSSYSTEME", "FG Elagage", "Fimeco", "FLOC 24", "Fonroche Environnement", "Forest Grimp", "FRANCAISE DES YEUX", "Fredon Logistique International", "Froid Cuisine 24", "GAN PATRIMOINE", "GARAGE BOURDEILLAIS", "Garden Ice Café", "GEIQ", "Gesti Pro Comptabilité", "Gie Qualité Entreprise", "Global Buro 24", "Grotte de Tourtoirac", "Groupama", "Groupe CFB", "Groupe Deluc", "Groupe Deluc / Lagarde", "Groupe Event", "Groupe Expertimmo", "Groupe La Brégère", "Groupe Merling", "Groupe Parot", "GROUPE POLYGONE", "Groupe Vigier", "Guillaume Noirt", "Healthy And Energy", "Hogos", "HOTEL CAMPANILE", "Hotel IBIS Périgueux", "Hugon Tribunes", "HUILERIE MONSALLIER", "HYDRALIANS - DC PLASTIQUES", "Hydropur Piscines", "Iapi", "IDC Pro", "IFSI", "Ilyaka Formation", "Imprim Périgord", "IMPRIMERIE DE L'EPERON", "Imprimerie Fanlac", "IMPRIMERIE IOTA", "In Extenso", "In'Box Container", "INOVELEC PLS", "Intech", "Intermarché Périgueux", "INTERMARCHE VERGT", "INTFRADIS", "Iris Parc- le Grand Dague", "Isola Sud Ouest", "Jamot", "JARD’IN ET VOUS", "Jaroussie Espaces Verts", "JB Location", "JC Decaux", "JF Charron", "Kersual Bruno", "KPMG", "Krys Optique Bergerac", "L&ZEN", "L'atelier Sushi", "L'Epsilon", "L.I.D-CHAMPAGNE TSARINE", "LA CANTINA", "LA CHANTERACOISE", "LA CIGALE BRODEUSE", "La Clé De L'Immo", "LA CONSERVERIE DU MANOIRE", "LA FERME DE GRANDE MAISON", "LA FERME DE PUYCHENY", "LA FIRMA", "LA PERIGOURDINE TERRE DU PERIGORD", "LA SALEMBRAISE", "LA TABLE DE LEO", "LABIDOIRE CLAUDETTE", "Lachaud Transports", "Lagarde et Laronze", "Lagorce Rénovation", "Lajarthe Motoculture", "LC Expertises", "LD BUREAUTIQUE", "Le 24 Sport", "Le Bihan", "Le Bistro Regent", "Le Bras Droit Des Dirigeants", "LE BUFFET DE LA GARE", "Le Café Populaire", "Le Grand Perigueux", "LE MARATHON CAFE", "Le MurMur", "Le Saint Jacques", "Le Zéro et l'Infini", "LECTA (Papeterie de Condat)", "Leroy Merlin", "LES CARRIERES DE BONTEMPS", "Les Gourmandises Du Faubourg", "Les Relais de La Fête", "Lespinasse", "Lesport", "LIGUE D'AQUITAINE DE BASKET", "LM INDUSTRIE", "Loc'aster", "LOGISSIMO", "Lothaire", "Loxam", "LRB Montage", "Lucas Milhaupt", "Ludovic Simeon", "LVLS Expertise Comptable", "LYNX", "L’œil de Maddie", "M. BAZEILLE", "M. Cheze", "M. Duluc", "M. Fourteau", "M. Grandchamps", "M. GUICHARD", "M. HISSER", "M. LANZERAY", "M. Laval", "M. Magot", "M. Mestreau", "M. Mordiconi", "M. MOREAU", "M. Naboulet", "M. Raynaud", "M. Seaut", "M. Vergne", "M.Salycio", "Macheix IVC", "Mademoiselle Desserts", "Maître Ciron Notaire", "MAITRE ROC AVOCATE", "Marokkan", "Mc Donalds", "Meilleurtaux.com", "Menuiserie Salavert", "Menuiserie Seguy", "Mercedes Etoile 24", "Meuh", "MFR", "Mme SAPHORES", "MOBI EXPERTS", "Modern'Decors", "Mon Parfait Brunch", "MONDIAL TISSUS", "MONTORIOL PEINTURE", "Moron Construction", "Multinet 24", "Muret TP", "MUTUELLE POITIERS ASSURANCES", "NATILIA", "NCI ENVIRONNEMENT", "Neto Immo", "NORAUTO", "NOTAIRES BOULAZAC - SELARL DU GRAND PERIGORD", "Nouvel'EnRgie", "Nouvelle Imprimerie Moderne", "Nuances Unikalo", "Octopus Business", "Odetec", "OMS", "Onet", "OPTIM'ASSO", "OPTINERIS", "Opure", "ORPI IMMOBILIER", "ORTHODONTIE OATEN", "OSEA-ESAT", "OXALIE JARDINS & SERVICES", "Pap Charpente Bois", "Paprec", "PARIS MENAGE", "PATISSERIE FRANCOIS", "PEPS COURTAGE", "Périgord Application", "Périgord Armatures", "PERIGORD Auto Piece", "Périgord Bois", "Périgord Chauffage & Sanitaire", "Périgord Energies", "Périgord Habitat", "Périgord Initiative", "Périgord Pneus - Point S", "Périgord Quincaillerie", "Périgord Ramonage", "Perigordine de Salaison", "Perimedia", "PERLES DE SPA", "PERSONNALISATION.COM", "Petit Patrick Matériel", "PETIT-FILS", "PEUGEOT CLARA AUTOMOBILES", "Peugeot Riberac", "PHARMACIE DES REYNATS", "Pharmacie Rousseau", "PHILAPOSTE", "Pizzeria Del Arte", "Pizzeria Don Leo", "Point P Boulazac", "Point P Mussidan", "POMEYROL PEINTURE", "PRETTY-GREEDINESS", "PROCOMM", "PROFIL + - GROUPE SIMON-CHOUTEAU", "Profil Interim", "Proman Interim", "Promocash", "PROPRIETES PRIVEES", "Publimobil", "Puymarteau Spa", "QUINCALLERIE ANGLES - FEDIDA", "RBS Desmazes", "Reflex Interim", "Région Nouvelle Aquitaine", "REHA", "RENAULAC", "RIOU", "Rubi Cuir", "SA DELMOND", "Sameg", "Sanithermie", "SARL ALTHEO", "SARL Dominique Nadal", "SARL Pierre Larue", "Sarlat TP", "SAS 3 D", "SAS BOUTEAUD MENUISERIE", "SAS DIAS MP CONCEPT", "SAS Resende Peinture et Decoration", "Saunier Frères", "SAUR", "SCAPA ARCHITECTES", "Scep", "Schurdi-Levraud Architecte", "SCI DU SUCHET", "SCM GYNECO", "Scp Borie Medeiros Notaires", "SDA Négoce", "SECURITE ACTIV", "Sécurité Prévention Protection", "Seie", "SELARL UROLOGIE", "SEM 24", "Semitour", "Sepibat", "SERIPUB", "Serra Paysages", "Sfere Bureautique", "Shine Auto Eco", "Siat", "Signalisation 24", "SIPA AUTOMOBILES", "Sirmet", "SNEEPY", "Snook Bowl Palace", "SNTP", "Socama Ingenierie", "Société Générale", "Socotec", "Solar Sud", "Soline Immobilier", "Sopedis", "Source Alma", "SPEED FIBRE 69", "SPPB", "STANDARDI", "STAP", "Stephane Plaza Immobilier Périgueux", "STUDIO DE L'IMAGE", "SUEZ", "Sulo", "SYNANTIS", "SYNDICAT DES JEUNES AGRICULTEURS DE DORDOGNE", "TCT (Télé Confort Thermique)", "Telelec", "Tendance Editions", "Terreal", "TP Mazy", "Transports Doumen", "Transports Gadeau", "Transports Gauthier", "Transports TGC", "Trindade Bâtiment", "UMIH DORDOGNE", "Un Ecrin De Soi", "V and B", "Valiani & Fils", "Veolia Eau", "Via Santé", "Vidal TP", "VILLAGE ACB", "Virgo Pompes Funèbres", "VITADOM", "Volvo Trucks - Groupe CTS", "Watson's Pub", "WEB COURTAGE", "WIT FM", "Zep Industries", "Zidani Events"];
+const pLetter=n=>{const c=n.normalize('NFD').replace(/[̀-ͯ]/g,'')[0].toUpperCase(); return /[A-Z]/.test(c)?c:'0-9';};
+const LETTERS=['0-9',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+let dirL=null;
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+$('#letters').innerHTML=`<button aria-pressed="true" data-l="" style="width:auto;padding:0 .7rem">Tous</button>`+LETTERS.map(l=>`<button data-l="${l}" aria-pressed="false" ${ALLP.some(p=>pLetter(p)===l)?'':'disabled'} ${l==='0-9'?'style="width:auto;padding:0 .5rem"':''}>${l}</button>`).join('');
+function renderDir(){
+  const q=norm($('#dirQ').value.trim());
+  const list=ALLP.filter(p=>(!dirL||pLetter(p)===dirL)&&(!q||norm(p).includes(q)));
+  let last='', html='';
+  list.forEach(p=>{const L=pLetter(p); if(L!==last){html+=`<li class="L" aria-hidden="true">${L}</li>`; last=L;}
+    let s=esc(p); if(q){const i=norm(p).indexOf(q); s=esc(p.slice(0,i))+'<mark>'+esc(p.slice(i,i+q.length))+'</mark>'+esc(p.slice(i+q.length));} html+=`<li>${s}</li>`;});
+  $('#dir').innerHTML=html||'<li>Aucun partenaire ne correspond.</li>';
+  $('#dirCount').textContent=`${list.length} partenaire${list.length>1?'s':''} sur ${ALLP.length}`;
+}
+$('#dirQ').addEventListener('input',renderDir);
+$('#letters').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; $$('#letters button').forEach(x=>x.setAttribute('aria-pressed',x===b)); dirL=b.dataset.l||null; renderDir();});
+renderDir();
+
+/* ---------- compteurs ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; cio.unobserve(e.target);
+  e.target.querySelectorAll('[data-to]').forEach(el=>{
+    const to=+el.dataset.to, suf=el.dataset.suf||'', t0=performance.now(), d=1400;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick=t=>{const k=reduce?1:Math.min(1,(t-t0)/d), v=Math.round(to*(1-Math.pow(1-k,3))); el.textContent=v.toLocaleString('fr-FR')+suf; if(k<1) requestAnimationFrame(tick);};
+    requestAnimationFrame(tick);
+  });
+}),{threshold:.4});
+cio.observe($('#counters'));
+
+/* ---------- horaires billetterie ---------- */
+(function(){
+  const n=new Date(), d=n.getDay(), m=n.getHours()*60+n.getMinutes();
+  const open=d>=1&&d<=5&&((m>=540&&m<750)||(m>=840&&m<1050));
+  const h=$('#hours'); h.classList.toggle('open',open);
+  h.querySelector('span').textContent=open?'Billetterie ouverte en ce moment':'Billetterie fermée en ce moment';
+})();
+
+/* ---------- menu complet ---------- */
+$$('#mega a, footer a[data-tab]').forEach(a=>a.addEventListener('click',()=>{
+  document.body.classList.remove('menu-open'); $('#burger').setAttribute('aria-expanded',false); $('#burger').setAttribute('aria-label','Ouvrir le menu');
+  const t=a.dataset.tab; if(t) selectTab(document.getElementById(t));
+}));
+$('#burger').addEventListener('click',()=>{
+  const o=document.body.classList.contains('menu-open');
+  $('#burger').setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  $('#mega').inert=!o;
+  if(o) setTimeout(()=>$('#mega a').focus(),300);
+});
+$('#mega').inert=true;
+addEventListener('keydown',e=>{if(e.key==='Escape') $('#mega').inert=true;});
+
+/* ---------- ancres fiables (les images chargées en route décalent la page) ---------- */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a||e.defaultPrevented) return;
+  const id=a.getAttribute('href').slice(1); const el=id&&document.getElementById(id); if(!el) return;
+  e.preventDefault(); history.replaceState(null,'','#'+id);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go=b=>scrollTo({top:el.getBoundingClientRect().top+scrollY-(id==='top'?0:76),behavior:b});
+  requestAnimationFrame(()=>go(reduce?'instant':'smooth'));
+  const fix=()=>{if(id!=='top'&&Math.abs(el.getBoundingClientRect().top-76)>8) go('instant')};
+  addEventListener('scrollend',fix,{once:true}); setTimeout(fix,1500);
+  if(!el.hasAttribute('tabindex')&&!/^(A|BUTTON|INPUT)$/.test(el.tagName)) el.setAttribute('tabindex','-1');
+  setTimeout(()=>el.focus({preventScroll:true}),750);
+});
+$('#burger').addEventListener('click',()=>{$('#burger b').textContent=document.body.classList.contains('menu-open')?'Fermer':'Menu'});
+$$('#mega a').forEach(a=>a.addEventListener('click',()=>{$('#burger b').textContent='Menu'}));
+addEventListener('keydown',e=>{if(e.key==='Escape') $('#burger b').textContent='Menu'});
+
+/* ---------- encart classement du haut de page ---------- */
+(function(){const me=ST.find(t=>t.me); $('#heroStand').innerHTML=`<strong>${me.rank}e</strong><span>Betclic Élite, ${me.v} victoires et ${me.d} défaites<br><u>Voir le classement</u></span>`;})();
+</script>
+</body>
+</html>
